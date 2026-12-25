@@ -303,8 +303,8 @@ export function renderServiceMap(cx: Ctx2D, e: ServiceMapEngine, theme: ChartThe
     for (const x of e.edges) {
       if (e.edgeLit(x.index) !== lit) continue;
       const color = e.failing(x.edge.errors, x.edge.calls) ? red : theme.muted, p = x.pts;
-      cx.globalAlpha = lit ? (e.focus >= 0 || e.hoverEdge >= 0 ? 0.95 : 0.7) : 0.18;
-      cx.strokeStyle = color; cx.lineWidth = 1 + 3 * Math.sqrt(x.edge.calls / maxCalls);
+      cx.globalAlpha = lit ? (e.focus >= 0 || e.hoverEdge >= 0 ? 0.95 : color === red ? 0.85 : 0.45) : 0.15;
+      cx.strokeStyle = color; cx.lineWidth = 1 + 1.25 * Math.sqrt(x.edge.calls / maxCalls);
       if (x.back) cx.setLineDash([4, 3]);
       cx.stroke(path(`M${r1(p[0])} ${r1(p[1])}C${r1(p[2])} ${r1(p[3])} ${r1(p[4])} ${r1(p[5])} ${r1(p[6])} ${r1(p[7])}`));
       if (x.back) cx.setLineDash([]);
@@ -329,7 +329,7 @@ export function renderServiceMap(cx: Ctx2D, e: ServiceMapEngine, theme: ChartThe
     }
     cx.font = font;
   }
-  const lh = Math.round(fs * 1.45), borderMuted = withAlpha(theme.muted, 0.5);
+  const lh = Math.round(fs * 1.45), borderMuted = withAlpha(theme.muted, 0.35);
   for (const p of e.nodes) {
     const n = p.node, bad = e.failing(n.errors, n.requests), sel = p.index === e.selected;
     cx.globalAlpha = e.nodeLit(p.index) ? 1 : 0.35;
@@ -337,7 +337,7 @@ export function renderServiceMap(cx: Ctx2D, e: ServiceMapEngine, theme: ChartThe
     cx.strokeStyle = sel ? theme.selection : bad ? red : borderMuted; cx.lineWidth = sel || bad ? 1.5 : 1;
     roundRectPath(cx, p.x + 0.5, p.y + 0.5, p.w - 1, p.h - 1, 6); cx.stroke();
     const narrow = p.w < 90, tx = p.x + (narrow ? 9 : 13), room = p.x + p.w - (narrow ? 4 : 8) - tx;
-    cx.fillStyle = p.color; cx.fillRect(p.x + (narrow ? 3 : 4), p.y + 6, 3, p.h - 12);
+    cx.fillStyle = p.color; roundRectPath(cx, p.x + (narrow ? 3 : 5), p.y + 7, 3, p.h - 14, 1.5); cx.fill();
     const ty = p.y + (p.h - lh * (e.compact ? 1 : 2) + (lh - fs)) / 2, share = n.errors ? formatValue(n.errors / n.requests, "percentunit") : "";
     cx.textAlign = "left"; cx.textBaseline = "top";
     if (e.compact) {

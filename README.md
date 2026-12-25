@@ -31,7 +31,8 @@ draws on NSH's native `<Canvas>`, so it runs on every NSH platform, and ships as
   series, and a shared crosshair and zoom
   across panels (`createChartSync`).
 - **Accessible**: the chart reads as its title, the time and every value under the cursor; keyboard
-  navigation; the series palette is the color-blind-checked one from nsh-graph.
+  navigation; the series palette is checked for color blindness, and leaves red and
+  orange to errors and warnings.
 
 ## Use
 
@@ -89,13 +90,13 @@ decrease. `NaN` is a missing value.
 | `y2` | | The second y axis, on the right, for the series with `axis: "right"`: `{ unit?, min?, max?, softMin?, softMax? }`, as `unit`, `yMin`, `yMax`, `softMin` and `softMax` are for the left one. It shows when a series is on it. |
 | `window` | all data | Live: the last `window` ms, following new samples. |
 | `thresholds` | | `{ value, color?, label?, dash?, axis? }[]` |
-| `annotations` | | `{ time, end?, label?, color? }[]`: moments, or spans with `end`. |
+| `annotations` | | `{ time, end?, label?, color? }[]`: moments, or spans with `end`. Labels sit in a strip above the plot, off the data. |
 | `timeZone` | `"local"` | or `"utc"`. |
 | `legend` | `true` | Values at the cursor (or the newest); a press toggles the series. |
 | `dragMode` | `"zoom"` | What a mouse drag does: `"zoom"` (a box) or `"pan"`. |
 | `sync` | | `createChartSync()`: a shared crosshair and zoom. |
 | `controller` | | `createChartController()`. |
-| `colors` | theme | `background`, `text`, `muted`, `grid`, `cursor`, `selection`, `palette`. |
+| `colors` | theme | `background`, `text`, `muted`, `grid`, `cursor`, `selection`, `error`, `palette`, and `surface`: what the chart sits on, for the gaps and label backs drawn in it (default `background`, else the theme's card). |
 | `fontFamily` / `fontSize` | `"system-ui"` / 11 | |
 | `onCursor(info)` | | The sample under the cursor and each series' value, or null. |
 | `onRangeChange(range)` | | `[x0, x1]` after a zoom or pan, `null` when following again. |
@@ -143,7 +144,7 @@ column's percentiles. With `sync`, the heatmap shares the crosshair with linked 
 and the incident shows as a separate band at about 1 s that the p99 line jumps to.
 
 **Exemplars** tie the heatmap to traces: `addExemplar({ time, value, id, error?, attributes? })` keeps one per cell (the
-newest). Each shows as a diamond, red for errors, and `onExemplarClick(ex)` opens its trace. Where many would overlap,
+newest). Each shows as a small diamond, larger and red for errors, and `onExemplarClick(ex)` opens its trace. Where many would overlap,
 the errors and the slowest are kept, at least 12 points apart, so a busy minute shows a few. In the example, every
 traced request is an exemplar and a press opens it on the Traces tab.
 
@@ -166,7 +167,8 @@ logs.append({ time: Date.now(), level: "error", message: "charge failed", servic
 The view has level toggles with counts, a search box (message, service and attributes, case-insensitive), a
 stacked histogram of volume per level, and the lines newest first in a virtualized `List`. Drag across the histogram
 or tap a bar to narrow the list to that time; double-tap to show everything again. Scrolled down, the lines you are
-reading stay in place as new ones arrive. Press a line to see its
+reading stay in place as new ones arrive. Color starts at `warn`: the levels below are shades of slate, and error
+lines are tinted. Press a line to see its
 attributes and its trace link. Lines may arrive a little out of order, and the oldest are dropped past `maxEntries`.
 Props: `data` (a `LogStore` or `LogEntry[]`), `levels`, `search`, `toolbar`, `histogram`, `histogramHeight`,
 `order` (`"newest"` / `"oldest"`), `window`, `timeZone`, `levelColors`, `onSelect`, `onTraceClick`,
@@ -188,11 +190,11 @@ const spans: Span[] = [
 ```
 
 Each span gets a row: its name indented under its parent, and a bar colored by service. Error spans have
-a red edge inside their bar, bars off the critical path are faded, and span events are diamonds on the bars (red for exceptions;
+a red line under their bar, bars off the critical path are faded, and span events are diamonds on the bars (red for exceptions;
 the tooltip lists them). A controlled `selected` scrolls its row into view. Press a row to select it, or its triangle to fold its
 children. Drag across the timeline to zoom, Ctrl/⌘ + scroll to zoom, scroll through the rows, Shift + scroll to
 pan, double-click to zoom out. Above the time axis, an overview shows every span of the trace (folded or not)
-with the range in view outlined: drag across it to zoom to a range, tap it to move there (`minimap={false}` hides it).
+with the range in view marked: drag across it to zoom to a range, tap it to move there (`minimap={false}` hides it).
 ↑/↓ select, ←/→ fold, 0 zooms out. Only the rows in view are drawn: in the test,
 a trace of 10,000 spans draws under 100 labels. Props: `spans` (a `Span[]` or a `TraceModel`), `rowHeight`,
 `labelWidth`, `criticalPath`, `collapsed`, `selected`, `onSelect`. `TraceModel` gives the rows, each span's
@@ -206,8 +208,8 @@ self time and the critical path, headless.
 
 Two traces of one operation, call by call. Spans are matched by their place in the tree: the chain of service
 and name from the root, with repeats paired in order, so retries line up. Each row shows the baseline's bar
-in grey above the other trace's bar. That bar is red where the call got slower or is new, and blue where it
-got faster or is gone. The change is shown at the end of the row, and changes under 1 ms or 10% stay neutral.
+in grey above the other trace's bar. That bar is red for the time a slower call added and for a new
+call, and blue where the call got faster or is gone. The change is shown at the end of the row, and changes under 1 ms or 10% stay neutral.
 The summary counts slower, faster, new and gone calls, and the screen-reader label names the call that added
 the most time. "Changed calls only" in the legend (or `changedOnly` to start that way) hides the calls that
 stayed the same, unless something below them changed, and says how many it hid. From the keyboard, up and down walk the rows, Home and End go to the ends, left and

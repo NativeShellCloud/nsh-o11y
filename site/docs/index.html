@@ -270,7 +270,7 @@ mount(App);</pre>
           <tr><td><code>y2</code></td><td class="d"></td><td>A second y axis on the right for series with <code>axis: "right"</code>: <code>{ unit?, min?, max?, softMin?, softMax? }</code>. It shows when a series is on it.</td></tr>
           <tr><td><code>window</code></td><td class="d">all data</td><td>Live: show the last <code>window</code> ms, following new samples.</td></tr>
           <tr><td><code>thresholds</code></td><td class="d"></td><td><code>{ value, color?, label?, dash?, axis? }[]</code>: horizontal lines for SLOs and alert thresholds. <code>dash</code> defaults to <code>[4, 4]</code>; <code>[]</code> is solid.</td></tr>
-          <tr><td><code>annotations</code></td><td class="d"></td><td><code>{ time, end?, label?, color? }[]</code>: moments (deploys), or spans of time with <code>end</code> (incidents).</td></tr>
+          <tr><td><code>annotations</code></td><td class="d"></td><td><code>{ time, end?, label?, color? }[]</code>: moments (deploys), or spans of time with <code>end</code> (incidents). Labels sit in a strip above the plot, off the data.</td></tr>
           <tr><td><code>timeZone</code></td><td class="d">"local"</td><td>Or <code>"utc"</code>.</td></tr>
           <tr><td><code>legend</code></td><td class="d">true</td><td>A legend with each series' value at the cursor (or the newest). Pressing a series toggles it.</td></tr>
           <tr><td><code>dragMode</code></td><td class="d">"zoom"</td><td>What a mouse drag does: <code>"zoom"</code> (a box) or <code>"pan"</code>. A pen drags as a mouse does. Shift-drag pans either way, and touch always pans.</td></tr>
@@ -383,7 +383,7 @@ latency.addExemplar({ time, value, id: traceId, error: true });
         </tbody>
       </table></div>
       <p>Methods: <code>add(t, values)</code>, <code>addCounts(t, counts)</code> for pre-bucketed histograms, <code>addExemplar(ex)</code>, <code>quantile(column, q)</code>, <code>column(i)</code>, <code>length()</code>, <code>clear()</code>.</p>
-      <p><b>Exemplars</b> link cells to traces. An exemplar is <code>{ time, value, id, error?, attributes? }</code>, and the store keeps the newest one per cell. Each shows as a diamond, red for errors. Where many would overlap, the errors and the slowest are kept, at least 12 points apart.</p>
+      <p><b>Exemplars</b> link cells to traces. An exemplar is <code>{ time, value, id, error?, attributes? }</code>, and the store keeps the newest one per cell. Each shows as a small diamond, larger and red for errors. Where many would overlap, the errors and the slowest are kept, at least 12 points apart.</p>
       <h3>Props</h3>
       <div class="table"><table>
         <thead><tr><th>Prop</th><th>Default</th><th>Description</th></tr></thead>
@@ -438,7 +438,7 @@ logs.append({ time: Date.now(), level: "error", message: "charge failed", servic
           <tr><td><code>order</code></td><td class="d">"newest"</td><td>Newest line first, or <code>"oldest"</code>.</td></tr>
           <tr><td><code>window</code></td><td class="d">all</td><td>Live: the histogram shows the last <code>window</code> ms.</td></tr>
           <tr><td><code>timeZone</code></td><td class="d">"local"</td><td></td></tr>
-          <tr><td><code>levelColors</code></td><td class="d"></td><td>Colors per level, over the defaults (<code>LOG_LEVEL_COLORS</code>).</td></tr>
+          <tr><td><code>levelColors</code></td><td class="d"></td><td>Colors per level, over the defaults (<code>LOG_LEVEL_COLORS</code>, and <code>LOG_LEVEL_COLORS_DARK</code> on a dark theme). By default color starts at <code>warn</code>: the levels below are shades of slate.</td></tr>
           <tr><td><code>colors</code>, <code>fontFamily</code>, <code>fontSize</code></td><td class="d"></td><td>See <a href="#theming">Colors and fonts</a>.</td></tr>
           <tr><td><code>onSelect(entry)</code></td><td class="d"></td><td>A line was opened, or closed (<code>null</code>).</td></tr>
           <tr><td><code>onTraceClick(traceId, entry)</code></td><td class="d"></td><td>The trace link of an opened line was pressed.</td></tr>
@@ -465,7 +465,7 @@ const spans: Span[] = [
   { spanId: "b", parentId: "a", name: "PaymentService.Charge", service: "payment", start: 31, duration: 41, status: "error" },
 ];
 &lt;TraceWaterfall spans={spans} onSelect={(span) =&gt; showDetails(span)} style={{ flex: 1 }} /&gt;</pre>
-      <p>Each span gets a row, indented under its parent, with a bar colored by service. Error spans have a red edge, bars off the critical path are faded, and span events show as diamonds (red for exceptions). Above the time axis, an overview shows the whole trace with the visible range outlined. Only the rows in view are drawn, so a 50,000-span trace scrolls in about 3 ms a frame.</p>
+      <p>Each span gets a row, indented under its parent, with a bar colored by service. Error spans have a red line under their bar, bars off the critical path are faded, and span events show as diamonds (red for exceptions). Above the time axis, an overview shows the whole trace with the visible range marked. Only the rows in view are drawn, so a 50,000-span trace scrolls in about 3 ms a frame.</p>
       <h3><code>Span</code></h3>
 <pre data-lang="ts">interface Span {
   spanId: string;
@@ -514,7 +514,7 @@ const spans: Span[] = [
       <p>Two traces of the same operation, compared call by call: a slow or failed trace next to a healthy one.</p>
 <pre data-lang="tsx">&lt;TraceComparison a={healthySpans} b={slowSpans} aLabel="healthy" bLabel="this trace"
   onSelect={(row) =&gt; open(row.b)} style={{ flex: 1 }} /&gt;</pre>
-      <p>Spans are matched by their position in the tree: the chain of service and name from the root, with repeated calls paired in order, so retries line up. Each row shows the baseline's bar in grey above the other trace's bar. The bar is red where the call got slower or is new, and blue where it got faster or is gone. Changes under 1 ms or 10% count as unchanged. The summary counts slower, faster, new and gone calls. "Changed calls only" in the legend hides the calls that stayed the same, unless something below them changed.</p>
+      <p>Spans are matched by their position in the tree: the chain of service and name from the root, with repeated calls paired in order, so retries line up. Each row shows the baseline's bar in grey above the other trace's bar. The bar is red for the time a slower call added and for a new call, and blue where the call got faster or is gone. Changes under 1 ms or 10% count as unchanged. The summary counts slower, faster, new and gone calls. "Changed calls only" in the legend hides the calls that stayed the same, unless something below them changed.</p>
       <div class="table"><table>
         <thead><tr><th>Prop</th><th>Default</th><th>Description</th></tr></thead>
         <tbody>
@@ -641,13 +641,14 @@ matchedValue(root, "parse")                     // samples in frames matching a 
         <thead><tr><th>Field</th><th>Description</th></tr></thead>
         <tbody>
           <tr><td><code>background</code></td><td>Fill behind the plot. Default transparent.</td></tr>
+          <tr><td><code>surface</code></td><td>What the chart sits on, for the gaps and label backs drawn in it. Default: <code>background</code>, else the theme's <code>card</code> token.</td></tr>
           <tr><td><code>text</code></td><td>Titles and values.</td></tr>
           <tr><td><code>muted</code></td><td>Axis labels.</td></tr>
           <tr><td><code>grid</code></td><td>Grid lines.</td></tr>
           <tr><td><code>cursor</code></td><td>The crosshair.</td></tr>
           <tr><td><code>selection</code></td><td>The drag-to-zoom box.</td></tr>
           <tr><td><code>error</code></td><td>Failed calls and services. Default: the theme's <code>destructive</code> token.</td></tr>
-          <tr><td><code>palette</code></td><td>Series colors in order. The defaults are <code>PALETTE_LIGHT</code> and <code>PALETTE_DARK</code>, checked for color blindness.</td></tr>
+          <tr><td><code>palette</code></td><td>Series colors in order. The defaults are <code>PALETTE_LIGHT</code> and <code>PALETTE_DARK</code>, checked for color blindness. They leave red and orange to errors and warnings.</td></tr>
         </tbody>
       </table></div>
     </section>

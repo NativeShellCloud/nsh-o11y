@@ -1,6 +1,6 @@
 /** Pure-TS state of one time-series chart: store, series, plot layout, viewport, cursor, and selection. */
 import { inRect, Viewport1D } from "./draw";
-import { formatTimeFull, formatValue, niceRange, timeTicks, valueTicks, type Tick, type TimeZone, type Unit } from "./scale";
+import { formatTimeFull, formatValue, niceRange, timeTicks, unitSuffix, valueTicks, type Tick, type TimeZone, type Unit } from "./scale";
 import type { SeriesStore } from "./store";
 import type { Annotation, AxisOptions, AxisSide, CursorInfo, ResolvedSeries, SeriesOptions, Threshold } from "./types";
 
@@ -15,7 +15,7 @@ export const DEFAULT_CHART_OPTIONS: ChartOptions = Object.freeze({
   xTickGap: 90, yTickGap: 34, fontSize: 11,
 });
 export interface Rect { left: number; top: number; width: number; height: number; }
-const MIN_SPAN = 1;
+const MIN_SPAN = 1, LANE_MIN_HEIGHT = 120;
 
 export class ChartEngine {
   store: SeriesStore | null = null; series: ResolvedSeries[] = [];
@@ -23,6 +23,8 @@ export class ChartEngine {
   width = 0; height = 0; plot: Rect = { left: 0, top: 0, width: 0, height: 0 };
   follow = true; y0 = 0; y1 = 1; hasY2 = false; y20 = 0; y21 = 1;
   xTicks: Tick[] = []; xStep = 0; yTicks: number[] = []; yStep = 0; y2Ticks: number[] = []; y2Step = 0;
+  /** Height of the lane above the plot, for annotation labels and the axes' units: off the data. 0 when there is nothing to put in it, or no room. */
+  lane = 0;
   cursorPx: number | null = null; cursorTime: number | null = null; cursorIndex = -1;
   selection: { from: number; to: number } | null = null;
   measure: (text: string) => number = (t) => t.length * 6.2;
@@ -74,14 +76,17 @@ export class ChartEngine {
 
   private layoutAxis(y0: number, y1: number, h: number, unit: Unit) {
     const ticks = valueTicks(y0, y1, h, this.options.yTickGap), step = ticks.length > 1 ? ticks[1] - ticks[0] : y1 - y0;
-    let w = 0; for (const v of ticks) w = Math.max(w, this.measure(formatValue(v, unit, step || undefined)));
+    let w = this.lane ? this.measure(unitSuffix(unit)) : 0; for (const v of ticks) w = Math.max(w, this.measure(this.tickText(v, unit, step)));
     return { ticks, step, pad: Math.ceil(w + 10) };
   }
 
   update() {
     if (this.follow) [this.vx.v0, this.vx.v1] = this.followRange();
-    const o = this.options, rawTop = Math.round(o.fontSize * 0.75), bottomAxis = Math.round(o.fontSize * 2.2);
+    const o = this.options, bottomAxis = Math.round(o.fontSize * 2.2);
     const availH = Math.max(0, this.height), availW = Math.max(0, this.width);
+    const wantsLane = !!unitSuffix(o.unit) || (this.hasY2 && !!unitSuffix(this.unitOf("right"))) || o.annotations.some((a) => a.label);
+    this.lane = wantsLane && availH >= LANE_MIN_HEIGHT ? Math.round(o.fontSize * 1.7) : 0;
+    const rawTop = Math.round(o.fontSize * 0.75) + this.lane;
     const top = availH > 0 ? Math.min(rawTop, Math.max(0, availH - 1)) : 0;
     const h = availH > 0 ? Math.max(1, Math.min(availH - top, availH - rawTop - bottomAxis)) : 0, axisH = Math.max(1, h);
     this.autoY(axisH);
@@ -97,6 +102,11 @@ export class ChartEngine {
     this.xTicks = t.ticks; this.xStep = t.step; this.updateCursor();
   }
 
+  /** A tick's label: its unit is left to the lane when there is one, instead of repeated on every line. */
+  tickText(v: number, unit: Unit, step: number) {
+    const text = formatValue(v, unit, step || undefined), suffix = this.lane ? unitSuffix(unit) : "";
+    return suffix && text.endsWith(suffix) ? text.slice(0, -suffix.length).trimEnd() : text;
+  }
   formatY(v: number) { return formatValue(v, this.options.unit, this.yStep || undefined); }
   formatY2(v: number) { return formatValue(v, this.unitOf("right"), this.y2Step || undefined); }
   unitOf(axis: AxisSide): Unit { return axis === "right" ? (this.options.y2.unit ?? this.options.unit) : this.options.unit; }

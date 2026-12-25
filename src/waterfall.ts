@@ -1,6 +1,6 @@
 /** Trace waterfall engine and two-layer renderer: tree column, timeline bars, minimap, events. Pure TS. */
 import {
-  diamondPath, drawDiamonds, drawRowHover, drawSelection, drawTimelineBodyChrome, drawTimelineTicks,
+  crisp, diamondPath, drawDiamonds, drawRowHover, drawSelection, drawTimelineBodyChrome, drawTimelineTicks,
   drawTooltip, fillBg, fitText, r1, RectBatch, ScrollState, Viewport1D, withClip, type TooltipLine,
 } from "./draw";
 import { ERROR_COLOR } from "./palette";
@@ -10,7 +10,8 @@ import type { SpanEvent, TraceModel, WaterfallRow } from "./traces";
 import type { ChartTheme } from "./types";
 
 export { ERROR_COLOR };
-const ERROR_EDGE = 1.5;
+/** A failed span's bar keeps its service's color, over a line in the error color. */
+const ERROR_LINE = 2.5, BAR_RADIUS = 2;
 export const isErrorEvent = (ev: SpanEvent) => /exception|error|fail/i.test(ev.name);
 export interface WaterfallOptions { rowHeight: number; labelWidth: number; criticalPath: boolean; minimap: boolean; }
 
@@ -194,15 +195,14 @@ export function renderWaterfall(cx: Ctx2D, e: WaterfallEngine, theme: ChartTheme
       if (rr > l) {
         const w = Math.max(1, rr - l), batch = cp && !e.critical.has(s.spanId) ? faded : bars;
         if (s.status === "error") {
-          errors.add(errColor, l, by, w, bh);
-          if (w > 2 * ERROR_EDGE && bh > 2 * ERROR_EDGE) batch.add(e.colorOf(row), l + ERROR_EDGE, by + ERROR_EDGE, w - 2 * ERROR_EDGE, bh - 2 * ERROR_EDGE);
-        } else batch.add(e.colorOf(row), l, by, w, bh);
+          batch.add(e.colorOf(row), l, by, w, bh - ERROR_LINE - 1, BAR_RADIUS);
+          errors.add(errColor, l, by + bh - ERROR_LINE, w, ERROR_LINE);
+        } else batch.add(e.colorOf(row), l, by, w, bh, BAR_RADIUS);
       }
       if (s.events) for (const ev of s.events) {
         const x = e.toPx(ev.time - m.start);
         if (x < tl.left - 4 || x > tl.left + tl.width + 4) continue;
-        const d = diamondPath(x, cy, 4);
-        if (isErrorEvent(ev)) errMarks += d; else marks += d;
+        if (isErrorEvent(ev)) errMarks += diamondPath(x, cy, 5); else marks += diamondPath(x, cy, 3.5);
       }
       if (row.children) {
         const tx = 6 + row.depth * 14;
@@ -212,12 +212,12 @@ export function renderWaterfall(cx: Ctx2D, e: WaterfallEngine, theme: ChartTheme
     errors.fill(cx, path); bars.fill(cx, path);
     cx.globalAlpha = 0.4; faded.fill(cx, path); cx.globalAlpha = 1;
     if (toggles) { cx.fillStyle = theme.muted; cx.fill(path(toggles)); }
-    drawDiamonds(cx, path, marks, theme.surface, theme.text);
-    drawDiamonds(cx, path, errMarks, theme.surface, errColor);
+    drawDiamonds(cx, path, marks, theme.text, theme.surface);
+    drawDiamonds(cx, path, errMarks, errColor, theme.surface);
     cx.textBaseline = "middle";
     for (let i = first; i <= last; i++) {
       const row = e.rows[i], s = row.span, y = e.rowTop(i) + rh / 2, x = 20 + row.depth * 14, nameMax = e.labelWidth - x - 14;
-      dots.add(e.colorOf(row), x, y - 4, 3, 8);
+      dots.add(e.colorOf(row), x, y - 5, 3, 10, 1);
       cx.textAlign = "left"; cx.fillStyle = s.status === "error" ? errColor : theme.text;
       const name = fitText(cx, font, s.name, nameMax);
       cx.fillText(name, r1(x + 8), r1(y));
@@ -243,10 +243,13 @@ export function renderWaterfall(cx: Ctx2D, e: WaterfallEngine, theme: ChartTheme
     if (!e.zoomed) draw();
     else {
       const a = e.miniPx(e.v0), b = e.miniPx(e.v1);
-      cx.globalAlpha = 0.3; draw(); cx.globalAlpha = 1;
+      cx.globalAlpha = 0.25; draw(); cx.globalAlpha = 1;
+      // The range in view: a tint between two thin edges.
+      drawSelection(cx, a, Math.max(a + 2, b), 0, e.mini - 1, theme.selection, 0.06);
       withClip(cx, r1(a), 0, r1(Math.max(1, b - a)), e.mini, draw);
-      cx.strokeStyle = theme.selection; cx.lineWidth = 1.5;
-      cx.beginPath(); cx.rect(r1(a), 2, r1(Math.max(2, b - a)), e.mini - 4); cx.stroke();
+      cx.globalAlpha = 0.6; cx.strokeStyle = theme.selection; cx.lineWidth = 1; cx.beginPath();
+      for (const x of [crisp(a), crisp(Math.max(a + 2, b))]) { cx.moveTo(x, 0); cx.lineTo(x, e.mini - 1); }
+      cx.stroke(); cx.globalAlpha = 1;
     }
   }
   const summary = m ? `${m.spans.length} spans · ${m.services.length} services · ${formatValue(m.duration, "ms")}` : "No trace";

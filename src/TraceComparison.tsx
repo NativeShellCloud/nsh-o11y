@@ -2,6 +2,7 @@
 import { Text, View, effect, signal, untracked, type KeyEvent, type MouseEvent, type ViewStyle, type WheelEvent } from "nsh";
 import { ComparisonEngine, FASTER, SLOWER, renderComparison, renderComparisonOverlay, type ComparisonRow } from "./tracediff";
 import { TraceModel, type Span } from "./traces";
+import { withAlpha } from "./palette";
 import type { CommonChartProps } from "./types";
 import { DualCanvas, PATH, setupCtx, tid, useDragGesture, useFrameScheduler, useTheme, wheelDelta } from "./ui-utils";
 
@@ -49,9 +50,9 @@ export function TraceComparison(props: TraceComparisonProps) {
   return (
     <View style={{ flexDirection: "column", gap: 6, ...props.style }} class={props.class} testID={props.testID}>
       <View class="flex-row flex-wrap items-center" style={{ columnGap: 14, rowGap: 4 }} testID={tid(props.testID, "legend")}>
-        <View class="flex-row items-center" style={{ gap: 6 }}><View style={{ width: 14, height: 4, borderRadius: 2, backgroundColor: theme().muted }} /><Text class="text-xs text-muted-foreground">{props.aLabel ?? "baseline"}</Text></View>
+        <View class="flex-row items-center" style={{ gap: 6 }}><View style={{ width: 14, height: 4, borderRadius: 2, backgroundColor: withAlpha(theme().muted, 0.4) }} /><Text class="text-xs text-muted-foreground">{props.aLabel ?? "baseline"}</Text></View>
         <View class="flex-row items-center" style={{ gap: 6 }}>
-          <View style={{ width: 7, height: 4, borderTopLeftRadius: 2, borderBottomLeftRadius: 2, backgroundColor: SLOWER }} />
+          <View style={{ width: 7, height: 4, borderTopLeftRadius: 2, borderBottomLeftRadius: 2, backgroundColor: theme().error ?? SLOWER }} />
           <View style={{ width: 7, height: 4, borderTopRightRadius: 2, borderBottomRightRadius: 2, backgroundColor: FASTER, marginLeft: -6 }} />
           <Text class="text-xs text-muted-foreground">{`${props.bLabel ?? "this trace"}: slower or new / faster or gone`}</Text>
         </View>

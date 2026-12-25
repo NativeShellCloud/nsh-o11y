@@ -24,6 +24,8 @@ export interface Annotation {
 export interface ChartColors {
   background?: string; text?: string; muted?: string; grid?: string;
   cursor?: string; selection?: string; error?: string; palette?: readonly string[];
+  /** What the chart sits on, for the gaps and label backs drawn in it. `background`, else the theme's card. */
+  surface?: string;
 }
 
 export interface ChartTheme {

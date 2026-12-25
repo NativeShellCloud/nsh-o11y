@@ -194,6 +194,9 @@ function duration(v: number, unit: "ns" | "ms" | "s", step?: number): string {
   return String(v);
 }
 
+/** What follows every value of a rate unit (`"req/s"`), or "" when the text after the number varies or is part of it. */
+export function unitSuffix(unit: Unit): string { return typeof unit === "string" ? (SCALED_UNITS[unit]?.[2] ?? "").trim() : ""; }
+
 export function formatValue(v: number, unit: Unit = "short", step?: number): string {
   if (v !== v) return "–";
   if (typeof unit === "function") return unit(v);

@@ -1,4 +1,4 @@
-import { List, colorScheme, computed, mount, setColorScheme, signal, Text, View, windowSize, type JSX } from "nsh";
+import { List, colorScheme, computed, mount, setColorScheme, signal, Text, token, View, windowSize, type JSX } from "nsh";
 import {
   FlameGraph,
   Heatmap,
@@ -33,25 +33,24 @@ const TABS: { id: Tab; label: string }[] = [
   { id: "profiles", label: "Profiles" },
 ];
 
-function Button(props: { label: string; onPress: () => void; active?: boolean; testID?: string }) {
+function Button(props: { label: string; onPress: () => void; testID?: string }) {
   return (
     <View
       role="button"
       testID={props.testID}
-      accessibilityState={{ selected: !!props.active }}
       onPress={props.onPress}
-      class={`rounded-md px-3 py-1.5 ${props.active ? "bg-primary" : "bg-secondary hover:bg-accent active:bg-accent"}`}
+      class="rounded-md px-3 py-1.5 bg-secondary hover:bg-accent active:bg-accent"
     >
-      <Text class={`text-sm ${props.active ? "text-primary-foreground" : "text-secondary-foreground"}`}>{props.label}</Text>
+      <Text class="text-sm text-secondary-foreground">{props.label}</Text>
     </View>
   );
 }
 
-/** A small toggle in a panel's header. */
-function Segment(props: { label: string; active: boolean; onPress: () => void; testID?: string }) {
+/** A small toggle in a panel's header: one look for every choice between views. */
+function Segment(props: { label: string; active: boolean; onPress: () => void; testID?: string; role?: "tab" | "button" }) {
   return (
     <View
-      role="tab"
+      role={props.role ?? "tab"}
       testID={props.testID}
       accessibilityState={{ selected: props.active }}
       onPress={props.onPress}
@@ -104,6 +103,9 @@ const sizes = () => (nativeBackend() ? [100_000, 1_000_000, 10_000_000, 50_000_0
 
 const SLO = 250;
 
+/** p50, p95, p99: one quantity at three depths, so one hue at three strengths, the tail the strongest. */
+const percentileColors = () => (colorScheme() === "dark" ? ["#3d5f9f", "#6f9af0", "#b9d0ff"] : ["#8fb0ee", "#4d7de0", "#1f4391"]);
+
 function App() {
   // ---- Live service metrics, one sample every 100 ms, the last 5 minutes shown.
   const STEP = 100;
@@ -147,7 +149,7 @@ function App() {
   }
   let logT = start;
   annotations.set([
-    { time: start - 200_000, label: "deploy v2.14", color: "#6250d6" },
+    { time: start - 200_000, label: "deploy v2.14" },
     { time: incident[0], end: incident[1], label: "incident #812", color: "#e34948" },
   ]);
   const live = signal(true);
@@ -342,7 +344,7 @@ function App() {
                 style={{ gap: 1 }}
               >
                 <View class="flex-row items-center" style={{ gap: 6 }}>
-                  <View style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: bad() ? "#e34948" : "#1baf7a" }} />
+                  <View style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: bad() ? "#e34948" : token("border") }} />
                   <Text class="text-xs text-foreground" style={{ flex: 1, numberOfLines: 1 }}>
                     {root().name}
                   </Text>
@@ -463,10 +465,12 @@ function App() {
           <Text class="text-sm font-medium text-foreground" style={{ flex: 1 }}>
             {`CPU profile · v2.14 · ${profile().value.toLocaleString()} samples`}
           </Text>
-          <Button label="Flame graph" active={!sandwich()} onPress={() => sandwich.set(false)} testID="view-flame" />
-          <Button label="Sandwich" active={sandwich()} onPress={() => sandwich.set(true)} testID="view-sandwich" />
+          <Segment role="button" label="Flame graph" active={!sandwich()} onPress={() => sandwich.set(false)} testID="view-flame" />
+          <Segment role="button" label="Sandwich" active={sandwich()} onPress={() => sandwich.set(true)} testID="view-sandwich" />
+          {sandwich() ? null : <View class="bg-border" style={{ width: 1, height: 14 }} />}
           {sandwich() ? null : (
-            <Button
+            <Segment
+              role="button"
               label="Compare with v2.13"
               active={compare()}
               onPress={() => compare.update((v) => !v)}
@@ -475,13 +479,14 @@ function App() {
           )}
         </View>
         {sandwich() ? (
-          <SandwichView testID="sandwich" profile={profile()} fn={highlight() || top()[0].name} style={{ flex: 1 }} />
+          <SandwichView testID="sandwich" profile={profile()} fn={highlight() || top()[0].name} rowHeight={22} style={{ flex: 1 }} />
         ) : (
           <FlameGraph
             testID="flame"
             profile={profile()}
             baseline={compare() ? baseline() : undefined}
             highlight={highlight()}
+            rowHeight={22}
             style={{ flex: 1 }}
           />
         )}
@@ -623,7 +628,7 @@ function App() {
             <TimeSeriesChart
               testID="latency"
               data={latency}
-              series={[{ label: "p50", width: 1.25 }, { label: "p95", width: 1.25 }, { label: "p99", width: 1.25 }]}
+              series={["p50", "p95", "p99"].map((label, i) => ({ label, width: 1.25, color: percentileColors()[i] }))}
               unit="ms"
               softMin={0}
               window={WINDOW}
@@ -659,7 +664,8 @@ function App() {
             <View style={{ flex: 1 }} />
             <Each of={sizes()}>
               {(n) => (
-                <Button
+                <Segment
+                  role="button"
                   label={n() >= 1e6 ? `${n() / 1e6}M` : `${n() / 1e3}k`}
                   active={size() === n()}
                   onPress={() => loadBig(n())}
