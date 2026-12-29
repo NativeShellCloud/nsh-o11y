@@ -1,13 +1,13 @@
 /** Side-by-side trace comparison: tree-matched spans, delta classification, engine and renderer. Pure TS. */
 import { drawRowHover, drawTimelineBodyChrome, drawTimelineTicks, drawTooltip, fillBg, fitText, r1, RectBatch, ScrollState, withClip, type TooltipLine } from "./draw";
-import { ERROR_COLOR } from "./palette";
+import { ERROR_COLOR, withAlpha } from "./palette";
 import { fontOf, measureCached, type Ctx2D, type PathFactory } from "./render";
 import { formatValue, valueTicks } from "./scale";
 import type { Span, TraceModel } from "./traces";
 import type { ChartTheme } from "./types";
 
 export interface ComparisonRow { a?: Span; b?: Span; depth: number; name: string; service: string; delta: number; ratio: number; }
-export const SLOWER = ERROR_COLOR, FASTER = "#2a78d6";
+export const SLOWER = ERROR_COLOR, FASTER = "#3f6fd8";
 const EMPTY: readonly Span[] = [];
 
 export function compareTraces(a: TraceModel, b: TraceModel): ComparisonRow[] {
@@ -144,11 +144,17 @@ export function renderComparison(cx: Ctx2D, e: ComparisonEngine, theme: ChartThe
       width: e.width, height: e.height, header: e.header, rowHeight: rh, first, last,
       rowTop: (i) => e.rowTop(i), ticks: e.ticks, toPx: (v) => e.toPx(v), minX: -Infinity, maxX: Infinity,
     });
-    const bars = new RectBatch(), bh = Math.max(3, Math.round(rh * 0.22)), a0 = e.a?.start ?? 0, b0 = e.b?.start ?? 0;
+    const baseline = withAlpha(theme.muted, 0.4), bars = new RectBatch(), bh = Math.max(3, Math.round(rh * 0.22)), a0 = e.a?.start ?? 0, b0 = e.b?.start ?? 0;
     for (let i = first; i <= last; i++) {
       const r = e.rows[i], y = e.rowTop(i);
-      if (r.a) { const x = e.toPx(r.a.start - a0); bars.add(theme.muted, x, y + rh / 2 - bh - 1, Math.max(1, e.toPx(r.a.start - a0 + r.a.duration) - x), bh); }
-      if (r.b) { const x = e.toPx(r.b.start - b0); bars.add(e.colorOf(r, theme.text, slower), x, y + rh / 2 + 1, Math.max(1, e.toPx(r.b.start - b0 + r.b.duration) - x), bh); }
+      if (r.a) { const x = e.toPx(r.a.start - a0); bars.add(baseline, x, y + rh / 2 - bh - 1, Math.max(1, e.toPx(r.a.start - a0 + r.a.duration) - x), bh); }
+      if (r.b) {
+        const x = e.toPx(r.b.start - b0), end = Math.max(x + 1, e.toPx(r.b.start - b0 + r.b.duration)), color = e.colorOf(r, theme.muted, slower);
+        // A slower call is red only for the time it added: the part the baseline took too is not news.
+        const from = r.a && e.kind(r) === "slower" ? Math.max(x, Math.min(end - 1, e.toPx(r.b.start - b0 + r.a.duration))) : x;
+        if (from > x) bars.add(theme.muted, x, y + rh / 2 + 1, from - x, bh);
+        bars.add(color, from, y + rh / 2 + 1, end - from, bh);
+      }
     }
     bars.fill(cx, path); cx.textBaseline = "middle";
     for (let i = first; i <= last; i++) {

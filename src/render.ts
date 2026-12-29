@@ -1,7 +1,8 @@
 /** Two-layer Canvas 2D renderer for `ChartEngine`: plot layer and interactive overlay layer. */
 import type { ChartEngine } from "./chart";
-import { crisp, drawDashedLine, drawSelection, fillBg, r1, roundRectPath, withClip } from "./draw";
-import type { Tick } from "./scale";
+import { crisp, drawDashedLine, drawFloatingBox, drawSelection, fillBg, fitText, r1, withClip } from "./draw";
+import { withAlpha } from "./palette";
+import { unitSuffix, type Tick } from "./scale";
 import type { TraceOptions } from "./store";
 import type { AxisSide, ChartTheme, ResolvedSeries } from "./types";
 
@@ -52,6 +53,8 @@ export function measureCached(cx: Pick<Ctx2D, "measureText"> & { font?: string }
   return w;
 }
 
+/** The middle of the text in the lane above the plot. */
+const laneY = (theme: ChartTheme) => Math.round(theme.fontSize * 0.6);
 export const fontOf = (theme: ChartTheme) => `${theme.fontSize}px ${theme.fontFamily}`;
 
 function closeFillPath(d: string, baseline: number): string {
@@ -102,14 +105,25 @@ export function renderPlot(cx: Ctx2D, engine: ChartEngine, theme: ChartTheme, pa
   fillBg(cx, theme.background, engine.width, engine.height);
   let grid = "";
   for (const v of engine.yTicks) { const y = crisp(engine.toPy(v)); if (y >= plot.top - 1 && y <= bottom + 1) grid += `M${plot.left} ${y}H${right}`; }
-  for (const t of engine.xTicks) grid += `M${crisp(engine.toPx(t.value))} ${plot.top}V${bottom}`;
   if (grid) { cx.strokeStyle = theme.grid; cx.lineWidth = 1; cx.stroke(path(grid)); }
+  // The time axis: one line with a tick a label, not a grid of its own.
+  cx.strokeStyle = withAlpha(theme.muted, 0.45); cx.lineWidth = 1; cx.beginPath();
+  cx.moveTo(plot.left, crisp(bottom)); cx.lineTo(right, crisp(bottom));
+  for (const t of engine.xTicks) { const x = crisp(engine.toPx(t.value)); cx.moveTo(x, crisp(bottom)); cx.lineTo(x, crisp(bottom) + 3); }
+  cx.stroke();
 
   for (const a of o.annotations) {
     if ((a.end ?? a.time) < engine.x0 || a.time > engine.x1) continue;
     const color = a.color ?? theme.muted, x = engine.toPx(a.time);
-    if (a.end !== undefined && a.end > a.time) drawSelection(cx, x, engine.toPx(a.end), plot.top, plot.height, color, 0.1, false, plot.left, right);
-    if (x >= plot.left && x <= right) drawDashedLine(cx, crisp(x), plot.top, crisp(x), bottom, color, [2, 3]);
+    if (a.end !== undefined && a.end > a.time) {
+      const end = engine.toPx(a.end);
+      drawSelection(cx, x, end, plot.top, plot.height, color, 0.08, false, plot.left, right);
+      drawSelection(cx, x, end, plot.top - 1, 2, color, 0.8, false, plot.left, right);
+    }
+    if (x >= plot.left && x <= right) {
+      cx.globalAlpha = 0.7; cx.strokeStyle = color; cx.lineWidth = 1; cx.beginPath();
+      cx.moveTo(crisp(x), engine.lane ? 0 : plot.top); cx.lineTo(crisp(x), bottom); cx.stroke(); cx.globalAlpha = 1;
+    }
   }
 
   let points = 0, samples = 0, traceMs = 0;
@@ -163,8 +177,13 @@ export function renderPlot(cx: Ctx2D, engine: ChartEngine, theme: ChartTheme, pa
     cx.textAlign = align;
     for (const v of ticks) { const y = engine.toPy(v, axis); if (y >= plot.top - 1 && y <= bottom + 1) cx.fillText(fmt(v), x, r1(y)); }
   };
-  drawYLabels(engine.yTicks, "left", "right", plot.left - 6, (v) => engine.formatY(v));
-  if (engine.hasY2) drawYLabels(engine.y2Ticks, "right", "left", right + 6, (v) => engine.formatY2(v));
+  drawYLabels(engine.yTicks, "left", "right", plot.left - 6, (v) => engine.tickText(v, engine.options.unit, engine.yStep));
+  if (engine.hasY2) drawYLabels(engine.y2Ticks, "right", "left", right + 6, (v) => engine.tickText(v, engine.unitOf("right"), engine.y2Step));
+  if (engine.lane) {
+    const y = laneY(theme), y2 = engine.hasY2 ? unitSuffix(engine.unitOf("right")) : "";
+    cx.textAlign = "right"; cx.fillText(unitSuffix(engine.options.unit), plot.left - 6, y);
+    if (y2) { cx.textAlign = "left"; cx.fillText(y2, right + 6, y); }
+  }
   drawXAxisTicks(cx, engine.xTicks, (v) => engine.toPx(v), bottom + Math.round(theme.fontSize * 0.5), engine.width, font);
 
   const fs = theme.fontSize;
@@ -179,9 +198,20 @@ export function renderPlot(cx: Ctx2D, engine: ChartEngine, theme: ChartTheme, pa
     const w = measureCached(cx, font, t.label);
     label(t.label, right - 4 - w, engine.toPy(t.value, axis) - fs - 3, w, t.color ?? theme.muted);
   }
-  for (const a of o.annotations) {
-    if (!a.label || a.time < engine.x0 || a.time > engine.x1) continue;
-    label(a.label, engine.toPx(a.time) + 4, plot.top + 2, measureCached(cx, font, a.label), a.color ?? theme.muted);
+  const named = o.annotations.filter((a) => a.label && a.time >= engine.x0 && a.time <= engine.x1);
+  if (!engine.lane) for (const a of named) label(a.label!, engine.toPx(a.time) + 4, plot.top + 2, measureCached(cx, font, a.label!), a.color ?? theme.muted);
+  else {
+    // Each label right of its line, up to the next one's; left of it near the edge, as a deploy just made is.
+    const at = named.map((a) => ({ a, x: engine.toPx(a.time) })).sort((p, q) => p.x - q.x);
+    let taken = plot.left;
+    cx.textBaseline = "middle";
+    for (let i = 0; i < at.length; i++) {
+      const { a, x } = at[i], w = measureCached(cx, font, a.label!), edge = i + 1 < at.length ? at[i + 1].x : right, before = w > edge - x - 8 && x - 4 - w >= taken;
+      const text = before ? a.label! : fitText(cx, font, a.label!, edge - x - 8);
+      cx.fillStyle = a.color ?? theme.muted;
+      if (text) cx.fillText(text, r1(before ? x - 4 - w : x + 4), laneY(theme));
+      taken = before || !text ? x : x + 8 + measureCached(cx, font, text);
+    }
   }
   return { traceMs, points, samples };
 }
@@ -206,7 +236,6 @@ export function renderOverlay(cx: Ctx2D, engine: ChartEngine, theme: ChartTheme)
   const font = fontOf(theme); cx.font = font;
   const w = measureCached(cx, font, text) + 12, h = theme.fontSize + 8;
   const left = Math.max(0, Math.min(engine.width - w, x - w / 2)), top = bottom + 2;
-  cx.fillStyle = theme.text; roundRectPath(cx, r1(left), r1(top), r1(w), h, 4); cx.fill();
-  cx.fillStyle = theme.surface; cx.textAlign = "center"; cx.textBaseline = "middle";
+  cx.fillStyle = drawFloatingBox(cx, theme, left, top, w, h, 4); cx.textAlign = "center"; cx.textBaseline = "middle";
   cx.fillText(text, r1(left + w / 2), r1(top + h / 2));
 }

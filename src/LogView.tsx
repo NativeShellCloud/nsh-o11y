@@ -1,11 +1,11 @@
 /** `<LogView>`: log explorer with level toggles, search, interactive volume histogram, and virtualized log list. */
 import { List, Text, View, cleanup, computed, effect, signal, untracked, type MouseEvent, type ReadonlyListSource, type ViewStyle } from "nsh";
-import { LOG_LEVEL_COLORS, LOG_LEVELS, LogStore, type LogEntry, type LogLevel } from "./logs";
+import { LOG_LEVEL_COLORS, LOG_LEVEL_COLORS_DARK, LOG_LEVELS, LogStore, type LogEntry, type LogLevel } from "./logs";
 import { LogVolumeEngine, renderLogVolume, renderLogVolumeOverlay } from "./logvolume";
-import { withAlpha } from "./palette";
+import { mixHex, withAlpha } from "./palette";
 import { formatTime, formatTimeFull, type TimeZone } from "./scale";
 import type { CommonChartProps } from "./types";
-import { ChartTitle, DualCanvas, PATH, SearchBox, createDoubleTap, setupCtx, tid, toggleSet, useDragGesture, useFrameScheduler, useTheme, windowRange } from "./ui-utils";
+import { ChartTitle, DualCanvas, PATH, SearchBox, createDoubleTap, isDark, setupCtx, tid, toggleSet, useDragGesture, useFrameScheduler, useTheme, windowRange } from "./ui-utils";
 
 export interface LogViewProps extends CommonChartProps<ViewStyle> {
   data: LogStore | readonly LogEntry[]; title?: string; levels?: LogLevel[]; search?: string;
@@ -39,7 +39,12 @@ export function LogView(props: LogViewProps) {
   const store = computed<LogStore>(() => { const d = props.data; return d instanceof LogStore ? d : untracked(() => LogStore.from(d as LogEntry[])); });
   const shown = signal<ReadonlySet<LogLevel>>(new Set(props.levels ?? LOG_LEVELS));
   const text = signal(props.search ?? ""), range = signal<[number, number] | null>(null), selected = signal<LogEntry | null>(null);
-  const version = signal(0), theme = useTheme(props), colors = computed(() => ({ ...LOG_LEVEL_COLORS, ...props.levelColors }));
+  const version = signal(0), theme = useTheme(props), dark = computed(() => isDark(theme()));
+  const colors = computed(() => ({ ...(dark() ? LOG_LEVEL_COLORS_DARK : LOG_LEVEL_COLORS), ...props.levelColors }));
+  /** The levels a line shows in color: the ones to look at, and any the app gave a color of its own. */
+  const loud = (l: LogLevel) => l === "warn" || l === "error" || l === "fatal" || props.levelColors?.[l] !== undefined;
+  /** A level's color as text: moved toward the text color, as amber on white is too faint to read. */
+  const ink = (l: LogLevel) => (loud(l) ? mixHex(colors()[l], theme().text, dark() ? 0.15 : 0.3) ?? colors()[l] : theme().muted);
   const sched = useFrameScheduler(() => version.update((n) => n + 1));
 
   effect(() => { const st = store(); untracked(() => version.update((n) => n + 1)); cleanup(st.subscribe(sched.invalidatePlot)); });
@@ -127,17 +132,18 @@ export function LogView(props: LogViewProps) {
           // When the store shrinks, this row's effects can run before the list removes it: it keeps its last line until then.
           let last: LogEntry | undefined;
           const item = () => (last = queryState().st.get(raw()) ?? last)!;
-          const open = () => selected() === item(), color = () => colors()[item().level] ?? theme().muted;
+          const open = () => selected() === item(), edge = () => (loud(item().level) ? colors()[item().level] : "transparent");
+          const tint = () => (open() ? withAlpha(theme().selection, 0.08) : item().level === "error" || item().level === "fatal" ? withAlpha(colors()[item().level], dark() ? 0.12 : 0.06) : undefined);
           return (
             <View
               role="button" testID={tid(props.testID, `line-${index()}`)} accessibilityState={{ expanded: open() }}
               accessibilityLabel={`${item().level}, ${formatTimeFull(item().time, 1, tz())}, ${item().message}`}
               onPress={() => select(item())} class="hover:bg-accent"
-              style={{ paddingVertical: 3, paddingHorizontal: 6, borderLeftWidth: 3, borderLeftColor: color(), backgroundColor: open() ? withAlpha(theme().selection, 0.08) : undefined }}
+              style={{ paddingVertical: 3, paddingHorizontal: 6, borderLeftWidth: 2, borderLeftColor: edge(), backgroundColor: tint() }}
             >
               <View style={{ flexDirection: "row", gap: 10, alignItems: "flex-start" }}>
                 <Text class="font-mono text-xs text-muted-foreground" style={{ fontVariant: ["tabular-nums"] }}>{formatTime(item().time, 1, tz())}</Text>
-                <Text class="font-mono text-xs" style={{ color: color(), width: 40 }}>{item().level.toUpperCase()}</Text>
+                <Text class="font-mono text-xs" style={{ color: ink(item().level), width: 40 }}>{item().level}</Text>
                 {item().service ? <Text class="font-mono text-xs text-muted-foreground" style={{ width: 84, numberOfLines: 1 }}>{item().service!}</Text> : null}
                 <Text class="font-mono text-xs text-foreground" style={{ flex: 1, numberOfLines: open() ? 0 : 1 }}>{item().message}</Text>
               </View>

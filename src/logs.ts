@@ -3,8 +3,13 @@ import { bsearch, bsearchNum, Observable } from "./draw";
 
 export type LogLevel = "trace" | "debug" | "info" | "warn" | "error" | "fatal";
 export const LOG_LEVELS: readonly LogLevel[] = ["trace", "debug", "info", "warn", "error", "fatal"];
+/** Color starts at `warn`. The levels below are one slate, fainter the less they matter, so trouble is what shows. */
 export const LOG_LEVEL_COLORS: Record<LogLevel, string> = {
-  trace: "#8a8f98", debug: "#2a78d6", info: "#1baf7a", warn: "#eda100", error: "#e34948", fatal: "#b02a7a",
+  trace: "#d3d9e2", debug: "#b3bdcc", info: "#8796ad", warn: "#eda100", error: "#e34948", fatal: "#a3246e",
+};
+/** The same for a dark surface, where fainter is darker. */
+export const LOG_LEVEL_COLORS_DARK: Record<LogLevel, string> = {
+  trace: "#363c46", debug: "#4b5463", info: "#6b788d", warn: "#eda100", error: "#e34948", fatal: "#d0509b",
 };
 export interface LogEntry { time: number; level: LogLevel; message: string; service?: string; traceId?: string; spanId?: string; attributes?: Record<string, string | number | boolean>; }
 export interface LogFilter { levels?: readonly LogLevel[]; text?: string; from?: number; to?: number; }

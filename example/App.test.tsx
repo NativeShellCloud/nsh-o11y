@@ -1,28 +1,30 @@
 import { expect, open, test } from "nsh/test";
 
-test("shows the dashboard: four charts with their legends", async () => {
+test("shows the dashboard: the headline numbers, each picking the chart under them", async () => {
   const app = await open("./App.tsx", { width: 1240, height: 860 });
-  await app.waitFor("id:traffic-plot");
-  for (const id of ["traffic", "latency", "cpu", "big"]) expect(app.shows(`id:${id}-plot`)).toBe(true);
+  await app.waitFor("id:latency-plot");
+  expect(app.shows("id:heatmap-plot")).toBe(true);
   const texts = app.texts();
-  for (const t of ["Requests", "Latency", "CPU by host", "p99", "web-4", "p99 latency", "Error rate"]) expect(texts).toContain(t);
-  expect(texts.some((t) => t.includes("TypeScript backend"))).toBe(true);
-  // The legend reads the newest values.
+  for (const t of ["Requests", "Error rate", "p99 latency", "CPU", "p99", "Latency distribution", "Failed requests"]) expect(texts).toContain(t);
+  for (const id of ["traffic", "errors", "cpu"]) {
+    await app.press(`id:metric-${id}`);
+    await app.waitFor(`id:${id}-plot`);
+    expect(app.shows("id:latency-plot")).toBe(false);
+  }
+  expect(app.texts()).toContain("web-4");
+  // The numbers read the newest values.
   expect(texts.some((t) => /req\/s$/.test(t))).toBe(true);
   expect(texts.some((t) => /\d+(\.\d+)?%$/.test(t))).toBe(true);
 });
 
-test("latency as a heatmap: switch, hover, switch back", async () => {
+test("the latency heatmap says its newest column, and a failed request opens its trace", async () => {
   const app = await open("./App.tsx", { width: 1240, height: 860, platform: "windows" });
-  await app.waitFor("id:latency-heat");
-  await app.press("id:latency-heat");
   await app.waitFor("id:heatmap-plot");
-  expect(app.shows("id:latency-plot")).toBe(false);
-  expect(app.texts()).toContain("p99");
   expect(app.accessibility("id:heatmap-plot")?.label ?? "").toMatch(/p50 [\d.]+ ms, p99 [\d.]+ ms in the newest column/);
   await app.hover("id:heatmap-plot");
-  await app.press("id:latency-lines");
-  await app.waitFor("id:latency-plot");
+  await app.press("id:failed-0");
+  await app.waitFor("id:waterfall-plot");
+  expect(app.shows("id:span-details")).toBe(true);
 });
 
 test("the legend toggles a series", async () => {
@@ -36,17 +38,23 @@ test("the legend toggles a series", async () => {
 test("dragging zooms, Reset zoom goes back, and live pauses", async () => {
   const app = await open("./App.tsx", { width: 1240, height: 860 });
   await app.waitFor("id:latency-plot");
+  expect(app.shows("id:reset")).toBe(false);
   await app.drag("id:latency-plot", { x: 150, y: 0 });
   await app.wait(200);
+  // The zoom holds for the other metrics too.
+  await app.press("id:metric-cpu");
+  await app.waitFor("id:cpu-plot");
   await app.press("id:reset");
+  await app.wait(100);
+  expect(app.shows("id:reset")).toBe(false);
   await app.press("id:live");
   expect(app.texts()).toContain("Resume");
 });
 
 test("a night asleep, or paused, does not stall the live data", async () => {
   const app = await open("./App.tsx", { width: 1240, height: 860, clock: {} });
-  await app.waitFor("id:traffic-plot");
-  const newest = () => app.accessibility("id:traffic-plot")?.label ?? "";
+  await app.waitFor("id:latency-plot");
+  const newest = () => app.accessibility("id:latency-plot")?.label ?? "";
   const night = 8 * 3_600_000;
   // Catching up on every sample of the night ran past the 2 s a call into JS may take, which fails these steps.
   await app.clock!.fastForward(night);
@@ -62,7 +70,10 @@ test("a night asleep, or paused, does not stall the live data", async () => {
 
 test("loads two million samples in chunks without stalling", async () => {
   const app = await open("./App.tsx", { width: 1240, height: 860 });
+  await app.waitFor("id:tab-big");
+  await app.press("id:tab-big");
   await app.waitFor("id:size-2000000");
+  expect(app.texts().some((t) => t.includes("TypeScript backend"))).toBe(true);
   await app.press("id:size-2000000");
   await app.waitUntil(() => app.texts().some((t) => t.includes("2,000,000 samples")), { timeout: 60_000 });
   expect(app.shows("id:big-plot")).toBe(true);

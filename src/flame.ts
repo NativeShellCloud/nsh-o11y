@@ -1,6 +1,6 @@
 /** Flame graph engine and two-layer renderer: icicle/flame layout, diff coloring, keyboard cursor. Pure TS. */
 import { drawTooltip, fillBatchedPaths, fillBg, fitText, hashString, r1, RectBatch, ScrollState, type TooltipLine } from "./draw";
-import { hex2, withAlpha } from "./palette";
+import { hex2, luminance, withAlpha } from "./palette";
 import { diffRatio, type ProfileNode } from "./profile";
 import { fontOf, type Ctx2D, type PathFactory } from "./render";
 import { formatValue, type Unit } from "./scale";
@@ -16,11 +16,16 @@ function hsl(h: number, s: number, l: number) {
   return `#${hex2(f(0) * 255)}${hex2(f(8) * 255)}${hex2(f(4) * 255)}`;
 }
 
-const WARM_LIGHT = Array.from({ length: SHADES }, (_, i) => hsl(6 + (i * 44) / SHADES, 0.82, 0.62 + ((i * 7) % 5) * 0.025));
-const WARM_DARK = Array.from({ length: SHADES }, (_, i) => hsl(6 + (i * 44) / SHADES, 0.62, 0.5 + ((i * 7) % 5) * 0.02));
+// Sand to amber, stopping short of red: in a diff red means "more", and no module is an error.
+const WARM_LIGHT = Array.from({ length: SHADES }, (_, i) => hsl(24 + (i * 24) / SHADES, 0.68, 0.7 + ((i * 7) % 5) * 0.03));
+const WARM_DARK = Array.from({ length: SHADES }, (_, i) => hsl(24 + (i * 24) / SHADES, 0.42, 0.5 + ((i * 7) % 5) * 0.03));
+/** The root that only adds the profile up: not a function, so not a module's color. */
+const isTotal = (name: string) => /^(all|root|total)$/i.test(name);
+const TOTAL_LIGHT = hsl(36, 0.12, 0.88), TOTAL_DARK = hsl(36, 0.05, 0.3), INK_DARK = "#1c1a17", INK_LIGHT = "#f3f1ec";
 const diffRamp = (dark: boolean) => Array.from({ length: DIFF_STEPS * 2 + 1 }, (_, i) => {
   const t = (i - DIFF_STEPS) / DIFF_STEPS, a = Math.abs(t);
-  return a === 0 ? (dark ? hsl(30, 0.06, 0.62) : hsl(30, 0.08, 0.86)) : hsl(t > 0 ? 2 : 212, 0.35 + 0.45 * a, dark ? 0.66 - 0.16 * a : 0.86 - 0.26 * a);
+  // Unchanged frames recede toward the surface of either mode; a change stands out by how large it is.
+  return a === 0 ? (dark ? hsl(30, 0.04, 0.25) : hsl(30, 0.1, 0.91)) : hsl(t > 0 ? 4 : 216, 0.4 + 0.35 * a, dark ? 0.32 + 0.22 * a : 0.88 - 0.26 * a);
 });
 const DIFF_LIGHT = diffRamp(false), DIFF_DARK = diffRamp(true);
 
@@ -141,7 +146,7 @@ export class FlameEngine {
     const map = this.warmMap(); let c = map.get(n.name);
     if (!c) {
       const ramp = this.dark ? WARM_DARK : WARM_LIGHT;
-      c = ramp[hashString(this.colorBy === "module" ? colorKey(n.name) : n.name) % ramp.length];
+      c = isTotal(n.name) ? (this.dark ? TOTAL_DARK : TOTAL_LIGHT) : ramp[hashString(this.colorBy === "module" ? colorKey(n.name) : n.name) % ramp.length];
       if (map.size > 8192) map.clear();
       map.set(n.name, c);
     }
@@ -171,6 +176,14 @@ export class FlameEngine {
   }
 }
 
+const inks = new Map<string, string>();
+/** Label ink for a frame's fill. The fills come from fixed ramps, so there are few to remember. */
+function inkOn(fill: string) {
+  let ink = inks.get(fill);
+  if (!ink) inks.set(fill, (ink = luminance(fill) > 0.2 ? INK_DARK : INK_LIGHT));
+  return ink;
+}
+
 export function renderFlame(cx: Ctx2D, e: FlameEngine, theme: ChartTheme, path: PathFactory) {
   const font = fontOf(theme), rh = e.rowHeight, h = e.height;
   fillBg(cx, theme.background, e.width, h);
@@ -198,7 +211,7 @@ export function renderFlame(cx: Ctx2D, e: FlameEngine, theme: ChartTheme, path: 
   for (let i = 0; i < pc.labels.length; i++) {
     const fr = pc.labels[i], label = fitText(cx, font, fr.node.name, fr.w - 8);
     if (!label) continue;
-    cx.fillStyle = pc.labelHit[i] ? "#1c1a17" : theme.muted; cx.globalAlpha = fr.above ? 0.7 : 1;
+    cx.fillStyle = pc.labelHit[i] ? (fr.above ? theme.text : inkOn(e.colorOf(fr.node))) : theme.muted; cx.globalAlpha = fr.above ? 0.7 : 1;
     cx.fillText(label, r1(fr.x + 4), r1(pc.labelY[i] + rh / 2));
   }
   cx.globalAlpha = 1;

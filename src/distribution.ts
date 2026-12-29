@@ -137,7 +137,8 @@ export function heatRamp(dark: boolean, stops?: [string, string, string]): strin
   });
 }
 
-export const PERCENTILE_COLORS = ["#eda100", "#e34948", "#e87ba4"];
+/** Light to deep amber, as the percentile rises: warm against the blue cells, and not the red of a failed exemplar. */
+export const PERCENTILE_COLORS = ["#f5b83d", "#e8770e", "#a8480a"];
 interface PathCache { key: string; pathFn: PathFactory; ramp: string[]; store: HeatmapStore; cells: [string, unknown][]; pcts: [string, unknown][]; }
 
 export class HeatmapEngine {
@@ -335,9 +336,10 @@ export function renderHeatmap(cx: Ctx2D, e: HeatmapEngine, theme: ChartTheme, pa
     for (const [color, p] of cache.pcts) { cx.strokeStyle = color; cx.stroke(p); }
     if (e.showExemplars) {
       let ok = "", bad = "";
-      for (const ex of e.shown) { const p = e.exemplarPoint(ex), d = diamondPath(p.x, p.y, 4.5); if (ex.error) bad += d; else ok += d; }
-      drawDiamonds(cx, path, ok, theme.surface, theme.text, 1.25);
-      drawDiamonds(cx, path, bad, theme.surface, theme.error ?? ERROR_COLOR, 1.25);
+      for (const ex of e.shown) { const p = e.exemplarPoint(ex), d = diamondPath(p.x, p.y, ex.error ? 5 : 3); if (ex.error) bad += d; else ok += d; }
+      // Failed requests are the ones to open: large and red. The rest are there to find, not to cover the cells.
+      drawDiamonds(cx, path, ok, theme.text, theme.surface, 1);
+      drawDiamonds(cx, path, bad, theme.error ?? ERROR_COLOR, theme.surface, 1.5);
     }
   });
   cx.font = font; cx.fillStyle = theme.muted; cx.textAlign = "right"; cx.textBaseline = "middle";

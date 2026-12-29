@@ -2,7 +2,7 @@
 import { Canvas, Path2D, Text, View, cleanup, colorScheme, computed, effect, signal, token, untracked, type Accessor, type GestureResponderEvent, type ViewRef, type ViewStyle, type WheelEvent } from "nsh";
 import { Input } from "nsh/base";
 import type { ChartSync } from "./controller";
-import { PALETTE_DARK, PALETTE_LIGHT, parseHex, withAlpha } from "./palette";
+import { PALETTE_DARK, PALETTE_LIGHT, luminance, withAlpha } from "./palette";
 import { fontOf, measureCached, type Ctx2D } from "./render";
 import type { ChartColors, ChartTheme } from "./types";
 
@@ -17,17 +17,12 @@ export function resolveTheme(colors: ChartColors | undefined, fontFamily?: strin
     background: c.background ?? null, text: c.text ?? fg, muted: c.muted ?? muted,
     grid: c.grid ?? withAlpha(muted, dark ? 0.16 : 0.14), cursor: c.cursor ?? withAlpha(fg, 0.55),
     selection: c.selection ?? token("primary"), error: c.error ?? token("destructive"),
-    surface: c.background ?? token("background"), palette: c.palette ?? (dark ? PALETTE_DARK : PALETTE_LIGHT),
+    surface: c.surface ?? c.background ?? token("card"), palette: c.palette ?? (dark ? PALETTE_DARK : PALETTE_LIGHT),
     fontFamily: fontFamily ?? "system-ui", fontSize: fontSize ?? 11,
   };
 }
 
-export function luminance(color: string) {
-  const p = parseHex(color); if (!p) return 0.5;
-  const ch = (v: number) => { const n = v / 255; return n <= 0.03928 ? n / 12.92 : Math.pow((n + 0.055) / 1.055, 2.4); };
-  return 0.2126 * ch(p.r) + 0.7152 * ch(p.g) + 0.0722 * ch(p.b);
-}
-
+export { luminance };
 export const isDark = (theme: ChartTheme) => luminance(theme.surface) < 0.4;
 export const useTheme = (props: { colors?: ChartColors; fontFamily?: string; fontSize?: number }): Accessor<ChartTheme> =>
   computed<ChartTheme>(() => resolveTheme(props.colors, props.fontFamily, props.fontSize));

@@ -1,11 +1,16 @@
-/** Series colors (eight CVD-separated hues for light/dark surfaces) and shared hex helpers. */
+/**
+ * Series colors and shared hex helpers.
+ *
+ * Eight hues that are neither red nor orange: those say "failing" and "slow" here, so no series or service wears them
+ * by default. Neighbors stay apart for color-blind readers, and each has 3:1 contrast on its mode's card.
+ */
 
 export const PALETTE_LIGHT = [
-  "#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#6250d6", "#e34948",
+  "#3f6fd8", "#1aa38f", "#9a5fd0", "#5f9a2e", "#d0619f", "#2f9fd0", "#b0892a", "#6a5bd8",
 ] as const;
 
 export const PALETTE_DARK = [
-  "#3987e5", "#d95926", "#199e70", "#c98500", "#d55181", "#0ca30c", "#9085e9", "#e66767",
+  "#5a87ea", "#17a38c", "#a86fdb", "#649c30", "#d8659f", "#2f9ccc", "#b38a2c", "#7b6ce4",
 ] as const;
 
 /** Default failure/error accent color when a theme omits `error`. */
@@ -26,6 +31,13 @@ export function parseHex(color: string): { r: number; g: number; b: number; a: n
   const short = h.length <= 4;
   const ch = (i: number) => (short ? parseInt(h[i], 16) * 17 : parseInt(h.slice(i * 2, i * 2 + 2), 16));
   return { r: ch(0), g: ch(1), b: ch(2), a: h.length === 4 || h.length === 8 ? ch(3) / 255 : 1 };
+}
+
+/** Relative luminance (0..1) of a hex color; 0.5 when it is not hex. */
+export function luminance(color: string): number {
+  const p = parseHex(color); if (!p) return 0.5;
+  const ch = (v: number) => { const n = v / 255; return n <= 0.03928 ? n / 12.92 : Math.pow((n + 0.055) / 1.055, 2.4); };
+  return 0.2126 * ch(p.r) + 0.7152 * ch(p.g) + 0.0722 * ch(p.b);
 }
 
 /** `color` at `alpha` (multiplied by its own alpha) as `#rrggbbaa`; non-hex colors returned unchanged. */

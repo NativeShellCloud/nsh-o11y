@@ -147,6 +147,9 @@ export function TimeSeriesChart(props: TimeSeriesChartProps) {
             const st = engine.store, version = st ? st.version : -1;
             if (engine.cursorIndex !== cursorBefore) cursorChanged();
             else if (engine.yStep !== readoutSteps[0] || engine.y2Step !== readoutSteps[1] || (engine.cursorIndex >= 0 && (st !== readoutStore || version !== readoutVersion))) readout.set(engine.cursorInfo() ?? engine.infoAt(-1));
+            // So do the synced charts, when the pointer is over this one. A cursor that came from them has a time, and
+            // stays theirs to move.
+            if (engine.cursorPx !== null && engine.cursorTime === null) emitSyncCursor();
             readoutSteps = [engine.yStep, engine.y2Step]; readoutStore = st; readoutVersion = version;
             scheduleReport();
           });

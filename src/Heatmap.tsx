@@ -64,7 +64,7 @@ export function Heatmap(props: HeatmapProps) {
   const label = () => {
     sched.plotFrame();
     const s = props.data, base = props.accessibilityLabel ?? props.title ?? "Heatmap", last = s.length() - 1;
-    return last < 0 ? `${base}: no data` : `${base}: ${qs().map((q) => `p${+(q * 100).toFixed(1)} ${formatValue(s.quantile(last, q), props.unit ?? "ms")}`).join(", ")} in the newest column`;
+    return last < 0 ? `${base}: no data` : `${base}: ${(qs().length ? qs() : DEFAULT_PERCENTILES).map((q) => `p${+(q * 100).toFixed(1)} ${formatValue(s.quantile(last, q), props.unit ?? "ms")}`).join(", ")} in the newest column`;
   };
 
   return (

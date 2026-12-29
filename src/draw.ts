@@ -1,4 +1,5 @@
 /** Pure-TS shared foundation for engines and canvas renderers: binary search, pub/sub, scroll, viewport, batched rects, tooltips. */
+import { luminance, mixHex, withAlpha } from "./palette";
 import { fontOf, measureCached, type Ctx2D, type PathFactory } from "./render";
 import type { ChartTheme } from "./types";
 
@@ -108,14 +109,19 @@ export class RectBatch {
   private lastColor = "";
   private last: RectBucket | null = null;
 
-  add(color: string, x: number, y: number, w: number, h: number) {
+  /** `r` rounds the corners, where the rectangle has room for them. */
+  add(color: string, x: number, y: number, w: number, h: number, r = 0) {
     if (w <= 0 || h <= 0) return;
     let b = color === this.lastColor ? this.last : this.paths.get(color);
     if (!b) this.paths.set(color, (b = { buf: "", count: 0, chunks: [] }));
     this.lastColor = color; this.last = b;
     const x0 = Math.round(x * 10), y0 = Math.round(y * 10);
     const ww = Math.max(1, Math.round((x + w) * 10) - x0), hh = Math.max(1, Math.round((y + h) * 10) - y0);
-    b.buf += `M${x0} ${y0}h${ww}v${hh}h-${ww}z`;
+    const q = r > 0 ? Math.min(Math.round(r * 10), Math.floor(ww / 3), hh >> 1) : 0;
+    if (q > 0) {
+      const iw = ww - 2 * q, ih = hh - 2 * q;
+      b.buf += `M${x0 + q} ${y0}h${iw}q${q} 0 ${q} ${q}v${ih}q0 ${q} -${q} ${q}h-${iw}q-${q} 0 -${q} -${q}v-${ih}q0 -${q} ${q} -${q}z`;
+    } else b.buf += `M${x0} ${y0}h${ww}v${hh}h-${ww}z`;
     if (++b.count === 64) { b.chunks.push(b.buf); b.buf = ""; b.count = 0; }
   }
 
@@ -189,10 +195,15 @@ export interface TimelineBodyOpts {
 export function drawTimelineBodyChrome(cx: Ctx2D, path: PathFactory, theme: ChartTheme, o: TimelineBodyOpts) {
   const zebra = new RectBatch();
   for (let i = o.first; i <= o.last; i++) if (i % 2) zebra.add(theme.grid, 0, o.rowTop(i), o.width, o.rowHeight);
-  zebra.fill(cx, path, 0.5);
-  if (o.selected !== undefined && o.selected >= o.first && o.selected <= o.last) drawRowHover(cx, o.rowTop(o.selected), o.width, o.rowHeight, theme.selection, 0.14);
+  zebra.fill(cx, path, 0.22);
+  if (o.selected !== undefined && o.selected >= o.first && o.selected <= o.last) {
+    drawRowHover(cx, o.rowTop(o.selected), o.width, o.rowHeight, theme.selection, 0.08);
+    cx.fillStyle = theme.selection; cx.fillRect(0, r1(o.rowTop(o.selected)), 2, o.rowHeight);
+  }
   let grid = "";
-  for (const v of o.ticks) { const x = crisp(o.toPx(v)); if (x >= o.minX - 0.5 && x <= o.maxX + 0.5) grid += `M${x} ${o.header}V${o.height}`; }
+  // A tick at the timeline's very start has the divider beside it: two lines there say no more than one.
+  const from = o.dividerX !== undefined ? o.minX + 1 : o.minX - 0.5;
+  for (const v of o.ticks) { const x = crisp(o.toPx(v)); if (x >= from && x <= o.maxX + 0.5) grid += `M${x} ${o.header}V${o.height}`; }
   if (o.dividerX !== undefined) grid += `M${crisp(o.dividerX)} 0V${o.height}`;
   if (grid) { cx.strokeStyle = theme.grid; cx.lineWidth = 1; cx.stroke(path(grid)); }
 }
@@ -213,6 +224,19 @@ export function drawTimelineTicks(
 
 export interface TooltipLine { text: string; color?: string; muted?: boolean }
 
+/**
+ * The box behind text that floats over a chart; returns the ink to write on it. Dark on a light theme. On a dark one a
+ * raised card, not a white slab: lighter than the surface, with an edge.
+ */
+export function drawFloatingBox(cx: Ctx2D, theme: ChartTheme, x: number, y: number, w: number, h: number, r: number): string {
+  const raised = luminance(theme.text) > 0.5;
+  cx.globalAlpha = raised ? 1 : 0.94; cx.fillStyle = raised ? mixHex(theme.surface, theme.text, 0.1) : theme.text;
+  roundRectPath(cx, r1(x), r1(y), r1(w), r1(h), r); cx.fill();
+  if (raised) { cx.strokeStyle = withAlpha(theme.text, 0.18); cx.lineWidth = 1; cx.stroke(); }
+  cx.globalAlpha = 1;
+  return raised ? theme.text : theme.surface;
+}
+
 export function drawTooltip(cx: Ctx2D, theme: ChartTheme, lines: TooltipLine[], x: number, y: number, width: number, height: number) {
   if (!lines.length || width <= 0 || height <= 0) return;
   const font = fontOf(theme), fs = theme.fontSize, lh = Math.round(fs * 1.45), pad = 8, sw = 10;
@@ -224,13 +248,12 @@ export function drawTooltip(cx: Ctx2D, theme: ChartTheme, lines: TooltipLine[], 
   const minL = width >= w + 8 ? 4 : 0, maxL = Math.max(minL, width - w - minL);
   const left = Math.max(minL, Math.min(x + 14 + w > width - minL ? x - 14 - w : x + 14, maxL));
   const top = Math.max(4, Math.min(y + 14 + h > height - 4 ? y - 14 - h : y + 14, height - h - 4));
-  cx.globalAlpha = 0.94; cx.fillStyle = theme.text;
-  roundRectPath(cx, r1(left), r1(top), r1(w), r1(h), 6); cx.fill();
-  cx.globalAlpha = 1; cx.textAlign = "left"; cx.textBaseline = "top";
+  const ink = drawFloatingBox(cx, theme, left, top, w, h, 6);
+  cx.textAlign = "left"; cx.textBaseline = "top";
   for (let i = 0, ty = top + pad; i < lines.length; i++, ty += lh) {
     const l = lines[i]; let tx = left + pad;
     if (l.color) { cx.fillStyle = l.color; cx.fillRect(r1(tx), r1(ty + fs / 2 - 2), sw, 4); tx += sw + 6; }
-    cx.globalAlpha = l.muted ? 0.7 : 1; cx.fillStyle = theme.surface;
+    cx.globalAlpha = l.muted ? 0.7 : 1; cx.fillStyle = ink;
     cx.fillText(fitText(cx, font, l.text, left + w - pad - tx), r1(tx), r1(ty));
     cx.globalAlpha = 1;
   }

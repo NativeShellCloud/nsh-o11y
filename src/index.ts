@@ -10,7 +10,7 @@ export { PALETTE_LIGHT, PALETTE_DARK, parseHex, withAlpha } from "./palette";
 export { resolveTheme, isDark } from "./ui-utils";
 export type { AxisOptions, AxisSide, SeriesOptions, Threshold, Annotation, ChartColors, ChartTheme, CursorInfo, ResolvedSeries, Unit, TimeZone } from "./types";
 export { LogView, type LogViewProps } from "./LogView";
-export { LogStore, LOG_LEVELS, LOG_LEVEL_COLORS, type LogEntry, type LogLevel, type LogFilter, type LogHistogram, type LogStoreOptions } from "./logs";
+export { LogStore, LOG_LEVELS, LOG_LEVEL_COLORS, LOG_LEVEL_COLORS_DARK, type LogEntry, type LogLevel, type LogFilter, type LogHistogram, type LogStoreOptions } from "./logs";
 export { LogVolumeEngine, renderLogVolume, renderLogVolumeOverlay } from "./logvolume";
 export { TraceWaterfall, type TraceWaterfallProps } from "./TraceWaterfall";
 export { TraceComparison, type TraceComparisonProps } from "./TraceComparison";
