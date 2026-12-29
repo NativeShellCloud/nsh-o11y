@@ -3,7 +3,7 @@ import { open, test } from "nsh/test";
 
 test("screenshots in dark mode", async () => {
   const app = await open("./App.tsx", { width: 1240, height: 860, colorScheme: "dark" });
-  await app.waitFor("id:latency-heat");
+  await app.waitFor("id:latency-plot");
   const shot = async (name: string) => {
     try {
       await app.screenshot(`bench/results/dark-${name}.png`);
@@ -14,9 +14,9 @@ test("screenshots in dark mode", async () => {
   };
   await app.wait(800);
   await shot("metrics");
-  await app.press("id:latency-heat");
+  await app.press("id:metric-cpu");
   await app.wait(400);
-  await shot("heatmap");
+  await shot("metrics-cpu");
   await app.press("id:tab-logs");
   await app.wait(600);
   await shot("logs");

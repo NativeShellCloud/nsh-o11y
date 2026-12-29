@@ -17,13 +17,17 @@ test("screenshots: at rest, hovering, zoomed", async () => {
     }
   };
   await shot("dashboard");
-  await app.press("id:latency-heat");
-  await app.wait(500);
-  await shot("dashboard-heatmap");
-  await app.press("id:latency-lines");
-  await app.drag("id:big-plot", { x: 200, y: 0 });
-  await app.wait(500);
+  for (const id of ["traffic", "errors", "cpu"]) {
+    await app.press(`id:metric-${id}`);
+    await app.wait(300);
+    await shot(`dashboard-${id}`);
+  }
+  await app.drag("id:cpu-plot", { x: 200, y: 0 });
+  await app.wait(300);
   await shot("dashboard-zoomed");
+  await app.press("id:tab-big");
+  await app.wait(1500);
+  await shot("large-series");
 }, 60_000);
 
 test("screenshots: logs, a trace, a profile", async () => {
