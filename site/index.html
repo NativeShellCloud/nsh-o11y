@@ -3,15 +3,46 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>nsh-o11y · time-series charts for Native Shell</title>
-<meta name="description" content="Observability charts for Native Shell (NSH), shipped as an nshm: a TSX TimeSeriesChart with an opt-in Rust backend, and logs, trace waterfalls, flame graphs and latency heatmaps. Millions of points at a few milliseconds a frame, live data, synced panels, on iOS, Android, desktop and the web.">
+<title>nsh-o11y · observability charts for Native Shell</title>
+<meta name="description" content="Observability charts for Native Shell (NSH): TimeSeriesChart at 10M points with an optional Rust backend, plus logs, traces, flame graphs and heatmaps.">
+<link rel="canonical" href="https://nativeshellcloud.github.io/nsh-o11y/">
 <meta name="color-scheme" content="light dark">
-<meta property="og:title" content="nsh-o11y">
-<meta property="og:description" content="Time-series charts for Native Shell that stay fast at 10 million points.">
+<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)">
+<meta property="og:site_name" content="nsh-o11y">
+<meta property="og:url" content="https://nativeshellcloud.github.io/nsh-o11y/">
+<meta property="og:title" content="nsh-o11y — Observability charts for Native Shell">
+<meta property="og:description" content="Time-series charts at 10 million points, plus logs, trace waterfalls, flame graphs and latency heatmaps for Native Shell (NSH).">
 <meta property="og:image" content="https://nativeshellcloud.github.io/nsh-o11y/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="nsh-o11y — Observability charts for Native Shell that stay fast at 10 million points">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="nsh-o11y — Observability charts for Native Shell">
+<meta name="twitter:description" content="Time-series charts at 10 million points, plus logs, trace waterfalls, flame graphs and latency heatmaps for Native Shell (NSH).">
+<meta name="twitter:image" content="https://nativeshellcloud.github.io/nsh-o11y/assets/og.png">
+<meta name="twitter:image:alt" content="nsh-o11y — Observability charts for Native Shell that stay fast at 10 million points">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 22L9 15L14 19L20 7L25 13L29 10' stroke='%232a78d6' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M3 28H29' stroke='%23898781' stroke-width='2'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "nsh-o11y",
+  "version": "0.5.0",
+  "description": "Observability charts for Native Shell (NSH): metrics, logs, traces, profiles and heatmaps, with level-of-detail rendering in TSX and Rust.",
+  "url": "https://nativeshellcloud.github.io/nsh-o11y/",
+  "codeRepository": "https://github.com/NativeShellCloud/nsh-o11y",
+  "license": "https://www.apache.org/licenses/LICENSE-2.0",
+  "programmingLanguage": ["TypeScript", "Rust"],
+  "runtimePlatform": "Native Shell (iOS, Android, macOS, Windows, Linux, Web)",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Native Shell Cloud",
+    "url": "https://nativeshell.cloud/"
+  }
+}
+</script>
 <style>
   :root {
     --bg: #fbfaf8;
@@ -46,13 +77,20 @@
     }
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
   body {
     margin: 0; background: var(--bg); color: var(--text);
     font: 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased;
   }
   a { color: var(--c1); text-decoration: none; }
   a:hover { text-decoration: underline; }
+  :focus-visible { outline: 2px solid var(--c1); outline-offset: 2px; border-radius: 4px; }
+  .skip-link {
+    position: absolute; left: 16px; top: -48px; z-index: 20;
+    padding: 8px 14px; border-radius: 8px; background: var(--text); color: var(--bg);
+    font-size: 14px; font-weight: 550;
+  }
+  .skip-link:focus { top: 10px; text-decoration: none; }
   code, pre { font-family: var(--mono); font-size: 0.875em; }
   :not(pre) > code { background: var(--surface-2); padding: .1em .35em; border-radius: 4px; }
   .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
@@ -126,9 +164,12 @@
   .frame { position: relative; height: min(820px, 88vh); min-height: 560px; }
   .frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
   .frame .loading {
-    position: absolute; inset: 0; display: grid; place-items: center;
-    color: var(--muted); font-size: 14px;
+    position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 10px;
+    padding: 24px; text-align: center; color: var(--muted); font-size: 14px; background: var(--surface);
   }
+  .frame .loading[hidden] { display: none; }
+  .frame .loading p { margin: 0; max-width: 34em; }
+  .frame iframe[hidden] { display: none; }
   .hint { margin: 14px 2px 0; font-size: 14px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 18px; }
   kbd {
     font: 12px var(--mono); padding: 1px 6px; border-radius: 4px;
@@ -154,9 +195,15 @@
   .split { display: grid; grid-template-columns: 5fr 7fr; gap: 40px; align-items: start; }
   .split > * { min-width: 0; }
   pre {
-    margin: 0; padding: 20px 22px; background: var(--code-bg); border: 1px solid var(--border);
+    position: relative; margin: 0; padding: 20px 22px; background: var(--code-bg); border: 1px solid var(--border);
     border-radius: 12px; overflow-x: auto; line-height: 1.65;
   }
+  pre .copy {
+    position: absolute; top: 10px; right: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+    border-radius: 5px; font: 12px var(--sans); padding: 4px 9px; cursor: pointer; opacity: 0; transition: opacity .15s;
+  }
+  pre:hover .copy, pre .copy:focus-visible { opacity: 1; }
+  pre .copy:hover { color: var(--text); border-color: var(--edge); }
   .k { color: var(--tok-k); } .s { color: var(--tok-s); } .c { color: var(--tok-c); } .t { color: var(--tok-t); }
   ul.points { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
   ul.points li { padding-left: 22px; position: relative; color: var(--muted); }
@@ -233,10 +280,18 @@
     .window-bar .title { display: none; }
     .window-bar a { margin-left: auto; }
   }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  @media (hover: none) {
+    pre { padding-top: 42px; }
+    pre .copy { opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    pre .copy { transition: none; }
+  }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <header class="nav">
   <div class="wrap">
@@ -244,7 +299,7 @@
       <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 28H29" stroke="var(--edge)" stroke-width="2"/><path d="M3 22L9 15L14 19L20 7L25 13L29 10" stroke="var(--c1)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
       nsh-o11y
     </a>
-    <nav>
+    <nav aria-label="Primary">
       <a href="#features" class="opt">Features</a>
       <a href="#signals" class="opt">Logs &amp; traces</a>
       <a href="#performance" class="opt">Performance</a>
@@ -255,7 +310,7 @@
   </div>
 </header>
 
-<main>
+<main id="main">
   <div class="hero">
     <svg class="hero-bg" id="hero-bg" aria-hidden="true"></svg>
     <div class="wrap">
@@ -270,7 +325,7 @@
       <div class="cta">
         <a class="btn primary" href="demo/">Open the live demo →</a>
         <a class="btn" href="#performance">Benchmarks</a>
-        <span class="install"><span><b>nsh add</b> nsh-o11y</span><button type="button" data-copy="nsh add nsh-o11y">Copy</button></span>
+        <span class="install"><span><b>nsh add</b> nsh-o11y</span><button type="button" data-copy="nsh add nsh-o11y" aria-label="Copy install command">Copy</button></span>
       </div>
       <div class="stats" aria-label="Headline numbers">
         <div><b>3.5 ms</b><span>a full-view frame of 10M points</span></div>
@@ -282,13 +337,20 @@
       <div class="demo">
         <div class="window">
           <div class="window-bar">
-            <div class="dots"><i></i><i></i><i></i></div>
+            <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
             <div class="title">example/App.tsx · running on NSH's web runtime</div>
             <a href="demo/" target="_blank" rel="noopener">Full screen ↗</a>
           </div>
           <div class="frame">
-            <div class="loading">Loading the NSH runtime…</div>
-            <iframe src="demo/" title="nsh-o11y live demo: a service dashboard" loading="lazy"></iframe>
+            <div class="loading" id="demo-loading" role="status" aria-live="polite">
+              <span>Loading the NSH runtime…</span>
+            </div>
+            <iframe id="demo-frame" src="demo/" title="nsh-o11y live demo: a service dashboard" loading="lazy"></iframe>
+            <noscript>
+              <div class="loading">
+                <p>JavaScript is required to run the interactive NSH web demo. <a href="demo/">Open the demo directly</a> or <a href="docs/">read the docs</a>.</p>
+              </div>
+            </noscript>
           </div>
         </div>
         <div class="hint">
@@ -344,7 +406,7 @@
   <section id="signals">
     <div class="wrap">
       <h2>Logs, traces and profiles, too</h2>
-      <p class="sub">The other signals on the same canvases and the same theme, linked to each other: a log line opens its trace, a heatmap cell opens a request in it. The demo's tabs show each one.</p>
+      <p class="sub">The other signals on the same canvases and the same theme, linked to each other: a log line opens its trace, a heatmap cell opens a request in it, and traces compare side by side or roll up into a service map. The demo's tabs show each one.</p>
       <div class="grid two">
         <div class="card">
           <svg class="ic" viewBox="0 0 44 44" aria-hidden="true"><g><rect x="5" y="16" width="4" height="8" fill="var(--c3)"/><rect x="11" y="13" width="4" height="11" fill="var(--c3)"/><rect x="17" y="9" width="4" height="15" fill="var(--c4)"/><rect x="17" y="18" width="4" height="6" fill="var(--c8)"/><rect x="23" y="14" width="4" height="10" fill="var(--c3)"/><rect x="29" y="15" width="4" height="9" fill="var(--c3)"/><rect x="35" y="12" width="4" height="12" fill="var(--c1)"/></g><g stroke="var(--edge)" stroke-width="2" stroke-linecap="round"><path d="M5 30h34M5 35h26M5 40h30"/></g><path d="M5 30h3M5 35h3M5 40h3" stroke="var(--c8)" stroke-width="2"/></svg>
@@ -421,11 +483,11 @@
           <h3 style="margin-top:0">Full-view frame</h3>
           <p>The whole series on screen, recomputed, as a pan, a resize or new data needs.</p>
           <div class="tabs" role="tablist" aria-label="Number of samples">
-            <button type="button" role="tab" data-n="100k" aria-selected="false">100k</button>
-            <button type="button" role="tab" data-n="1M" aria-selected="false">1M</button>
-            <button type="button" role="tab" data-n="10M" aria-selected="true">10M</button>
+            <button type="button" role="tab" data-n="100k" aria-selected="false" aria-controls="bars" tabindex="-1">100k</button>
+            <button type="button" role="tab" data-n="1M" aria-selected="false" aria-controls="bars" tabindex="-1">1M</button>
+            <button type="button" role="tab" data-n="10M" aria-selected="true" aria-controls="bars" tabindex="0">10M</button>
           </div>
-          <div class="bars" id="bars" role="img"></div>
+          <div class="bars" id="bars" role="img" aria-live="polite"></div>
           <p class="note">Plotly (<code>scattergl</code>) draws on the GPU, which isn't in JavaScript time: once its upload is done (14 s at 10M), a frame mostly moves a camera: 18.7, 18 and 14.5 ms.</p>
         </div>
         <div class="card">
@@ -433,7 +495,7 @@
           <p>Live: 1M samples kept, 3000 in view, one appended per frame. Dashboard: 24 panels × 3 series × 20k, all redrawn.</p>
           <div class="table-scroll">
             <table>
-              <thead><tr><th>Library</th><th class="num">Live</th><th class="num">Dashboard</th></tr></thead>
+              <thead><tr><th scope="col">Library</th><th scope="col" class="num">Live</th><th scope="col" class="num">Dashboard</th></tr></thead>
               <tbody>
                 <tr class="me"><td>nsh-o11y</td><td class="num">0.41 ms</td><td class="num">31 ms</td></tr>
                 <tr><td>uPlot</td><td class="num">0.43 ms</td><td class="num">75 ms</td></tr>
@@ -451,7 +513,7 @@
           <p>A wheel zoom, 1.25× a frame, toward the middle.</p>
           <div class="table-scroll">
             <table>
-              <thead><tr><th>Library</th><th class="num">1M</th><th class="num">10M</th></tr></thead>
+              <thead><tr><th scope="col">Library</th><th scope="col" class="num">1M</th><th scope="col" class="num">10M</th></tr></thead>
               <tbody>
                 <tr class="me"><td>nsh-o11y</td><td class="num">2.1 ms</td><td class="num">2.4 ms</td></tr>
                 <tr><td>uPlot</td><td class="num">6.1 ms</td><td class="num">28.5 ms</td></tr>
@@ -469,7 +531,7 @@
           <p>NSH runs TSX on QuickJS, an interpreter, everywhere but the web. The Rust store does the per-sample work natively and brings an NSH app to browser speed or better. Measured with <code>nsh test perf</code> on NSH 0.9.</p>
           <div class="table-scroll">
             <table>
-              <thead><tr><th>Samples</th><th class="num">TypeScript, full view</th><th class="num">Rust, full view</th><th class="num">Rust, zooming</th><th class="num">Rust, load</th></tr></thead>
+              <thead><tr><th scope="col">Samples</th><th scope="col" class="num">TypeScript, full view</th><th scope="col" class="num">Rust, full view</th><th scope="col" class="num">Rust, zooming</th><th scope="col" class="num">Rust, load</th></tr></thead>
               <tbody>
                 <tr><td>100,000</td><td class="num">9.5 ms</td><td class="num">0.63 ms</td><td class="num">0.39 ms</td><td class="num">2.8 ms</td></tr>
                 <tr><td>1,000,000</td><td class="num">11.6 ms</td><td class="num">0.67 ms</td><td class="num">0.55 ms</td><td class="num">34 ms</td></tr>
@@ -489,7 +551,7 @@
       <p class="sub">Browser chart libraries need a DOM, so none of them run inside an NSH app off the web. nsh-o11y is built for it, and holds its own in the browser too.</p>
       <div class="compare">
         <table>
-          <thead><tr><th></th><th>nsh-o11y</th><th>uPlot</th><th>ECharts</th><th>Chart.js</th><th>Plotly</th></tr></thead>
+          <thead><tr><th scope="col"></th><th scope="col">nsh-o11y</th><th scope="col">uPlot</th><th scope="col">ECharts</th><th scope="col">Chart.js</th><th scope="col">Plotly</th></tr></thead>
           <tbody>
             <tr><td>Runs inside NSH</td><td><span class="y">✓</span> iOS · Android · desktop · web</td><td class="n">✕ DOM</td><td class="n">✕ DOM</td><td class="n">✕ DOM</td><td class="n">✕ DOM, WebGL</td></tr>
             <tr><td>Big series</td><td>min/max pyramid + M4: cost follows the width</td><td>draws every point in view</td><td>LTTB sampling over the points in view</td><td>min-max decimation over the points in view</td><td>WebGL</td></tr>
@@ -519,20 +581,51 @@
 
 <footer>
   <div class="wrap">
-    <span>nsh-o11y · Apache License 2.0</span>
+    <span>nsh-o11y · Apache License 2.0 · <a href="https://nativeshell.cloud/">Native Shell Cloud</a></span>
     <span>The demo on this page is the repo's own <code>example/</code> app, built with <code>nsh package --target web</code>.</span>
   </div>
 </footer>
 
 <script>
-  // Copy-to-clipboard for the install snippet.
-  document.querySelectorAll("[data-copy]").forEach((b) => {
+  // Copy-to-clipboard for the install snippet and code blocks.
+  function wireCopy(b, getText) {
     b.addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "Copied"; }
+      try { await navigator.clipboard.writeText(getText()); b.textContent = "Copied"; }
       catch { b.textContent = "Copy failed"; }
       setTimeout(() => (b.textContent = "Copy"), 1500);
     });
+  }
+  document.querySelectorAll("[data-copy]").forEach((b) => wireCopy(b, () => b.dataset.copy));
+  document.querySelectorAll("pre").forEach((pre) => {
+    const text = pre.textContent;
+    const b = document.createElement("button");
+    b.className = "copy"; b.type = "button"; b.textContent = "Copy"; b.setAttribute("aria-label", "Copy code");
+    wireCopy(b, () => text);
+    pre.appendChild(b);
   });
+
+  // Hide the demo loading indicator once ready, and fall back cleanly if the demo bundle isn't present.
+  (function () {
+    const frame = document.getElementById("demo-frame");
+    const loading = document.getElementById("demo-loading");
+    if (!frame || !loading) return;
+    const showFallback = () => {
+      frame.hidden = true;
+      loading.hidden = false;
+      loading.innerHTML = `<p>The interactive demo is built on deploy with <code>nsh package --target web</code>. <a href="${frame.getAttribute("src")}">Open the demo</a> or run <code>nsh run example</code> locally.</p>`;
+    };
+    frame.addEventListener("load", () => {
+      try {
+        const doc = frame.contentDocument;
+        if (doc && !doc.querySelector("canvas, script")) {
+          const heading = `${doc.title} ${doc.querySelector("h1")?.textContent || ""}`;
+          if (/error response|404|page not found/i.test(heading)) { showFallback(); return; }
+        }
+      } catch {}
+      loading.hidden = true;
+    });
+    frame.addEventListener("error", showFallback);
+  })();
 
   // Full-view frame times (ms), from bench/web (headless Edge 158).
   const FULL = {
@@ -541,6 +634,7 @@
     "10M": [["nsh-o11y", 3.45], ["Chart.js", 171], ["ECharts", 180], ["uPlot", 226], ["Dygraphs", 7553]],
   };
   const fmt = (v) => (v >= 1000 ? `${(v / 1000).toFixed(1)} s` : v >= 10 ? `${v.toFixed(v >= 100 ? 0 : 1)} ms` : `${v.toFixed(1)} ms`);
+  const tabs = [...document.querySelectorAll(".tabs button")];
   function bars(n) {
     const rows = FULL[n];
     // Scale to the slowest of the canvas libraries other than an outlier more than 5× the next.
@@ -548,7 +642,7 @@
     let max = sorted[sorted.length - 1];
     if (max > sorted[sorted.length - 2] * 5) max = sorted[sorted.length - 2] * 1.25;
     const el = document.getElementById("bars");
-    el.setAttribute("aria-label", rows.map(([l, v]) => `${l} ${fmt(v)}`).join(", "));
+    el.setAttribute("aria-label", `${n} samples: ` + rows.map(([l, v]) => `${l} ${fmt(v)}`).join(", "));
     el.innerHTML = rows
       .map(([l, v]) => {
         const me = l === "nsh-o11y";
@@ -557,9 +651,23 @@
         return `<div class="bar-row"><span class="lbl${me ? " me" : ""}">${l}</span><div class="track"><div class="fill${me ? " me" : ""}${off ? " off" : ""}" style="width:${w.toFixed(1)}%"><span>${fmt(v)}${off ? " · off scale" : ""}</span></div></div></div>`;
       })
       .join("");
-    document.querySelectorAll(".tabs button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.n === n)));
+    tabs.forEach((b) => {
+      const on = b.dataset.n === n;
+      b.setAttribute("aria-selected", String(on));
+      b.tabIndex = on ? 0 : -1;
+    });
   }
-  document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => bars(b.dataset.n)));
+  tabs.forEach((b, i) => {
+    b.addEventListener("click", () => bars(b.dataset.n));
+    b.addEventListener("keydown", (e) => {
+      let next = null;
+      if (e.key === "ArrowRight") next = (i + 1) % tabs.length;
+      else if (e.key === "ArrowLeft") next = (i - 1 + tabs.length) % tabs.length;
+      else if (e.key === "Home") next = 0;
+      else if (e.key === "End") next = tabs.length - 1;
+      if (next !== null) { e.preventDefault(); bars(tabs[next].dataset.n); tabs[next].focus(); }
+    });
+  });
   bars("10M");
 
   // A faint random walk behind the hero, drawn as M4 columns would draw it. Seeded: the same on every load.
