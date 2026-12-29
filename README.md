@@ -6,9 +6,9 @@ where native O11y dashboards need it: millions of points, zooming, live data, ma
 other three signals: `LogView` (a log-volume histogram over a virtualized, filterable log list),
 `TraceWaterfall` (one trace's spans as a tree of bars) and `FlameGraph` (a CPU or allocation profile). Everything
 draws on NSH's native `<Canvas>`, so it runs on every NSH platform, and ships as an nshm, laid out like
-[nsh-graph](https://github.com/JetSquirrel/nsh-graph).
+[nsh-graph](https://github.com/NativeShellCloud/nsh-graph).
 
-**[Docs](https://jetsquirrel.github.io/nsh-o11y/docs/)** · **[Site and live demo](https://jetsquirrel.github.io/nsh-o11y/)**: the example dashboard, built with `nsh package --target web`
+**[Docs](https://nativeshellcloud.github.io/nsh-o11y/docs/)** · **[Site and live demo](https://nativeshellcloud.github.io/nsh-o11y/)**: the example dashboard, built with `nsh package --target web`
 (TypeScript store; drag to zoom, wheel to zoom, double-click to reset).
 
 - **Level of detail**: each series keeps a min/max pyramid (blocks of 8, 64, 512… samples). A frame is M4

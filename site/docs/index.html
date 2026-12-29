@@ -143,7 +143,7 @@
       <a href="../demo/">Live demo</a>
       <a href="./" aria-current="page">Docs</a>
       <a href="https://crates.io/crates/nsh-o11y">crates.io</a>
-      <a href="https://github.com/JetSquirrel/nsh-o11y">GitHub</a>
+      <a href="https://github.com/NativeShellCloud/nsh-o11y">GitHub</a>
     </nav>
     <button class="menu" type="button" aria-expanded="false" aria-controls="toc">Contents</button>
   </div>
@@ -197,7 +197,7 @@
       <h2>Install</h2>
       <p>nsh-o11y is an NSH module (nshm). For NSH 0.11 and later 0.11 releases, install it from crates.io by running this in the app's directory.</p>
 <pre data-lang="sh">nsh add nsh-o11y</pre>
-      <p>The CLI records the dependency in the app's <code>nsh.json</code> and <code>nsh.lock</code>. For NSH 0.10, install <code>nsh add nsh-o11y@0.4.1</code>; for NSH 0.9, <code>nsh add nsh-o11y@0.3.0</code>; for NSH 0.8, <code>nsh add nsh-o11y@0.2.1</code>; for NSH 0.7, <code>nsh add nsh-o11y@0.1.0</code>. To work from a clone of the <a href="https://github.com/JetSquirrel/nsh-o11y">repository</a> next to your app, use <code>nsh add --path ../nsh-o11y</code>.</p>
+      <p>The CLI records the dependency in the app's <code>nsh.json</code> and <code>nsh.lock</code>. For NSH 0.10, install <code>nsh add nsh-o11y@0.4.1</code>; for NSH 0.9, <code>nsh add nsh-o11y@0.3.0</code>; for NSH 0.8, <code>nsh add nsh-o11y@0.2.1</code>; for NSH 0.7, <code>nsh add nsh-o11y@0.1.0</code>. To work from a clone of the <a href="https://github.com/NativeShellCloud/nsh-o11y">repository</a> next to your app, use <code>nsh add --path ../nsh-o11y</code>.</p>
       <div class="note"><p>The crate carries Rust (the optional <a href="#rust">backend</a>), so the app builds with the Rust toolchain from then on. If you don't register the backend, the charts run on TypeScript alone and that Rust code isn't called.</p></div>
     </section>
 
@@ -687,7 +687,7 @@ const worst = rows.filter((r) =&gt; r.delta &gt; 0).sort((x, y) =&gt; y.delta - 
 console.log(`${worst.service} ${worst.name}: +${worst.delta.toFixed(1)} ms`);
 
 const graph = serviceGraph(lastHourOfTraces);   // pass to &lt;ServiceMap traces={graph} /&gt; to draw it</pre>
-      <p class="muted">Performance numbers, the comparison with uPlot, ECharts, Chart.js, Plotly and Dygraphs, and how the engine works are on the <a href="../#performance">home page</a> and in the <a href="https://github.com/JetSquirrel/nsh-o11y#readme">README</a>.</p>
+      <p class="muted">Performance numbers, the comparison with uPlot, ECharts, Chart.js, Plotly and Dygraphs, and how the engine works are on the <a href="../#performance">home page</a> and in the <a href="https://github.com/NativeShellCloud/nsh-o11y#readme">README</a>.</p>
     </section>
   </main>
 </div>
@@ -695,7 +695,7 @@ const graph = serviceGraph(lastHourOfTraces);   // pass to &lt;ServiceMap traces
 <footer>
   <div class="bar">
     <span>nsh-o11y · Apache License 2.0</span>
-    <span><a href="https://github.com/JetSquirrel/nsh-o11y/edit/main/site/docs/index.html">Edit this page on GitHub</a></span>
+    <span><a href="https://github.com/NativeShellCloud/nsh-o11y/edit/main/site/docs/index.html">Edit this page on GitHub</a></span>
   </div>
 </footer>
 
