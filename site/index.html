@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>nsh-o11y · observability charts for Native Shell</title>
-<meta name="description" content="Observability charts for Native Shell (NSH): TimeSeriesChart at 10M points with an optional Rust backend, plus logs, traces, flame graphs and heatmaps.">
+<title>nsh-o11y · Observability charts for Native Shell</title>
+<meta name="description" content="Observability charts for Native Shell (NSH): TimeSeriesChart at 10M points with an optional Rust backend, plus logs, traces, flame graphs, and heatmaps.">
 <link rel="canonical" href="https://nativeshellcloud.github.io/nsh-o11y/">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
@@ -12,7 +12,7 @@
 <meta property="og:site_name" content="nsh-o11y">
 <meta property="og:url" content="https://nativeshellcloud.github.io/nsh-o11y/">
 <meta property="og:title" content="nsh-o11y — Observability charts for Native Shell">
-<meta property="og:description" content="Time-series charts at 10 million points, plus logs, trace waterfalls, flame graphs and latency heatmaps for Native Shell (NSH).">
+<meta property="og:description" content="Time-series charts at 10 million points, plus logs, trace waterfalls, flame graphs, and latency heatmaps for Native Shell (NSH).">
 <meta property="og:image" content="https://nativeshellcloud.github.io/nsh-o11y/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -20,7 +20,7 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="nsh-o11y — Observability charts for Native Shell">
-<meta name="twitter:description" content="Time-series charts at 10 million points, plus logs, trace waterfalls, flame graphs and latency heatmaps for Native Shell (NSH).">
+<meta name="twitter:description" content="Time-series charts at 10 million points, plus logs, trace waterfalls, flame graphs, and latency heatmaps for Native Shell (NSH).">
 <meta name="twitter:image" content="https://nativeshellcloud.github.io/nsh-o11y/assets/og.png">
 <meta name="twitter:image:alt" content="nsh-o11y — Observability charts for Native Shell that stay fast at 10 million points">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 22L9 15L14 19L20 7L25 13L29 10' stroke='%232a78d6' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M3 28H29' stroke='%23898781' stroke-width='2'/%3E%3C/svg%3E">
@@ -30,7 +30,7 @@
   "@type": "SoftwareSourceCode",
   "name": "nsh-o11y",
   "version": "0.5.0",
-  "description": "Observability charts for Native Shell (NSH): metrics, logs, traces, profiles and heatmaps, with level-of-detail rendering in TSX and Rust.",
+  "description": "Observability charts for Native Shell (NSH): metrics, logs, traces, profiles, and heatmaps, with level-of-detail rendering in TypeScript and Rust.",
   "url": "https://nativeshellcloud.github.io/nsh-o11y/",
   "codeRepository": "https://github.com/NativeShellCloud/nsh-o11y",
   "license": "https://www.apache.org/licenses/LICENSE-2.0",
@@ -318,19 +318,19 @@
       <h1>Time-series charts that stay fast at <em>10 million</em> points.</h1>
       <p class="lede">
         Observability charts for <a href="https://nsh.dev">Native Shell</a>: a TSX <code>TimeSeriesChart</code> with an
-        opt-in Rust backend, and logs, trace waterfalls, flame graphs and latency heatmaps beside it. Live metrics, zoom,
-        synced panels, thresholds and deploy markers, drawn on NSH's native
-        canvas on iOS, Android, desktop and the web.
+        opt-in Rust backend, alongside logs, trace waterfalls, flame graphs, and latency heatmaps. Live metrics, zoom,
+        synced panels, thresholds, and deploy markers, drawn on NSH's native
+        canvas across iOS, Android, desktop, and web.
       </p>
       <div class="cta">
-        <a class="btn primary" href="demo/">Open the live demo →</a>
+        <a class="btn primary" href="demo/">Open live demo →</a>
         <a class="btn" href="#performance">Benchmarks</a>
         <span class="install"><span><b>nsh add</b> nsh-o11y</span><button type="button" data-copy="nsh add nsh-o11y" aria-label="Copy install command">Copy</button></span>
       </div>
       <div class="stats" aria-label="Headline numbers">
-        <div><b>3.5 ms</b><span>a full-view frame of 10M points</span></div>
-        <div><b>50–65×</b><span>faster than uPlot, ECharts, Chart.js at 10M</span></div>
-        <div><b>0.4 ms</b><span>a live frame, 1M points kept</span></div>
+        <div><b>3.5 ms</b><span>full-view frame at 10M points</span></div>
+        <div><b>50–65×</b><span>faster than uPlot, ECharts, and Chart.js at 10M</span></div>
+        <div><b>0.4 ms</b><span>live frame with 1M points retained</span></div>
         <div><b>0</b><span>one-sample spikes dropped</span></div>
       </div>
 
@@ -343,9 +343,9 @@
           </div>
           <div class="frame">
             <div class="loading" id="demo-loading" role="status" aria-live="polite">
-              <span>Loading the NSH runtime…</span>
+              <span>Loading NSH runtime…</span>
             </div>
-            <iframe id="demo-frame" src="demo/" title="nsh-o11y live demo: a service dashboard" loading="lazy"></iframe>
+            <iframe id="demo-frame" src="demo/" title="nsh-o11y live service dashboard demo" loading="lazy"></iframe>
             <noscript>
               <div class="loading">
                 <p>JavaScript is required to run the interactive NSH web demo. <a href="demo/">Open the demo directly</a> or <a href="docs/">read the docs</a>.</p>
@@ -354,10 +354,10 @@
           </div>
         </div>
         <div class="hint">
-          <span>Drag to zoom to a range · <kbd>Shift</kbd>-drag pans</span>
-          <span>Scroll or pinch to zoom · double-click resets</span>
-          <span><kbd>←</kbd><kbd>→</kbd> step the cursor · <kbd>Backspace</kbd> back · <kbd>0</kbd> reset</span>
-          <span>Click a number to see its chart, a legend entry to hide a series</span>
+          <span>Drag to zoom a range · <kbd>Shift</kbd>-drag to pan</span>
+          <span>Scroll or pinch to zoom · double-click to reset</span>
+          <span><kbd>←</kbd><kbd>→</kbd> move cursor · <kbd>Backspace</kbd> undo zoom · <kbd>0</kbd> reset</span>
+          <span>Click a metric to inspect its chart, or a legend item to toggle a series</span>
           <span>Tabs: <b>Logs</b>, <b>Traces</b>, <b>Profiles</b>, <b>Large series</b></span>
         </div>
       </div>
@@ -367,37 +367,37 @@
   <section id="features">
     <div class="wrap">
       <h2>Built for dashboards that never stop</h2>
-      <p class="sub">A frame costs what the plot's width does, not what the data does. Everything else an O11y panel needs comes with it.</p>
+      <p class="sub">Frame cost scales with plot width, regardless of sample count. The rest of an observability panel ships built in.</p>
       <div class="grid">
         <div class="card">
           <svg class="ic" viewBox="0 0 44 44" aria-hidden="true"><g fill="var(--c1)"><rect x="5" y="30" width="34" height="5" rx="1.5"/><rect x="5" y="22" width="16" height="5" rx="1.5" opacity=".75"/><rect x="23" y="22" width="16" height="5" rx="1.5" opacity=".75"/><rect x="5" y="14" width="7" height="5" rx="1.5" opacity=".5"/><rect x="14" y="14" width="7" height="5" rx="1.5" opacity=".5"/><rect x="23" y="14" width="7" height="5" rx="1.5" opacity=".5"/><rect x="32" y="14" width="7" height="5" rx="1.5" opacity=".5"/></g><path d="M5 8l5 3 4-5 5 4 5-3 5 2 5-2 5 3" stroke="var(--c2)" stroke-width="1.6" fill="none"/></svg>
-          <h3>Level of detail, exactly</h3>
-          <p>Each series keeps a min/max pyramid. A frame takes the first, min, max and last of each pixel column (M4), so a spike one sample wide in ten million is still drawn.</p>
+          <h3>Exact level of detail</h3>
+          <p>Each series maintains a min/max pyramid. Every frame selects the first, min, max, and last sample per pixel column (M4), so a one-sample spike in ten million is still drawn.</p>
         </div>
         <div class="card">
           <svg class="ic" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="13" fill="none" stroke="var(--edge)" stroke-width="1.5"/><circle cx="22" cy="22" r="7" fill="none" stroke="var(--c2)" stroke-width="3"/><g stroke="var(--c2)" stroke-width="3" stroke-linecap="round"><path d="M22 6v4M22 34v4M6 22h4M34 22h4"/></g></svg>
           <h3>Opt-in Rust backend</h3>
-          <p>Register it and samples live in Rust: they cross once, when appended, and each frame one SVG path per series comes back. Past NSH's 256 MB JS heap, to hundreds of millions of samples.</p>
+          <p>Register the backend to keep samples in Rust: data crosses the bridge once on append, and each frame returns one SVG path per series. This moves storage off NSH's 256 MB JS heap, scaling to hundreds of millions of samples.</p>
         </div>
         <div class="card">
           <svg class="ic" viewBox="0 0 44 44" aria-hidden="true"><path d="M5 30l6-4 5 3 6-9 5 4 5-7" stroke="var(--c1)" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="37" cy="17" r="3.5" fill="var(--c8)"/><circle cx="37" cy="17" r="7" fill="none" stroke="var(--c8)" stroke-width="1.2" opacity=".5"/></svg>
           <h3>Live data</h3>
-          <p><code>append</code> one sample or a batch. <code>maxPoints</code> keeps a window by shifting the pyramid, not rebuilding it; <code>window</code> shows the last N minutes and follows.</p>
+          <p>Call <code>append</code> with a single sample or a batch. <code>maxPoints</code> retains a rolling count by shifting the pyramid in place, and <code>window</code> follows a trailing time span.</p>
         </div>
         <div class="card">
           <svg class="ic" viewBox="0 0 44 44" aria-hidden="true"><rect x="22" y="6" width="9" height="32" fill="var(--c8)" opacity=".15"/><path d="M14 6v32" stroke="var(--c7)" stroke-width="1.5" stroke-dasharray="2 2"/><path d="M4 18h36" stroke="var(--c8)" stroke-width="1.5" stroke-dasharray="4 3"/><path d="M4 32l7-3 6 2 6-10 5 3 5-4 7 2" stroke="var(--c1)" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>
-          <h3>Made for O11y</h3>
-          <p>Units (<code>reqps</code>, <code>ms</code>, <code>bytes</code>, <code>percent</code>…), calendar-aware time axes, SLO thresholds, deploy and incident annotations, gaps, steps and fills.</p>
+          <h3>Built for observability</h3>
+          <p>Built-in units (<code>reqps</code>, <code>ms</code>, <code>bytes</code>, <code>percent</code>, and more), calendar-aware time axes, SLO thresholds, deploy and incident annotations, gaps, step lines, and area fills.</p>
         </div>
         <div class="card">
           <svg class="ic" viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="5" width="36" height="15" rx="3" fill="none" stroke="var(--edge)" stroke-width="1.5"/><rect x="4" y="24" width="36" height="15" rx="3" fill="none" stroke="var(--edge)" stroke-width="1.5"/><path d="M8 15l6-4 6 2 6-5 6 3 4-2M8 34l6-2 6 1 6-6 6 2 4-1" stroke="var(--c1)" stroke-width="1.6" fill="none"/><path d="M26 3v38" stroke="var(--c2)" stroke-width="1.6"/></svg>
           <h3>Synced panels</h3>
-          <p><code>createChartSync()</code> shares the crosshair and the zoom across every chart on the page. Two canvases per chart: moving the pointer never redraws the data.</p>
+          <p><code>createChartSync()</code> links crosshairs and zoom ranges across charts on the page. Each chart separates data and overlay onto two canvases, so pointer movement never redraws the series.</p>
         </div>
         <div class="card">
           <svg class="ic" viewBox="0 0 44 44" aria-hidden="true"><rect x="5" y="12" width="34" height="20" rx="3" fill="none" stroke="var(--edge)" stroke-width="1.5"/><g fill="var(--text)"><rect x="9" y="16" width="5" height="5" rx="1"/><rect x="16" y="16" width="5" height="5" rx="1"/><rect x="23" y="16" width="5" height="5" rx="1"/><rect x="30" y="16" width="5" height="5" rx="1"/><rect x="13" y="24" width="18" height="4" rx="1"/></g></svg>
           <h3>Accessible, headless, exportable</h3>
-          <p>Keyboard navigation, a screen-reader label with every value at the cursor, PNG export. The store, engine and renderer are plain TypeScript you can run without the view.</p>
+          <p>Includes keyboard navigation, screen-reader readouts for every value at the cursor, and PNG export. The store, engine, and renderer are plain TypeScript that run without the UI layer.</p>
         </div>
       </div>
     </div>
@@ -405,28 +405,28 @@
 
   <section id="signals">
     <div class="wrap">
-      <h2>Logs, traces and profiles, too</h2>
-      <p class="sub">The other signals on the same canvases and the same theme, linked to each other: a log line opens its trace, a heatmap cell opens a request in it, and traces compare side by side or roll up into a service map. The demo's tabs show each one.</p>
+      <h2>Logs, traces, and profiles</h2>
+      <p class="sub">Other telemetry signals share the same canvas stack, theme, and cross-links: a log line opens its trace, a heatmap exemplar jumps to a matching request, and traces can be diffed side by side or rolled up into a service map. Each signal has a tab in the demo above.</p>
       <div class="grid two">
         <div class="card">
           <svg class="ic" viewBox="0 0 44 44" aria-hidden="true"><g><rect x="5" y="16" width="4" height="8" fill="var(--c3)"/><rect x="11" y="13" width="4" height="11" fill="var(--c3)"/><rect x="17" y="9" width="4" height="15" fill="var(--c4)"/><rect x="17" y="18" width="4" height="6" fill="var(--c8)"/><rect x="23" y="14" width="4" height="10" fill="var(--c3)"/><rect x="29" y="15" width="4" height="9" fill="var(--c3)"/><rect x="35" y="12" width="4" height="12" fill="var(--c1)"/></g><g stroke="var(--edge)" stroke-width="2" stroke-linecap="round"><path d="M5 30h34M5 35h26M5 40h30"/></g><path d="M5 30h3M5 35h3M5 40h3" stroke="var(--c8)" stroke-width="2"/></svg>
           <h3>LogView</h3>
-          <p>Level toggles with counts, search, a stacked volume histogram to drag a time range on, and a virtualized list. Live frames don't rescan: 11 ms at 50,000 lines in NSH's interpreter.</p>
+          <p>Level toggles with counts, text search, a stacked volume histogram with drag-to-filter ranges, and a virtualized list. Live updates avoid full rescans: 11 ms at 50,000 lines in NSH's interpreter.</p>
         </div>
         <div class="card">
           <svg class="ic" viewBox="0 0 44 44" aria-hidden="true"><g fill="var(--c1)"><rect x="5" y="7" width="34" height="5" rx="1.5"/></g><rect x="9" y="15" width="20" height="5" rx="1.5" fill="var(--c2)"/><rect x="13" y="23" width="8" height="5" rx="1.5" fill="var(--c3)"/><rect x="22" y="23" width="9" height="5" rx="1.5" fill="none" stroke="var(--c8)" stroke-width="1.5"/><rect x="25" y="31" width="12" height="5" rx="1.5" fill="var(--c7)"/><path d="M27 25.5l2 -2 2 2 -2 2z" fill="var(--surface)" stroke="var(--c8)" stroke-width="1"/></svg>
           <h3>TraceWaterfall</h3>
-          <p>Spans as a tree of bars by service, errors outlined, bars off the critical path faded, span events marked. An overview to brush a range on; only the rows in view are drawn, at any trace size.</p>
+          <p>Renders spans as a tree of service-colored bars with error outlines, dimmed non-critical spans, and event markers. Includes a brushable overview minimap and draws only visible rows at any trace size.</p>
         </div>
         <div class="card">
           <svg class="ic" viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="8" width="36" height="6" fill="#f06a4f"/><rect x="4" y="16" width="24" height="6" fill="#f2a65a"/><rect x="29" y="16" width="11" height="6" fill="#f2c45a"/><rect x="4" y="24" width="12" height="6" fill="#ef8c5c"/><rect x="17" y="24" width="11" height="6" fill="#3987e5" opacity=".75"/><rect x="29" y="24" width="7" height="6" fill="#e34948" opacity=".8"/><rect x="4" y="32" width="8" height="6" fill="#f2b45a"/></svg>
           <h3>FlameGraph</h3>
-          <p>Zoom to a frame, search, walk it from the keyboard. Pass a <code>baseline</code> for a diff (red grew, blue shrank), or open a function in a <code>SandwichView</code>, between its callers and callees.</p>
+          <p>Zoom into any frame, filter by search, and navigate with the keyboard. Pass a <code>baseline</code> to diff profiles (red for growth, blue for reduction), or inspect a function's callers and callees in <code>SandwichView</code>.</p>
         </div>
         <div class="card">
           <svg class="ic" viewBox="0 0 44 44" aria-hidden="true"><g opacity=".9"><rect x="5" y="24" width="5" height="10" fill="#9cc3f2"/><rect x="10" y="22" width="5" height="12" fill="#3987e5"/><rect x="15" y="25" width="5" height="9" fill="#9cc3f2"/><rect x="20" y="10" width="5" height="6" fill="#1e5aa8"/><rect x="20" y="22" width="5" height="12" fill="#3987e5"/><rect x="25" y="9" width="5" height="7" fill="#1e5aa8"/><rect x="25" y="23" width="5" height="11" fill="#3987e5"/><rect x="30" y="24" width="5" height="10" fill="#9cc3f2"/><rect x="35" y="23" width="4" height="11" fill="#3987e5"/></g><path d="M5 22l10 -1 5 -10 10 1 5 11 4 0" stroke="var(--c8)" stroke-width="1.5" fill="none"/><path d="M27 7l2.5 2.5 -2.5 2.5 -2.5 -2.5z" fill="var(--surface)" stroke="var(--text)" stroke-width="1"/></svg>
           <h3>Heatmap</h3>
-          <p>A latency distribution over time with percentile lines: a slow minority shows as its own band where p99 just rises. Exemplars link cells to traces; hours of data sum into columns that fit the screen.</p>
+          <p>Plots latency distributions over time with overlaid percentile lines, exposing bimodal slow bands that aggregate p99 hides. Exemplars link cells to traces, and long spans aggregate into screen-width columns.</p>
         </div>
       </div>
     </div>
@@ -436,13 +436,13 @@
     <div class="wrap split">
       <div>
         <h2>A few lines of TSX</h2>
-        <p class="sub" style="margin-bottom:24px">Make a store, append to it, hand it to the chart.</p>
+        <p class="sub" style="margin-bottom:24px">Create a store, append samples, and pass it to the chart.</p>
         <ul class="points">
-          <li><b>Any data source.</b> A store from <code>createTimeSeries</code>, or plain arrays: <code>{ x, ys }</code>. <code>NaN</code> is a gap.</li>
-          <li><b>Reactive controller.</b> <code>range()</code>, <code>following()</code> and <code>cursor()</code> are signals; <code>setRange</code>, <code>zoom</code>, <code>back</code>, <code>toImage</code>.</li>
-          <li><b>Rust when you need it.</b> One call to <code>setNativeBackend</code>; every store after it lives in Rust, and apps without Rust keep working.</li>
-          <li><b>Follows your theme.</b> Colors come from NSH theme tokens, light and dark, or override any of them.</li>
-          <li><b>Draws the same everywhere.</b> Rust and TypeScript trace identical paths; the tests check it.</li>
+          <li><b>Any data source.</b> Pass a store from <code>createTimeSeries</code> or plain <code>{ x, ys }</code> arrays. <code>NaN</code> marks a gap.</li>
+          <li><b>Reactive controller.</b> <code>range()</code>, <code>following()</code>, and <code>cursor()</code> are signals, paired with <code>setRange</code>, <code>zoom</code>, <code>back</code>, and <code>toImage</code>.</li>
+          <li><b>Opt-in Rust.</b> Call <code>setNativeBackend</code> once; every store created afterward lives in Rust, while apps without Rust continue running in TypeScript.</li>
+          <li><b>Follows your theme.</b> Colors inherit from NSH theme tokens in light and dark mode, with per-field overrides.</li>
+          <li><b>Identical output everywhere.</b> Rust and TypeScript emit the same SVG paths, verified by the test suite.</li>
         </ul>
       </div>
       <pre><code><span class="k">import</span> { mount } <span class="k">from</span> <span class="s">"nsh"</span>;
@@ -477,22 +477,22 @@
   <section id="performance">
     <div class="wrap">
       <h2>Faster than the charts you know</h2>
-      <p class="sub">The same data, the same 1000 × 300 plot, each library set up as its docs recommend for big series, each in a fresh headless Edge. nsh-o11y runs its own TypeScript engine on the same page, so the comparison is like for like. JavaScript time per frame; lower is better.</p>
+      <p class="sub">Identical datasets on a 1000 × 300 plot, with each library configured per its large-series docs in a fresh headless Edge instance. nsh-o11y runs its TypeScript engine on the same page for a like-for-like comparison. Figures show JavaScript time per frame; lower is better.</p>
       <div class="bench">
         <div class="card wide">
           <h3 style="margin-top:0">Full-view frame</h3>
-          <p>The whole series on screen, recomputed, as a pan, a resize or new data needs.</p>
+          <p>Full series visible and recomputed, matching the cost of a pan, resize, or incoming batch.</p>
           <div class="tabs" role="tablist" aria-label="Number of samples">
             <button type="button" role="tab" data-n="100k" aria-selected="false" aria-controls="bars" tabindex="-1">100k</button>
             <button type="button" role="tab" data-n="1M" aria-selected="false" aria-controls="bars" tabindex="-1">1M</button>
             <button type="button" role="tab" data-n="10M" aria-selected="true" aria-controls="bars" tabindex="0">10M</button>
           </div>
           <div class="bars" id="bars" role="img" aria-live="polite"></div>
-          <p class="note">Plotly (<code>scattergl</code>) draws on the GPU, which isn't in JavaScript time: once its upload is done (14 s at 10M), a frame mostly moves a camera: 18.7, 18 and 14.5 ms.</p>
+          <p class="note">Plotly (<code>scattergl</code>) renders on the GPU outside JavaScript time. After its initial upload (14 s at 10M), frames mostly update the camera: 18.7, 18, and 14.5 ms.</p>
         </div>
         <div class="card">
           <h3 style="margin-top:0">Live and dashboards</h3>
-          <p>Live: 1M samples kept, 3000 in view, one appended per frame. Dashboard: 24 panels × 3 series × 20k, all redrawn.</p>
+          <p>Live: 1M samples retained, 3000 in view, one appended per frame. Dashboard: 24 panels × 3 series × 20k samples, all redrawn.</p>
           <div class="table-scroll">
             <table>
               <thead><tr><th scope="col">Library</th><th scope="col" class="num">Live</th><th scope="col" class="num">Dashboard</th></tr></thead>
@@ -506,11 +506,11 @@
               </tbody>
             </table>
           </div>
-          <p class="note">ECharts, Chart.js and Plotly re-ingest the whole dataset on each update. ¹ Browsers keep about 16 WebGL contexts.</p>
+          <p class="note">ECharts, Chart.js, and Plotly re-ingest the full dataset on each update. ¹ Browsers limit active WebGL contexts to about 16.</p>
         </div>
         <div class="card">
           <h3 style="margin-top:0">Zooming in</h3>
-          <p>A wheel zoom, 1.25× a frame, toward the middle.</p>
+          <p>Wheel zoom at 1.25× per frame toward the center.</p>
           <div class="table-scroll">
             <table>
               <thead><tr><th scope="col">Library</th><th scope="col" class="num">1M</th><th scope="col" class="num">10M</th></tr></thead>
@@ -524,11 +524,11 @@
               </tbody>
             </table>
           </div>
-          <p class="note">Creating the chart with its first draw, 10M samples: nsh-o11y 246 ms, uPlot 268, Chart.js 335, ECharts 628.</p>
+          <p class="note">Initial chart creation and first draw at 10M samples: nsh-o11y 246 ms, uPlot 268 ms, Chart.js 335 ms, ECharts 628 ms.</p>
         </div>
         <div class="card wide">
           <h3 style="margin-top:0">Inside NSH: TypeScript or Rust</h3>
-          <p>NSH runs TSX on QuickJS, an interpreter, everywhere but the web. The Rust store does the per-sample work natively and brings an NSH app to browser speed or better. Measured with <code>nsh test perf</code> on NSH 0.9.</p>
+          <p>Outside the web, NSH runs TSX on the QuickJS interpreter. The Rust store handles per-sample work natively, matching or exceeding browser speed inside an NSH app. Measured with <code>nsh test perf</code> on NSH 0.9.</p>
           <div class="table-scroll">
             <table>
               <thead><tr><th scope="col">Samples</th><th scope="col" class="num">TypeScript, full view</th><th scope="col" class="num">Rust, full view</th><th scope="col" class="num">Rust, zooming</th><th scope="col" class="num">Rust, load</th></tr></thead>
@@ -539,7 +539,7 @@
               </tbody>
             </table>
           </div>
-          <p class="note">² NSH caps the JS heap at 256 MB, so the TypeScript store holds about 2 million samples. Live (1M kept): 0.70 ms TypeScript, 0.28 ms Rust. 24-panel dashboard: 185 ms TypeScript, 11.6 ms Rust. Method and every figure: <a href="https://github.com/NativeShellCloud/nsh-o11y/blob/main/bench/README.md">bench/README.md</a>.</p>
+          <p class="note">² NSH caps the JS heap at 256 MB, limiting the TypeScript store to roughly 2 million samples. Live (1M retained): 0.70 ms TypeScript, 0.28 ms Rust. 24-panel dashboard: 185 ms TypeScript, 11.6 ms Rust. Methodology and full results: <a href="https://github.com/NativeShellCloud/nsh-o11y/blob/main/bench/README.md">bench/README.md</a>.</p>
         </div>
       </div>
     </div>
@@ -548,32 +548,32 @@
   <section id="compare">
     <div class="wrap">
       <h2>How it compares</h2>
-      <p class="sub">Browser chart libraries need a DOM, so none of them run inside an NSH app off the web. nsh-o11y is built for it, and holds its own in the browser too.</p>
+      <p class="sub">Browser chart libraries depend on the DOM and cannot run inside native NSH apps. nsh-o11y targets NSH across all platforms and holds its own in the browser.</p>
       <div class="compare">
         <table>
           <thead><tr><th scope="col"></th><th scope="col">nsh-o11y</th><th scope="col">uPlot</th><th scope="col">ECharts</th><th scope="col">Chart.js</th><th scope="col">Plotly</th></tr></thead>
           <tbody>
             <tr><td>Runs inside NSH</td><td><span class="y">✓</span> iOS · Android · desktop · web</td><td class="n">✕ DOM</td><td class="n">✕ DOM</td><td class="n">✕ DOM</td><td class="n">✕ DOM, WebGL</td></tr>
-            <tr><td>Big series</td><td>min/max pyramid + M4: cost follows the width</td><td>draws every point in view</td><td>LTTB sampling over the points in view</td><td>min-max decimation over the points in view</td><td>WebGL</td></tr>
-            <tr><td>Spikes one sample wide</td><td><span class="y">✓</span> always drawn</td><td><span class="y">✓</span> drawn</td><td class="n">can be sampled away</td><td><span class="y">✓</span> kept</td><td><span class="y">✓</span> drawn</td></tr>
-            <tr><td>Live, 1M kept</td><td>0.41 ms a frame</td><td>0.43 ms</td><td>1073 ms</td><td>124 ms</td><td>1785 ms</td></tr>
-            <tr><td>O11y built in</td><td>units, thresholds, annotations, synced panels, follow window</td><td>sync; the rest by plugins</td><td>markLine / markArea, connect</td><td>by plugins</td><td>shapes, annotations</td></tr>
-            <tr><td>Accessibility</td><td>keyboard, screen-reader label, values at the cursor</td><td class="n">none built in</td><td>aria description</td><td class="n">none built in</td><td class="n">none built in</td></tr>
+            <tr><td>Large series</td><td>min/max pyramid + M4; cost scales with width</td><td>draws every point in view</td><td>LTTB sampling over visible points</td><td>min-max decimation over visible points</td><td>WebGL</td></tr>
+            <tr><td>One-sample spikes</td><td><span class="y">✓</span> always drawn</td><td><span class="y">✓</span> drawn</td><td class="n">can be sampled away</td><td><span class="y">✓</span> kept</td><td><span class="y">✓</span> drawn</td></tr>
+            <tr><td>Live (1M retained)</td><td>0.41 ms per frame</td><td>0.43 ms</td><td>1073 ms</td><td>124 ms</td><td>1785 ms</td></tr>
+            <tr><td>Observability primitives</td><td>units, thresholds, annotations, synced panels, follow window</td><td>sync; rest via plugins</td><td>markLine / markArea, connect</td><td>via plugins</td><td>shapes, annotations</td></tr>
+            <tr><td>Accessibility</td><td>keyboard, screen-reader readout, cursor values</td><td class="n">none built in</td><td>ARIA description</td><td class="n">none built in</td><td class="n">none built in</td></tr>
             <tr><td>Chart types</td><td>time series, latency heatmap, log volume, trace waterfall, flame graph (diff, sandwich)</td><td>time series, bars</td><td>dozens</td><td>many</td><td>dozens</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="note">Honest gaps: no bars or stacked areas yet, and with only a few thousand points on screen uPlot ties it. See the <a href="https://github.com/NativeShellCloud/nsh-o11y#roadmap">roadmap</a>.</p>
+      <p class="note">Current gaps: bar charts and stacked areas are not implemented yet, and at a few thousand points on screen uPlot matches frame times. See the <a href="https://github.com/NativeShellCloud/nsh-o11y#roadmap">roadmap</a>.</p>
     </div>
   </section>
 
   <div class="closing">
     <div class="wrap">
       <h2>Put a dashboard in your NSH app</h2>
-      <p class="sub" style="margin:0 auto 28px">Requires NSH 0.11 or a later 0.11 release. <code>nsh add nsh-o11y</code> installs it from crates.io: the TSX charts and their Rust backend; without Rust it runs on TypeScript alone. For NSH 0.10, use <code>nsh-o11y@0.4.1</code>; for NSH 0.9, <code>nsh-o11y@0.3.0</code>; for NSH 0.8, <code>nsh-o11y@0.2.1</code>; for NSH 0.7, <code>nsh-o11y@0.1.0</code>.</p>
+      <p class="sub" style="margin:0 auto 28px">Requires NSH 0.11 or a later 0.11 release. <code>nsh add nsh-o11y</code> installs the TSX charts and optional Rust backend from crates.io; without the Rust backend registered, everything runs in TypeScript. Older NSH releases: 0.10 uses <code>nsh-o11y@0.4.1</code>, 0.9 uses <code>nsh-o11y@0.3.0</code>, 0.8 uses <code>nsh-o11y@0.2.1</code>, and 0.7 uses <code>nsh-o11y@0.1.0</code>.</p>
       <div class="cta">
         <a class="btn primary" href="docs/">Read the docs</a>
-        <a class="btn" href="https://github.com/NativeShellCloud/nsh-o11y">Star on GitHub</a>
+        <a class="btn" href="https://github.com/NativeShellCloud/nsh-o11y">View on GitHub</a>
       </div>
     </div>
   </div>
@@ -582,7 +582,7 @@
 <footer>
   <div class="wrap">
     <span>nsh-o11y · Apache License 2.0 · <a href="https://nativeshell.cloud/">Native Shell Cloud</a></span>
-    <span>The demo on this page is the repo's own <code>example/</code> app, built with <code>nsh package --target web</code>.</span>
+    <span>The demo above is the repository's <code>example/</code> app, built with <code>nsh package --target web</code>.</span>
   </div>
 </footer>
 
@@ -612,7 +612,7 @@
     const showFallback = () => {
       frame.hidden = true;
       loading.hidden = false;
-      loading.innerHTML = `<p>The interactive demo is built on deploy with <code>nsh package --target web</code>. <a href="${frame.getAttribute("src")}">Open the demo</a> or run <code>nsh run example</code> locally.</p>`;
+      loading.innerHTML = `<p>The interactive demo is built during deploy with <code>nsh package --target web</code>. <a href="${frame.getAttribute("src")}">Open the demo</a> or run <code>nsh run example</code> locally.</p>`;
     };
     frame.addEventListener("load", () => {
       try {

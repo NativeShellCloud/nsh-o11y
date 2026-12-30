@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>nsh-o11y docs · Observability charts for Native Shell</title>
-<meta name="description" content="Docs for nsh-o11y on Native Shell (NSH): TimeSeriesChart, Heatmap, LogView, TraceWaterfall, TraceComparison, ServiceMap, FlameGraph, Rust backend and APIs.">
+<meta name="description" content="Documentation for nsh-o11y on Native Shell (NSH): TimeSeriesChart, Heatmap, LogView, TraceWaterfall, TraceComparison, ServiceMap, FlameGraph, Rust backend, and APIs.">
 <link rel="canonical" href="https://nativeshellcloud.github.io/nsh-o11y/docs/">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
@@ -12,7 +12,7 @@
 <meta property="og:site_name" content="nsh-o11y">
 <meta property="og:url" content="https://nativeshellcloud.github.io/nsh-o11y/docs/">
 <meta property="og:title" content="nsh-o11y docs — Observability charts for Native Shell">
-<meta property="og:description" content="Install, TimeSeriesChart, Heatmap, LogView, TraceWaterfall, TraceComparison, ServiceMap, FlameGraph, SandwichView, Rust backend and headless APIs.">
+<meta property="og:description" content="Install, TimeSeriesChart, Heatmap, LogView, TraceWaterfall, TraceComparison, ServiceMap, FlameGraph, SandwichView, Rust backend, and headless APIs.">
 <meta property="og:image" content="https://nativeshellcloud.github.io/nsh-o11y/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -20,7 +20,7 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="nsh-o11y docs — Observability charts for Native Shell">
-<meta name="twitter:description" content="Install, TimeSeriesChart, Heatmap, LogView, TraceWaterfall, TraceComparison, ServiceMap, FlameGraph, SandwichView, Rust backend and headless APIs.">
+<meta name="twitter:description" content="Install, TimeSeriesChart, Heatmap, LogView, TraceWaterfall, TraceComparison, ServiceMap, FlameGraph, SandwichView, Rust backend, and headless APIs.">
 <meta name="twitter:image" content="https://nativeshellcloud.github.io/nsh-o11y/assets/og.png">
 <meta name="twitter:image:alt" content="nsh-o11y — Observability charts for Native Shell">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 22L9 15L14 19L20 7L25 13L29 10' stroke='%232a78d6' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M3 28H29' stroke='%23898781' stroke-width='2'/%3E%3C/svg%3E">
@@ -31,7 +31,7 @@
     {
       "@type": "TechArticle",
       "headline": "nsh-o11y Documentation",
-      "description": "Documentation for nsh-o11y, observability charts for Native Shell (NSH): metrics, logs, traces, profiles and heatmaps.",
+      "description": "Documentation for nsh-o11y, observability charts for Native Shell (NSH): metrics, logs, traces, profiles, and heatmaps.",
       "url": "https://nativeshellcloud.github.io/nsh-o11y/docs/",
       "publisher": {
         "@type": "Organization",
@@ -246,31 +246,31 @@
   <main id="main">
     <div class="eyebrow">nsh-o11y · NSH 0.11+ (0.11 series)</div>
     <h1>Documentation</h1>
-    <p class="lede">Observability charts for <a href="https://nsh.dev">Native Shell</a>: metrics, logs, traces and profiles, written in TSX and drawn on NSH's native <code>&lt;Canvas&gt;</code>, with an optional Rust backend for very large series. They run on every NSH platform: iOS, Android, desktop and the web.</p>
+    <p class="lede">Observability charts for <a href="https://nsh.dev">Native Shell</a> covering metrics, logs, traces, and profiles. Written in TSX and drawn on NSH's native <code>&lt;Canvas&gt;</code>, with an optional Rust backend for large series across iOS, Android, desktop, and web.</p>
 
     <div class="cards">
-      <a href="#timeseries"><b>TimeSeriesChart</b><span>Metrics, millions of points</span></a>
-      <a href="#heatmap"><b>Heatmap</b><span>Latency distributions, exemplars</span></a>
-      <a href="#logview"><b>LogView</b><span>Log volume and a filterable list</span></a>
-      <a href="#waterfall"><b>TraceWaterfall</b><span>One trace's spans</span></a>
-      <a href="#comparison"><b>TraceComparison</b><span>Slow trace vs healthy one</span></a>
-      <a href="#servicemap"><b>ServiceMap</b><span>Services and calls from many traces</span></a>
-      <a href="#flamegraph"><b>FlameGraph</b><span>CPU or allocation profiles, diffs</span></a>
-      <a href="#sandwich"><b>SandwichView</b><span>One function's callers and callees</span></a>
+      <a href="#timeseries"><b>TimeSeriesChart</b><span>Metrics at millions of points</span></a>
+      <a href="#heatmap"><b>Heatmap</b><span>Latency distributions and exemplars</span></a>
+      <a href="#logview"><b>LogView</b><span>Log volume and filterable list</span></a>
+      <a href="#waterfall"><b>TraceWaterfall</b><span>Span timeline for a single trace</span></a>
+      <a href="#comparison"><b>TraceComparison</b><span>Side-by-side trace diff</span></a>
+      <a href="#servicemap"><b>ServiceMap</b><span>Service topology from aggregated traces</span></a>
+      <a href="#flamegraph"><b>FlameGraph</b><span>CPU and allocation profiles with diffs</span></a>
+      <a href="#sandwich"><b>SandwichView</b><span>Callers and callees for one function</span></a>
     </div>
 
     <!-- ───────────────────────── Start ───────────────────────── -->
     <section id="install">
       <h2>Install</h2>
-      <p>nsh-o11y is an NSH module (nshm). For NSH 0.11 and later 0.11 releases, install it from crates.io by running this in the app's directory.</p>
+      <p>nsh-o11y is an NSH module (<code>nshm</code>). For NSH 0.11 and later 0.11 releases, install it from crates.io inside your app directory:</p>
 <pre data-lang="sh">nsh add nsh-o11y</pre>
-      <p>The CLI records the dependency in the app's <code>nsh.json</code> and <code>nsh.lock</code>. For NSH 0.10, install <code>nsh add nsh-o11y@0.4.1</code>; for NSH 0.9, <code>nsh add nsh-o11y@0.3.0</code>; for NSH 0.8, <code>nsh add nsh-o11y@0.2.1</code>; for NSH 0.7, <code>nsh add nsh-o11y@0.1.0</code>. To work from a clone of the <a href="https://github.com/NativeShellCloud/nsh-o11y">repository</a> next to your app, use <code>nsh add --path ../nsh-o11y</code>.</p>
-      <div class="note"><p>The crate carries Rust (the optional <a href="#rust">backend</a>), so the app builds with the Rust toolchain from then on. If you don't register the backend, the charts run on TypeScript alone and that Rust code isn't called.</p></div>
+      <p>The CLI records the dependency in <code>nsh.json</code> and <code>nsh.lock</code>. For older NSH releases, pin the matching version: <code>nsh add nsh-o11y@0.4.1</code> (NSH 0.10), <code>nsh-o11y@0.3.0</code> (0.9), <code>nsh-o11y@0.2.1</code> (0.8), or <code>nsh-o11y@0.1.0</code> (0.7). To develop against a local clone of the <a href="https://github.com/NativeShellCloud/nsh-o11y">repository</a> alongside your app, run <code>nsh add --path ../nsh-o11y</code>.</p>
+      <div class="note"><p>The crate includes the optional Rust <a href="#rust">backend</a>, so adding it requires the Rust toolchain during app builds. Unless you register the backend, charts run in TypeScript and the Rust code is never called.</p></div>
     </section>
 
     <section id="quick-start">
       <h2>Quick start</h2>
-      <p>A live latency chart with three percentiles, an SLO line and a deploy marker:</p>
+      <p>A live latency chart with three percentiles, an SLO threshold, and a deploy marker:</p>
 <pre data-lang="tsx">import { mount, View } from "nsh";
 import { TimeSeriesChart, createChartSync, createTimeSeries } from "nsh-o11y";
 
@@ -298,26 +298,26 @@ function App() {
 }
 
 mount(App);</pre>
-      <p>Run it with <code>nsh run</code>, or <code>nsh run --target web</code> for the browser. The <a href="../demo/">live demo</a> is the repo's <code>example/</code> app: a service dashboard with every component on this page.</p>
+      <p>Run it with <code>nsh run</code>, or <code>nsh run --target web</code> for the browser. The <a href="../demo/">live demo</a> is the repository's <code>example/</code> app, a service dashboard using every component documented here.</p>
     </section>
 
     <section id="concepts">
       <h2>Concepts</h2>
       <ul class="plain">
-        <li><b>Stores and views.</b> Data lives in a store (<code>createTimeSeries</code>, <code>LogStore</code>, <code>HeatmapStore</code>) that you append to. A component given the store redraws when it changes. Every store is plain TypeScript with no NSH imports, so it also works headless.</li>
-        <li><b>Times</b> are milliseconds, usually <code>Date.now()</code>. Span times can be epoch or relative, since only differences are shown.</li>
-        <li><b>Level of detail.</b> A time series keeps a min/max pyramid, and each frame draws the first, min, max and last sample of every pixel column. A frame costs about the same for 10 million samples as for 10 thousand, and one-sample spikes are never lost.</li>
-        <li><b>Two layers.</b> Each chart draws its data on one canvas and its crosshair, hover and selection on another, so moving the pointer never redraws the data.</li>
-        <li><b>Shared look.</b> Every component takes its colors from NSH's theme tokens, so light and dark mode follow the app. Override them with <code>colors</code>, <code>fontFamily</code> and <code>fontSize</code> (see <a href="#theming">Colors and fonts</a>).</li>
-        <li><b>Accessible.</b> Each chart has a screen-reader label that reads what is under the cursor, and keyboard navigation. Press a chart to give it the keyboard. The series palette is checked for color blindness.</li>
+        <li><b>Stores and views.</b> Data lives in a store (<code>createTimeSeries</code>, <code>LogStore</code>, <code>HeatmapStore</code>) that you append to; bound components redraw on change. Every store is plain TypeScript with no NSH imports, so it also runs headless.</li>
+        <li><b>Times.</b> Timestamps are in milliseconds, typically <code>Date.now()</code>. Span timestamps can be epoch or relative, since only intervals are displayed.</li>
+        <li><b>Level of detail.</b> Each time series maintains a min/max pyramid, and each frame selects the first, min, max, and last sample per pixel column (M4). Frame cost stays roughly constant from 10 thousand to 10 million samples, and one-sample spikes are never dropped.</li>
+        <li><b>Two layers.</b> Each chart draws data onto one canvas and crosshair, hover, and selection overlays onto another, so pointer movement never redraws the data.</li>
+        <li><b>Shared theming.</b> Components inherit NSH theme tokens, so light and dark modes follow the host app. Override them with <code>colors</code>, <code>fontFamily</code>, and <code>fontSize</code> (see <a href="#theming">Colors and fonts</a>).</li>
+        <li><b>Accessibility.</b> Each chart exposes keyboard navigation and a screen-reader label that announces values under the cursor. Focus a chart by clicking or tapping it. The default series palette is checked for color-vision deficiency.</li>
       </ul>
-      <p>All components also take the usual view props: <code>style</code>, <code>class</code> and <code>testID</code> (and most take <code>accessibilityLabel</code>). Those are left out of the tables below.</p>
+      <p>All components also accept standard view props (<code>style</code>, <code>class</code>, and <code>testID</code>, plus <code>accessibilityLabel</code> on most), omitted from the prop tables below.</p>
     </section>
 
     <!-- ───────────────────────── Metrics ───────────────────────── -->
     <section id="timeseries">
       <h2><code>TimeSeriesChart</code></h2>
-      <p>A line chart over time for metrics: millions of points, zooming, live data, many synced panels. <code>data</code> takes a store from <code>createTimeSeries</code> or plain arrays. Times are milliseconds and must not decrease, and <code>NaN</code> is a missing value.</p>
+      <p>A time-series line chart for metrics supporting millions of points, zooming, live streaming, and synced panels. Pass a store from <code>createTimeSeries</code> or plain arrays to <code>data</code>. Timestamps are milliseconds in non-decreasing order; <code>NaN</code> represents a missing value.</p>
 <pre data-lang="tsx">&lt;TimeSeriesChart
   data={{ x: times, ys: [cpu, mem] }}
   series={[{ label: "cpu", unit: "percent" }, { label: "memory", unit: "bytes", axis: "right" }]}
@@ -328,24 +328,24 @@ mount(App);</pre>
       <div class="table"><table>
         <thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead>
         <tbody>
-          <tr><td><code>data</code></td><td class="d">required</td><td>A store from <code>createTimeSeries</code> (appended to live), or <code>{ x, ys }</code> arrays.</td></tr>
-          <tr><td><code>series</code></td><td class="d">required</td><td>One <a href="#series-options"><code>SeriesOptions</code></a> per y column.</td></tr>
-          <tr><td><code>title</code></td><td class="d"></td><td>A title over the chart.</td></tr>
-          <tr><td><code>unit</code></td><td class="d">"short"</td><td>The unit of the values, used on the axis and in the legend. See <a href="#units">Units</a>.</td></tr>
-          <tr><td><code>yMin</code> / <code>yMax</code></td><td class="d">auto</td><td>Fixed ends of the y range (<code>null</code>: auto).</td></tr>
-          <tr><td><code>softMin</code> / <code>softMax</code></td><td class="d"></td><td>Values the auto range always includes: <code>softMin={0}</code> for rates and counts.</td></tr>
-          <tr><td><code>y2</code></td><td class="d"></td><td>A second y axis on the right for series with <code>axis: "right"</code>: <code>{ unit?, min?, max?, softMin?, softMax? }</code>. It shows when a series is on it.</td></tr>
-          <tr><td><code>window</code></td><td class="d">all data</td><td>Live: show the last <code>window</code> ms, following new samples.</td></tr>
-          <tr><td><code>thresholds</code></td><td class="d"></td><td><code>{ value, color?, label?, dash?, axis? }[]</code>: horizontal lines for SLOs and alert thresholds. <code>dash</code> defaults to <code>[4, 4]</code>; <code>[]</code> is solid.</td></tr>
-          <tr><td><code>annotations</code></td><td class="d"></td><td><code>{ time, end?, label?, color? }[]</code>: moments (deploys), or spans of time with <code>end</code> (incidents). Labels sit in a strip above the plot, off the data.</td></tr>
-          <tr><td><code>timeZone</code></td><td class="d">"local"</td><td>Or <code>"utc"</code>.</td></tr>
-          <tr><td><code>legend</code></td><td class="d">true</td><td>A legend with each series' value at the cursor (or the newest). Pressing a series toggles it.</td></tr>
-          <tr><td><code>dragMode</code></td><td class="d">"zoom"</td><td>What a mouse drag does: <code>"zoom"</code> (a box) or <code>"pan"</code>. A pen drags as a mouse does. Shift-drag pans either way, and touch always pans.</td></tr>
-          <tr><td><code>sync</code></td><td class="d"></td><td>A <a href="#sync"><code>ChartSync</code></a> for a shared crosshair and zoom.</td></tr>
-          <tr><td><code>controller</code></td><td class="d"></td><td>A <a href="#sync"><code>ChartController</code></a> to zoom, reset and export from code.</td></tr>
+          <tr><td><code>data</code></td><td class="d">required</td><td>Store from <code>createTimeSeries</code> (for live appends) or plain <code>{ x, ys }</code> arrays.</td></tr>
+          <tr><td><code>series</code></td><td class="d">required</td><td>One <a href="#series-options"><code>SeriesOptions</code></a> entry per y column.</td></tr>
+          <tr><td><code>title</code></td><td class="d"></td><td>Title displayed above the chart.</td></tr>
+          <tr><td><code>unit</code></td><td class="d">"short"</td><td>Value unit used on the axis and in the legend. See <a href="#units">Units</a>.</td></tr>
+          <tr><td><code>yMin</code> / <code>yMax</code></td><td class="d">auto</td><td>Fixed y-axis bounds (<code>null</code> for auto).</td></tr>
+          <tr><td><code>softMin</code> / <code>softMax</code></td><td class="d"></td><td>Values always included in auto-scaling, such as <code>softMin={0}</code> for rates and counts.</td></tr>
+          <tr><td><code>y2</code></td><td class="d"></td><td>Secondary right y-axis for series with <code>axis: "right"</code>: <code>{ unit?, min?, max?, softMin?, softMax? }</code>. Rendered when at least one series targets it.</td></tr>
+          <tr><td><code>window</code></td><td class="d">all data</td><td>Live trailing window in milliseconds, following incoming samples.</td></tr>
+          <tr><td><code>thresholds</code></td><td class="d"></td><td><code>{ value, color?, label?, dash?, axis? }[]</code> horizontal reference lines for SLOs and alerts. <code>dash</code> defaults to <code>[4, 4]</code>; pass <code>[]</code> for a solid line.</td></tr>
+          <tr><td><code>annotations</code></td><td class="d"></td><td><code>{ time, end?, label?, color? }[]</code> point markers (deploys) or spans with <code>end</code> (incidents). Labels sit in a strip above the plot, clear of the data.</td></tr>
+          <tr><td><code>timeZone</code></td><td class="d">"local"</td><td><code>"local"</code> or <code>"utc"</code>.</td></tr>
+          <tr><td><code>legend</code></td><td class="d">true</td><td>Displays a legend with values at the cursor (or latest). Clicking a series toggles its visibility.</td></tr>
+          <tr><td><code>dragMode</code></td><td class="d">"zoom"</td><td>Mouse and pen drag behavior: <code>"zoom"</code> (box select) or <code>"pan"</code>. Shift-drag always pans, and touch always pans.</td></tr>
+          <tr><td><code>sync</code></td><td class="d"></td><td><a href="#sync"><code>ChartSync</code></a> instance for shared crosshairs and zoom.</td></tr>
+          <tr><td><code>controller</code></td><td class="d"></td><td><a href="#sync"><code>ChartController</code></a> handle to zoom, reset, and export from code.</td></tr>
           <tr><td><code>colors</code>, <code>fontFamily</code>, <code>fontSize</code></td><td class="d">theme, "system-ui", 11</td><td>See <a href="#theming">Colors and fonts</a>.</td></tr>
-          <tr><td><code>onCursor(info)</code></td><td class="d"></td><td>The cursor moved to a sample (<code>{ index, time, values }</code>) or left the chart (<code>null</code>).</td></tr>
-          <tr><td><code>onRangeChange(range)</code></td><td class="d"></td><td><code>[x0, x1]</code> after a zoom or pan; <code>null</code> when the chart follows the data again.</td></tr>
+          <tr><td><code>onCursor(info)</code></td><td class="d"></td><td>Called when the cursor moves to a sample (<code>{ index, time, values }</code>) or leaves the chart (<code>null</code>).</td></tr>
+          <tr><td><code>onRangeChange(range)</code></td><td class="d"></td><td>Called with <code>[x0, x1]</code> after a zoom or pan, or <code>null</code> when the chart resumes following live data.</td></tr>
         </tbody>
       </table></div>
 
@@ -353,35 +353,35 @@ mount(App);</pre>
       <div class="table"><table>
         <thead><tr><th scope="col">Field</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead>
         <tbody>
-          <tr><td><code>label</code></td><td class="d">required</td><td>The series' name in the legend and readout.</td></tr>
-          <tr><td><code>color</code></td><td class="d">palette</td><td>The palette's next color when unset.</td></tr>
+          <tr><td><code>label</code></td><td class="d">required</td><td>Series name shown in the legend and readout.</td></tr>
+          <tr><td><code>color</code></td><td class="d">palette</td><td>Line color; defaults to the next color in the palette.</td></tr>
           <tr><td><code>width</code></td><td class="d">1.5</td><td>Line width in points.</td></tr>
-          <tr><td><code>fill</code></td><td class="d">none</td><td>Fill under the line at this opacity (0 to 1); <code>true</code> is 0.12.</td></tr>
-          <tr><td><code>dash</code></td><td class="d"></td><td>A dash pattern, as <code>setLineDash</code> takes it.</td></tr>
-          <tr><td><code>step</code></td><td class="d">false</td><td>Hold each value until the next sample: counters, states.</td></tr>
-          <tr><td><code>spanGaps</code></td><td class="d">false</td><td>Draw across missing values (<code>NaN</code>) instead of leaving a gap.</td></tr>
-          <tr><td><code>show</code></td><td class="d">true</td><td>Shown at first. The legend toggles it.</td></tr>
-          <tr><td><code>unit</code></td><td class="d">its axis's</td><td>Its own unit in the readout.</td></tr>
-          <tr><td><code>axis</code></td><td class="d">"left"</td><td><code>"right"</code> puts it on the second axis, scaled by <code>y2</code>.</td></tr>
+          <tr><td><code>fill</code></td><td class="d">none</td><td>Area fill opacity under the line (0 to 1); <code>true</code> uses 0.12.</td></tr>
+          <tr><td><code>dash</code></td><td class="d"></td><td>Dash pattern passed to <code>setLineDash</code>.</td></tr>
+          <tr><td><code>step</code></td><td class="d">false</td><td>Hold each value until the next sample (useful for counters and states).</td></tr>
+          <tr><td><code>spanGaps</code></td><td class="d">false</td><td>Connect across missing values (<code>NaN</code>) instead of breaking the line.</td></tr>
+          <tr><td><code>show</code></td><td class="d">true</td><td>Initial visibility; toggled via the legend.</td></tr>
+          <tr><td><code>unit</code></td><td class="d">axis unit</td><td>Per-series readout unit.</td></tr>
+          <tr><td><code>axis</code></td><td class="d">"left"</td><td>Set to <code>"right"</code> to plot against the secondary <code>y2</code> axis.</td></tr>
         </tbody>
       </table></div>
 
       <h3>Interaction</h3>
       <dl class="keys">
-        <dt>drag</dt><dd>Zoom to the range drawn (or pan, with Shift or <code>dragMode="pan"</code>)</dd>
+        <dt>drag</dt><dd>Zoom to the selected range (or pan with Shift or <code>dragMode="pan"</code>)</dd>
         <dt>wheel / pinch</dt><dd>Zoom around the pointer</dd>
-        <dt>Shift+wheel / swipe</dt><dd>Pan</dd>
-        <dt>double-click</dt><dd>Reset the zoom and follow the data again</dd>
+        <dt>Shift+wheel / swipe</dt><dd>Pan horizontally</dd>
+        <dt>double-click</dt><dd>Reset zoom and resume following live data</dd>
         <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Step the cursor</dd>
         <dt><kbd>+</kbd> <kbd>-</kbd></dt><dd>Zoom in and out</dd>
-        <dt><kbd>Backspace</kbd></dt><dd>Go back one zoom</dd>
-        <dt><kbd>0</kbd></dt><dd>Reset</dd>
+        <dt><kbd>Backspace</kbd></dt><dd>Undo one zoom step</dd>
+        <dt><kbd>0</kbd></dt><dd>Reset zoom</dd>
       </dl>
     </section>
 
     <section id="stores">
       <h2>Time series stores</h2>
-      <p><code>createTimeSeries</code> makes a store. It is backed by Rust when the <a href="#rust">backend</a> is registered, and by TypeScript otherwise; both have the same interface.</p>
+      <p><code>createTimeSeries</code> creates a time-series store backed by Rust when the <a href="#rust">backend</a> is registered, or by TypeScript otherwise. Both share the same interface.</p>
 <pre data-lang="ts">const ts = createTimeSeries({ series: 2, maxPoints: 1_000_000 });
 ts.append(t, [a, b]);              // one sample
 ts.append(times, [as, bs]);        // a batch: arrays or typed arrays
@@ -395,24 +395,24 @@ ts.trace(s, { x0, x1, y0, y1, left, top, width, height });  // SVG path data for
       <div class="table"><table>
         <thead><tr><th scope="col">Option</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead>
         <tbody>
-          <tr><td><code>series</code></td><td class="d">1</td><td>How many y columns.</td></tr>
-          <tr><td><code>capacity</code></td><td class="d"></td><td>Samples to make room for at the start.</td></tr>
-          <tr><td><code>maxPoints</code></td><td class="d">unlimited</td><td>Keep at most this many samples, dropping the oldest. Drops happen in batches that shift the pyramid instead of rebuilding it, so the length can run up to an eighth over.</td></tr>
+          <tr><td><code>series</code></td><td class="d">1</td><td>Number of y columns.</td></tr>
+          <tr><td><code>capacity</code></td><td class="d"></td><td>Initial sample capacity to pre-allocate.</td></tr>
+          <tr><td><code>maxPoints</code></td><td class="d">unlimited</td><td>Maximum samples retained, dropping the oldest in batches that shift the pyramid in place rather than rebuilding it. Length may temporarily exceed the cap by up to one-eighth.</td></tr>
         </tbody>
       </table></div>
-      <p class="muted">The TypeScript store fits about 2 million samples in NSH's 256 MB JS heap. The Rust store holds hundreds of millions.</p>
+      <p class="muted">The TypeScript store fits roughly 2 million samples within NSH's 256 MB JS heap. The Rust store holds hundreds of millions.</p>
     </section>
 
     <section id="sync">
       <h2>Sync and controller</h2>
       <h3><code>createChartSync</code></h3>
-      <p>Pass one <code>ChartSync</code> to several charts (and heatmaps) to share the crosshair and, by default, the zoom.</p>
+      <p>Pass a single <code>ChartSync</code> to multiple charts and heatmaps to link their crosshairs and, by default, their zoom ranges.</p>
 <pre data-lang="tsx">const sync = createChartSync();                 // { zoom: false } shares only the crosshair
 &lt;TimeSeriesChart sync={sync} ... /&gt;
 &lt;Heatmap sync={sync} ... /&gt;
 sync.reset();                                   // every linked chart back to following</pre>
       <h3><code>createChartController</code></h3>
-      <p>An imperative handle for one chart. Its getters are reactive signals.</p>
+      <p>An imperative handle for a single chart. Its getters are reactive signals.</p>
 <pre data-lang="ts">const chart = createChartController();
 // &lt;TimeSeriesChart controller={chart} ... /&gt;
 
@@ -423,12 +423,12 @@ chart.back();           // the previous zoom
 chart.reset();
 chart.toggleSeries(1);
 const png = await chart.toImage({ scale: 2 });         // a Blob</pre>
-      <p><code>toImage</code> takes <code>{ width?, height?, scale?, background? }</code>. The size defaults to the chart's own size, the scale (pixel density) to 2 and the background to the theme's. Lines are thinned per output pixel, so a 2× export keeps its detail.</p>
+      <p><code>toImage</code> accepts <code>{ width?, height?, scale?, background? }</code>. Dimensions default to the chart's current size, <code>scale</code> (pixel density) to 2, and <code>background</code> to the active theme background. Lines are decimated per output pixel, so a 2× export retains full sharpness.</p>
     </section>
 
     <section id="heatmap">
       <h2><code>Heatmap</code></h2>
-      <p>A latency distribution over time. When p99 rises, percentile lines only show that it rose; a heatmap shows whether a second band of slow requests appeared or everything shifted up.</p>
+      <p>A latency distribution over time. When p99 rises, percentile lines only show the increase; a heatmap shows whether a distinct slow band emerged or the entire distribution shifted upward.</p>
 <pre data-lang="tsx">import { Heatmap, HeatmapStore } from "nsh-o11y";
 
 const latency = new HeatmapStore({ step: 1000, min: 5, max: 5000, buckets: 48, maxColumns: 600 });
@@ -437,35 +437,35 @@ latency.addExemplar({ time, value, id: traceId, error: true });
 
 &lt;Heatmap data={latency} unit="ms" window={5 * 60_000} sync={sync}
   onExemplarClick={(ex) =&gt; openTrace(ex.id)} style={{ flex: 1 }} /&gt;</pre>
-      <p>Each column covers <code>step</code> ms. Each row is a bucket of values, log-spaced by default so milliseconds and seconds get equal room. A cell's color is its count on a log scale. Hover a cell to see its count, its share of the column and the column's percentiles. Columns narrower than 2 points are summed, so an hour of 1 s columns stays quick.</p>
+      <p>Each column spans <code>step</code> ms, and each row is a value bucket, log-spaced by default so milliseconds and seconds share comparable resolution. Cell color encodes count on a log scale. Hover a cell to inspect its count, column share, and column percentiles. Columns narrower than 2 points are merged automatically, keeping an hour of 1 s columns fast.</p>
       <h3><code>HeatmapStore</code></h3>
       <div class="table"><table>
         <thead><tr><th scope="col">Option</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead>
         <tbody>
-          <tr><td><code>step</code></td><td class="d">1000</td><td>Column width in ms.</td></tr>
-          <tr><td><code>min</code> / <code>max</code></td><td class="d">1 / 10000</td><td>The value range of the buckets. Values outside it go to the first or last bucket.</td></tr>
-          <tr><td><code>scale</code></td><td class="d">"log"</td><td>Or <code>"linear"</code>.</td></tr>
-          <tr><td><code>buckets</code></td><td class="d">40</td><td>How many buckets.</td></tr>
-          <tr><td><code>maxColumns</code></td><td class="d">unlimited</td><td>Keep at most this many columns, dropping the oldest.</td></tr>
+          <tr><td><code>step</code></td><td class="d">1000</td><td>Column width in milliseconds.</td></tr>
+          <tr><td><code>min</code> / <code>max</code></td><td class="d">1 / 10000</td><td>Bucket value bounds; out-of-range values clamp to the first or last bucket.</td></tr>
+          <tr><td><code>scale</code></td><td class="d">"log"</td><td><code>"log"</code> or <code>"linear"</code>.</td></tr>
+          <tr><td><code>buckets</code></td><td class="d">40</td><td>Number of value buckets.</td></tr>
+          <tr><td><code>maxColumns</code></td><td class="d">unlimited</td><td>Maximum columns retained, dropping the oldest.</td></tr>
         </tbody>
       </table></div>
-      <p>Methods: <code>add(t, values)</code>, <code>addCounts(t, counts)</code> for pre-bucketed histograms, <code>addExemplar(ex)</code>, <code>quantile(column, q)</code>, <code>column(i)</code>, <code>length()</code>, <code>clear()</code>.</p>
-      <p><b>Exemplars</b> link cells to traces. An exemplar is <code>{ time, value, id, error?, attributes? }</code>, and the store keeps the newest one per cell. Each shows as a small diamond, larger and red for errors. Where many would overlap, the errors and the slowest are kept, at least 12 points apart.</p>
+      <p>Methods: <code>add(t, values)</code>, <code>addCounts(t, counts)</code> for pre-bucketed histograms, <code>addExemplar(ex)</code>, <code>quantile(column, q)</code>, <code>column(i)</code>, <code>length()</code>, and <code>clear()</code>.</p>
+      <p><b>Exemplars</b> link cells to traces. Pass <code>{ time, value, id, error?, attributes? }</code>; the store retains the newest exemplar per cell. Each renders as a small diamond (larger and red for errors). When markers crowd together, errors and the slowest exemplars take priority, spaced at least 12 points apart.</p>
       <h3>Props</h3>
       <div class="table"><table>
         <thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead>
         <tbody>
-          <tr><td><code>data</code></td><td class="d">required</td><td>A <code>HeatmapStore</code>.</td></tr>
-          <tr><td><code>title</code></td><td class="d"></td><td></td></tr>
-          <tr><td><code>unit</code></td><td class="d">"ms"</td><td>See <a href="#units">Units</a>.</td></tr>
-          <tr><td><code>window</code></td><td class="d">all</td><td>Live: the last <code>window</code> ms.</td></tr>
-          <tr><td><code>percentiles</code></td><td class="d">[0.5, 0.99]</td><td>Lines over the cells at these quantiles; <code>[]</code> for none.</td></tr>
-          <tr><td><code>ramp</code></td><td class="d">theme</td><td>The color ramp's three stops, faint to strong.</td></tr>
-          <tr><td><code>legend</code></td><td class="d">true</td><td>The ramp and percentile key under the plot.</td></tr>
-          <tr><td><code>timeZone</code></td><td class="d">"local"</td><td></td></tr>
-          <tr><td><code>sync</code></td><td class="d"></td><td>Shares the crosshair with linked charts and follows their zoom.</td></tr>
-          <tr><td><code>exemplars</code></td><td class="d">true</td><td>Draw the store's exemplars.</td></tr>
-          <tr><td><code>onExemplarClick(ex)</code></td><td class="d"></td><td>An exemplar was pressed: open its trace.</td></tr>
+          <tr><td><code>data</code></td><td class="d">required</td><td>A <code>HeatmapStore</code> instance.</td></tr>
+          <tr><td><code>title</code></td><td class="d"></td><td>Title displayed above the heatmap.</td></tr>
+          <tr><td><code>unit</code></td><td class="d">"ms"</td><td>Value unit. See <a href="#units">Units</a>.</td></tr>
+          <tr><td><code>window</code></td><td class="d">all</td><td>Live trailing window in milliseconds.</td></tr>
+          <tr><td><code>percentiles</code></td><td class="d">[0.5, 0.99]</td><td>Quantile lines overlaid on the cells; pass <code>[]</code> to hide.</td></tr>
+          <tr><td><code>ramp</code></td><td class="d">theme</td><td>Three color-ramp stops, from low to high density.</td></tr>
+          <tr><td><code>legend</code></td><td class="d">true</td><td>Show the density ramp and percentile key below the plot.</td></tr>
+          <tr><td><code>timeZone</code></td><td class="d">"local"</td><td><code>"local"</code> or <code>"utc"</code>.</td></tr>
+          <tr><td><code>sync</code></td><td class="d"></td><td>Shares the crosshair with linked charts and follows their zoom range.</td></tr>
+          <tr><td><code>exemplars</code></td><td class="d">true</td><td>Render exemplars from the store.</td></tr>
+          <tr><td><code>onExemplarClick(ex)</code></td><td class="d"></td><td>Called when an exemplar is clicked or tapped to open its trace.</td></tr>
           <tr><td><code>colors</code>, <code>fontFamily</code>, <code>fontSize</code></td><td class="d"></td><td>See <a href="#theming">Colors and fonts</a>.</td></tr>
         </tbody>
       </table></div>
@@ -474,14 +474,14 @@ latency.addExemplar({ time, value, id: traceId, error: true });
     <!-- ───────────────────────── Logs ───────────────────────── -->
     <section id="logview">
       <h2><code>LogView</code></h2>
-      <p>A log explorer: level toggles with counts, a search box, a stacked histogram of volume per level, and the lines in a virtualized list.</p>
+      <p>A log explorer with level toggles and counts, text search, a stacked volume histogram by level, and a virtualized line list.</p>
 <pre data-lang="tsx">import { LogStore, LogView } from "nsh-o11y";
 
 const logs = new LogStore({ maxEntries: 50_000 });
 logs.append({ time: Date.now(), level: "error", message: "charge failed", service: "payment", traceId });
 
 &lt;LogView data={logs} window={5 * 60_000} onTraceClick={(id) =&gt; openTrace(id)} style={{ flex: 1 }} /&gt;</pre>
-      <p>Drag across the histogram or tap a bar to narrow the list to that time, and double-tap to show everything again. Scrolled down, the lines you are reading stay in place as new ones arrive. Press a line to see its attributes and its trace link. The search matches the message, service and attributes, ignoring case. Lines can arrive slightly out of order, and the oldest are dropped past <code>maxEntries</code>. Live frames don't rescan the lines: level counts and histogram buckets are kept as running totals.</p>
+      <p>Drag across the histogram or tap a bar to filter by time range; double-tap to reset. When scrolled down, your reading position holds steady as new lines arrive. Click or tap a line to inspect its attributes and trace link. Search matches message, service, and attributes case-insensitively. Entries may arrive slightly out of order, and the oldest drop past <code>maxEntries</code>. Live updates maintain running totals for level counts and histogram buckets without rescanning.</p>
       <h3><code>LogEntry</code></h3>
 <pre data-lang="ts">interface LogEntry {
   time: number;                                   // ms
@@ -495,21 +495,21 @@ logs.append({ time: Date.now(), level: "error", message: "charge failed", servic
       <div class="table"><table>
         <thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead>
         <tbody>
-          <tr><td><code>data</code></td><td class="d">required</td><td>A <code>LogStore</code> (appended to live) or a <code>LogEntry[]</code>.</td></tr>
-          <tr><td><code>title</code></td><td class="d"></td><td></td></tr>
-          <tr><td><code>levels</code></td><td class="d">all</td><td>The levels shown at first.</td></tr>
-          <tr><td><code>search</code></td><td class="d"></td><td>The search text at first.</td></tr>
-          <tr><td><code>toolbar</code></td><td class="d">true</td><td>Level toggles and the search box.</td></tr>
-          <tr><td><code>histogram</code></td><td class="d">true</td><td>The volume histogram.</td></tr>
-          <tr><td><code>histogramHeight</code></td><td class="d">96</td><td>Its height in points.</td></tr>
-          <tr><td><code>order</code></td><td class="d">"newest"</td><td>Newest line first, or <code>"oldest"</code>.</td></tr>
-          <tr><td><code>window</code></td><td class="d">all</td><td>Live: the histogram shows the last <code>window</code> ms.</td></tr>
-          <tr><td><code>timeZone</code></td><td class="d">"local"</td><td></td></tr>
-          <tr><td><code>levelColors</code></td><td class="d"></td><td>Colors per level, over the defaults (<code>LOG_LEVEL_COLORS</code>, and <code>LOG_LEVEL_COLORS_DARK</code> on a dark theme). By default color starts at <code>warn</code>: the levels below are shades of slate.</td></tr>
+          <tr><td><code>data</code></td><td class="d">required</td><td>A <code>LogStore</code> (for live appends) or a <code>LogEntry[]</code> array.</td></tr>
+          <tr><td><code>title</code></td><td class="d"></td><td>Title displayed above the log view.</td></tr>
+          <tr><td><code>levels</code></td><td class="d">all</td><td>Initial active log levels.</td></tr>
+          <tr><td><code>search</code></td><td class="d"></td><td>Initial search query.</td></tr>
+          <tr><td><code>toolbar</code></td><td class="d">true</td><td>Show level toggles and the search box.</td></tr>
+          <tr><td><code>histogram</code></td><td class="d">true</td><td>Show the stacked volume histogram.</td></tr>
+          <tr><td><code>histogramHeight</code></td><td class="d">96</td><td>Histogram height in points.</td></tr>
+          <tr><td><code>order</code></td><td class="d">"newest"</td><td><code>"newest"</code> first or <code>"oldest"</code> first.</td></tr>
+          <tr><td><code>window</code></td><td class="d">all</td><td>Live trailing window in milliseconds for the histogram.</td></tr>
+          <tr><td><code>timeZone</code></td><td class="d">"local"</td><td><code>"local"</code> or <code>"utc"</code>.</td></tr>
+          <tr><td><code>levelColors</code></td><td class="d"></td><td>Per-level color overrides atop the defaults (<code>LOG_LEVEL_COLORS</code> and <code>LOG_LEVEL_COLORS_DARK</code>). By default, color emphasis begins at <code>warn</code>; lower levels use neutral slate tones.</td></tr>
           <tr><td><code>colors</code>, <code>fontFamily</code>, <code>fontSize</code></td><td class="d"></td><td>See <a href="#theming">Colors and fonts</a>.</td></tr>
-          <tr><td><code>onSelect(entry)</code></td><td class="d"></td><td>A line was opened, or closed (<code>null</code>).</td></tr>
-          <tr><td><code>onTraceClick(traceId, entry)</code></td><td class="d"></td><td>The trace link of an opened line was pressed.</td></tr>
-          <tr><td><code>onRangeChange(range)</code></td><td class="d"></td><td>The list was narrowed to <code>[t0, t1]</code>, or widened again (<code>null</code>).</td></tr>
+          <tr><td><code>onSelect(entry)</code></td><td class="d"></td><td>Called when a line is expanded or collapsed (<code>null</code>).</td></tr>
+          <tr><td><code>onTraceClick(traceId, entry)</code></td><td class="d"></td><td>Called when the trace link of an expanded line is activated.</td></tr>
+          <tr><td><code>onRangeChange(range)</code></td><td class="d"></td><td>Called with <code>[t0, t1]</code> when narrowed to a time range, or <code>null</code> when cleared.</td></tr>
         </tbody>
       </table></div>
       <h3><code>LogStore</code></h3>
@@ -524,7 +524,7 @@ logs.histogram(t0, t1, 10_000, filter);     // { t0, step, buckets, counts[level
     <!-- ───────────────────────── Traces ───────────────────────── -->
     <section id="waterfall">
       <h2><code>TraceWaterfall</code></h2>
-      <p>One trace's spans as a tree of bars over time.</p>
+      <p>Displays a single trace's spans as a hierarchical timeline.</p>
 <pre data-lang="tsx">import { TraceWaterfall, type Span } from "nsh-o11y";
 
 const spans: Span[] = [
@@ -532,7 +532,7 @@ const spans: Span[] = [
   { spanId: "b", parentId: "a", name: "PaymentService.Charge", service: "payment", start: 31, duration: 41, status: "error" },
 ];
 &lt;TraceWaterfall spans={spans} onSelect={(span) =&gt; showDetails(span)} style={{ flex: 1 }} /&gt;</pre>
-      <p>Each span gets a row, indented under its parent, with a bar colored by service. Error spans have a red line under their bar, bars off the critical path are faded, and span events show as diamonds (red for exceptions). Above the time axis, an overview shows the whole trace with the visible range marked. Only the rows in view are drawn, so a 50,000-span trace scrolls in about 3 ms a frame.</p>
+      <p>Each span renders as a row indented under its parent with a bar colored by service. Error spans carry a red underline, non-critical spans are dimmed, and span events appear as diamonds (red for exceptions). Above the time axis, an overview minimap shows the full trace with the visible range highlighted. Only visible rows are drawn, so a 50,000-span trace scrolls at about 3 ms per frame.</p>
       <h3><code>Span</code></h3>
 <pre data-lang="ts">interface Span {
   spanId: string;
@@ -546,82 +546,82 @@ const spans: Span[] = [
   attributes?: Record&lt;string, string | number | boolean&gt;;
   events?: { time: number; name: string; attributes?: Record&lt;string, string | number | boolean&gt; }[];
 }</pre>
-      <p>OpenTelemetry spans map onto this directly. Events named <code>exception</code>, or with "error" or "fail" in the name, are drawn red.</p>
+      <p>OpenTelemetry spans map directly to this shape. Events named <code>exception</code>, or containing "error" or "fail", are rendered in red.</p>
       <h3>Props</h3>
       <div class="table"><table>
         <thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead>
         <tbody>
-          <tr><td><code>spans</code></td><td class="d">required</td><td>A <code>Span[]</code>, or a <code>TraceModel</code> made from them.</td></tr>
+          <tr><td><code>spans</code></td><td class="d">required</td><td>A <code>Span[]</code> array or a prebuilt <code>TraceModel</code>.</td></tr>
           <tr><td><code>rowHeight</code></td><td class="d">22</td><td>Row height in points.</td></tr>
-          <tr><td><code>labelWidth</code></td><td class="d">280</td><td>The name column's width (at most 45% of the view).</td></tr>
-          <tr><td><code>minimap</code></td><td class="d">true</td><td>The trace overview above the time axis.</td></tr>
-          <tr><td><code>criticalPath</code></td><td class="d">true</td><td>Fade the bars off the critical path.</td></tr>
-          <tr><td><code>collapsed</code></td><td class="d"></td><td>Span ids folded at first.</td></tr>
-          <tr><td><code>selected</code></td><td class="d"></td><td>The selected span id (controlled). Its row scrolls into view.</td></tr>
+          <tr><td><code>labelWidth</code></td><td class="d">280</td><td>Name column width in points (capped at 45% of the view).</td></tr>
+          <tr><td><code>minimap</code></td><td class="d">true</td><td>Show the trace overview minimap above the time axis.</td></tr>
+          <tr><td><code>criticalPath</code></td><td class="d">true</td><td>Dim bars outside the critical path.</td></tr>
+          <tr><td><code>collapsed</code></td><td class="d"></td><td>Span IDs collapsed initially.</td></tr>
+          <tr><td><code>selected</code></td><td class="d"></td><td>Controlled selected span ID; its row scrolls into view.</td></tr>
           <tr><td><code>colors</code>, <code>fontFamily</code>, <code>fontSize</code></td><td class="d"></td><td>See <a href="#theming">Colors and fonts</a>.</td></tr>
-          <tr><td><code>onSelect(span)</code></td><td class="d"></td><td>A span was selected, or the selection cleared (<code>null</code>).</td></tr>
+          <tr><td><code>onSelect(span)</code></td><td class="d"></td><td>Called when a span is selected or the selection is cleared (<code>null</code>).</td></tr>
         </tbody>
       </table></div>
       <h3>Interaction</h3>
       <dl class="keys">
-        <dt>press a row</dt><dd>Select it; press its triangle to fold its children</dd>
-        <dt>drag the timeline</dt><dd>Zoom to the range drawn</dd>
-        <dt>Ctrl/⌘ + scroll</dt><dd>Zoom</dd>
-        <dt>scroll / Shift + scroll</dt><dd>Scroll the rows / pan</dd>
-        <dt>overview</dt><dd>Drag across it to zoom; tap to move there</dd>
-        <dt>double-click</dt><dd>Zoom out</dd>
-        <dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Select the previous or next span</dd>
-        <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Fold or unfold</dd>
-        <dt><kbd>0</kbd></dt><dd>Zoom out</dd>
+        <dt>press a row</dt><dd>Select it; click or tap its triangle to fold its children</dd>
+        <dt>drag the timeline</dt><dd>Zoom to the selected range</dd>
+        <dt>Ctrl/⌘ + scroll</dt><dd>Zoom horizontally</dd>
+        <dt>scroll / Shift + scroll</dt><dd>Scroll rows / pan horizontally</dd>
+        <dt>overview</dt><dd>Drag to zoom; click or tap to jump</dd>
+        <dt>double-click</dt><dd>Reset zoom</dd>
+        <dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Select previous or next span</dd>
+        <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Fold or unfold children</dd>
+        <dt><kbd>0</kbd></dt><dd>Reset zoom</dd>
       </dl>
     </section>
 
     <section id="comparison">
       <h2><code>TraceComparison</code></h2>
-      <p>Two traces of the same operation, compared call by call: a slow or failed trace next to a healthy one.</p>
+      <p>Compares two traces of the same operation call by call: a slow or failed trace against a healthy baseline.</p>
 <pre data-lang="tsx">&lt;TraceComparison a={healthySpans} b={slowSpans} aLabel="healthy" bLabel="this trace"
   onSelect={(row) =&gt; open(row.b)} style={{ flex: 1 }} /&gt;</pre>
-      <p>Spans are matched by their position in the tree: the chain of service and name from the root, with repeated calls paired in order, so retries line up. Each row shows the baseline's bar in grey above the other trace's bar. The bar is red for the time a slower call added and for a new call, and blue where the call got faster or is gone. Changes under 1 ms or 10% count as unchanged. The summary counts slower, faster, new and gone calls. "Changed calls only" in the legend hides the calls that stayed the same, unless something below them changed.</p>
+      <p>Spans are matched by tree path (the chain of service and span name from the root), with repeated calls paired in order so retries align. Each row draws the baseline bar in grey above the target trace's bar: red marks added duration or new calls, and blue marks speedups or removed calls. Differences under 1 ms or 10% count as unchanged. The summary tallies slower, faster, new, and removed calls, and "Changed calls only" in the legend hides unchanged subtrees.</p>
       <div class="table"><table>
         <thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead>
         <tbody>
-          <tr><td><code>a</code></td><td class="d">required</td><td>The baseline: a healthy trace (<code>Span[]</code> or <code>TraceModel</code>).</td></tr>
-          <tr><td><code>b</code></td><td class="d">required</td><td>The trace to explain.</td></tr>
-          <tr><td><code>aLabel</code> / <code>bLabel</code></td><td class="d">"baseline" / "this trace"</td><td>What the legend calls them.</td></tr>
+          <tr><td><code>a</code></td><td class="d">required</td><td>Baseline trace (<code>Span[]</code> or <code>TraceModel</code>).</td></tr>
+          <tr><td><code>b</code></td><td class="d">required</td><td>Target trace to compare against the baseline.</td></tr>
+          <tr><td><code>aLabel</code> / <code>bLabel</code></td><td class="d">"baseline" / "this trace"</td><td>Legend labels for the two traces.</td></tr>
           <tr><td><code>rowHeight</code></td><td class="d"></td><td>Row height in points.</td></tr>
-          <tr><td><code>labelWidth</code></td><td class="d">300</td><td>The name column's width (at most 40% of the view).</td></tr>
-          <tr><td><code>changedOnly</code></td><td class="d">false</td><td>Start with only the changed calls (and the calls above them) shown.</td></tr>
+          <tr><td><code>labelWidth</code></td><td class="d">300</td><td>Name column width in points (capped at 40% of the view).</td></tr>
+          <tr><td><code>changedOnly</code></td><td class="d">false</td><td>Initially show only changed calls and their ancestor chain.</td></tr>
           <tr><td><code>colors</code>, <code>fontFamily</code>, <code>fontSize</code></td><td class="d"></td><td>See <a href="#theming">Colors and fonts</a>.</td></tr>
-          <tr><td><code>onSelect(row)</code></td><td class="d"></td><td>A row was pressed: <code>{ a?, b?, depth, name, service, delta, ratio }</code>.</td></tr>
+          <tr><td><code>onSelect(row)</code></td><td class="d"></td><td>Called when a row is activated: <code>{ a?, b?, depth, name, service, delta, ratio }</code>.</td></tr>
         </tbody>
       </table></div>
-      <p>Keyboard: <kbd>↑</kbd> <kbd>↓</kbd> walk the rows, <kbd>Home</kbd> and <kbd>End</kbd> go to the ends, <kbd>←</kbd> <kbd>→</kbd> jump to the previous or next changed call, and <kbd>Enter</kbd> opens the row.</p>
+      <p>Keyboard: <kbd>↑</kbd> <kbd>↓</kbd> step through rows, <kbd>Home</kbd> and <kbd>End</kbd> jump to the first and last rows, <kbd>←</kbd> <kbd>→</kbd> jump to the previous or next changed call, and <kbd>Enter</kbd> opens the selected row.</p>
     </section>
 
     <section id="servicemap">
       <h2><code>ServiceMap</code></h2>
-      <p>The services that many traces pass through, and the calls between them.</p>
+      <p>Aggregates services and inter-service calls across multiple traces.</p>
 <pre data-lang="tsx">&lt;ServiceMap traces={recentTraces} selected={service()}
   onSelectedChange={({ selected }) =&gt; filterBy(selected)} style={{ flex: 1 }} /&gt;</pre>
-      <p>A call from A to B is a span in service B whose parent is in service A. Services are laid out left to right: entry services first, each callee one column right of its deepest caller, and each column ordered to cross as few calls as possible. A call back to an earlier column (a cycle) is dashed and routed under the boxes. Each box shows the service's request rate, p95 latency and share of failures. An edge's width follows its call count. Services and calls whose failure share reaches <code>errorThreshold</code> are drawn in the error color.</p>
+      <p>A call from A to B is inferred whenever a span in service B has a parent in service A. Services are laid out left to right: entry services first, each callee placed one column right of its deepest caller, and columns ordered to minimize edge crossings. Cycles back to an earlier column render dashed and route underneath the nodes. Each node displays request rate, p95 latency, and error rate; edge thickness scales with call volume. Nodes and edges meeting <code>errorThreshold</code> highlight in the error color.</p>
       <div class="table"><table>
         <thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead>
         <tbody>
-          <tr><td><code>traces</code></td><td class="d">required</td><td>An iterable of traces (each a <code>Span[]</code> or <code>TraceModel</code>), or a graph from <code>serviceGraph()</code>, built once.</td></tr>
-          <tr><td><code>selected</code></td><td class="d"></td><td>The selected service by name (controlled); <code>null</code> for none.</td></tr>
-          <tr><td><code>errorThreshold</code></td><td class="d">0.01</td><td>The failure share at which a service or edge turns red.</td></tr>
-          <tr><td><code>edgeLabels</code></td><td class="d">true</td><td>Write each edge's call rate on it where there is room.</td></tr>
-          <tr><td><code>colors</code>, <code>fontFamily</code>, <code>fontSize</code></td><td class="d"></td><td><code>colors.error</code> sets the failure color.</td></tr>
-          <tr><td><code>onSelectedChange({ selected })</code></td><td class="d"></td><td>A service was selected, or the selection cleared.</td></tr>
+          <tr><td><code>traces</code></td><td class="d">required</td><td>Iterable of traces (each a <code>Span[]</code> or <code>TraceModel</code>), or a precomputed graph from <code>serviceGraph()</code>.</td></tr>
+          <tr><td><code>selected</code></td><td class="d"></td><td>Controlled selected service name, or <code>null</code> for none.</td></tr>
+          <tr><td><code>errorThreshold</code></td><td class="d">0.01</td><td>Error rate at which a service or edge switches to the error color.</td></tr>
+          <tr><td><code>edgeLabels</code></td><td class="d">true</td><td>Draw each edge's call rate when space permits.</td></tr>
+          <tr><td><code>colors</code>, <code>fontFamily</code>, <code>fontSize</code></td><td class="d"></td><td>See <a href="#theming">Colors and fonts</a>; <code>colors.error</code> sets the failure color.</td></tr>
+          <tr><td><code>onSelectedChange({ selected })</code></td><td class="d"></td><td>Called when a service is selected or cleared.</td></tr>
         </tbody>
       </table></div>
-      <p>Keyboard: <kbd>→</kbd> goes to the busiest callee, <kbd>←</kbd> to the busiest caller, <kbd>↑</kbd> <kbd>↓</kbd> move through the column, <kbd>Home</kbd> and <kbd>End</kbd> go to the first and last service, and <kbd>Esc</kbd> clears the selection. Hover a service to highlight its callers and callees; on touch screens, a tap shows its numbers.</p>
+      <p>Keyboard: <kbd>→</kbd> moves to the busiest callee, <kbd>←</kbd> to the busiest caller, <kbd>↑</kbd> <kbd>↓</kbd> move within the column, <kbd>Home</kbd> and <kbd>End</kbd> jump to the first and last services, and <kbd>Esc</kbd> clears selection. Hover a service to highlight its callers and callees; on touch screens, tap to display its metrics.</p>
     </section>
 
     <!-- ───────────────────────── Profiles ───────────────────────── -->
     <section id="flamegraph">
       <h2><code>FlameGraph</code></h2>
-      <p>A CPU or allocation profile. Each frame is as wide as the samples spent in it and in the functions it calls.</p>
+      <p>A CPU or allocation profile where each frame's width is proportional to samples spent in that function and its callees.</p>
 <pre data-lang="tsx">import { FlameGraph, profileFromFolded } from "nsh-o11y";
 
 const profile = profileFromFolded("main;handle;parse 42\nmain;handle;render 17\n");  // flamegraph.pl's format
@@ -629,23 +629,23 @@ const profile = profileFromFolded("main;handle;parse 42\nmain;handle;render 17\n
 
 // A diff: red where a frame's share grew since the baseline, blue where it shrank
 &lt;FlameGraph profile={after} baseline={before} /&gt;</pre>
-      <p>Frames are colored by module, with the root at the top. Press a frame to zoom to it; its callers stay above, dimmed. Use the breadcrumbs, <kbd>Esc</kbd> or a double-click to zoom back out. Searching greys out frames that don't match and shows the share of samples that do. Frames narrower than a third of a point are never laid out, so very large profiles stay quick.</p>
+      <p>Frames are colored by module with the root at the top. Click or tap a frame to zoom into it while keeping dimmed callers above; use the breadcrumbs, <kbd>Esc</kbd>, or a double-click to zoom out. Search dims non-matching frames and reports the matching sample share. Frames narrower than one-third of a point are skipped during layout so large profiles stay fast.</p>
       <div class="table"><table>
         <thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead>
         <tbody>
-          <tr><td><code>profile</code></td><td class="d">required</td><td>A <code>ProfileNode</code>, folded-stack text, or a nested <code>{ name, value?, children? }</code> tree.</td></tr>
-          <tr><td><code>baseline</code></td><td class="d"></td><td>A profile to compare with. Changes under a quarter of a point stay neutral (sampling noise), and the tooltip gives both shares.</td></tr>
-          <tr><td><code>unit</code></td><td class="d">"short"</td><td><code>"short"</code> for samples, <code>"ns"</code> or <code>"ms"</code> for time, <code>"bytes"</code> for allocations.</td></tr>
-          <tr><td><code>direction</code></td><td class="d">"down"</td><td>Root at the top (an icicle), or <code>"up"</code> for a classic flame.</td></tr>
+          <tr><td><code>profile</code></td><td class="d">required</td><td>A <code>ProfileNode</code>, folded-stack text, or nested <code>{ name, value?, children? }</code> tree.</td></tr>
+          <tr><td><code>baseline</code></td><td class="d"></td><td>Baseline profile for differential coloring. Changes under a quarter of a percentage point stay neutral to filter sampling noise, and the tooltip reports both shares.</td></tr>
+          <tr><td><code>unit</code></td><td class="d">"short"</td><td><code>"short"</code> for samples, <code>"ns"</code> or <code>"ms"</code> for duration, <code>"bytes"</code> for allocations.</td></tr>
+          <tr><td><code>direction</code></td><td class="d">"down"</td><td><code>"down"</code> puts the root at the top (icicle); <code>"up"</code> draws a classic bottom-up flame graph.</td></tr>
           <tr><td><code>rowHeight</code></td><td class="d">18</td><td>Frame height in points.</td></tr>
-          <tr><td><code>colorBy</code></td><td class="d">"module"</td><td>Or <code>"name"</code>.</td></tr>
-          <tr><td><code>toolbar</code></td><td class="d">true</td><td>The search box and the breadcrumbs to the zoomed frame.</td></tr>
-          <tr><td><code>highlight</code></td><td class="d"></td><td>Pick out frames whose name contains this text (controlled).</td></tr>
+          <tr><td><code>colorBy</code></td><td class="d">"module"</td><td><code>"module"</code> or <code>"name"</code>.</td></tr>
+          <tr><td><code>toolbar</code></td><td class="d">true</td><td>Show the search box and zoom breadcrumbs.</td></tr>
+          <tr><td><code>highlight</code></td><td class="d"></td><td>Controlled substring to highlight matching frame names.</td></tr>
           <tr><td><code>colors</code>, <code>fontFamily</code>, <code>fontSize</code></td><td class="d"></td><td>See <a href="#theming">Colors and fonts</a>.</td></tr>
-          <tr><td><code>onSelect(node)</code></td><td class="d"></td><td>A frame was zoomed to (the root means zoomed out).</td></tr>
+          <tr><td><code>onSelect(node)</code></td><td class="d"></td><td>Called when zooming to a frame (passing the root when zoomed out).</td></tr>
         </tbody>
       </table></div>
-      <p>Keyboard: the arrows walk the frames (up to the caller, down to the biggest callee, sideways along a row), <kbd>Enter</kbd> zooms to the outlined frame, and <kbd>Backspace</kbd> goes up a level.</p>
+      <p>Keyboard: arrow keys navigate frames (up to caller, down to largest callee, sideways along a row), <kbd>Enter</kbd> zooms to the focused frame, and <kbd>Backspace</kbd> steps up one level.</p>
       <h3>Loading profiles</h3>
 <pre data-lang="ts">profileFromFolded(text)                         // "a;b;c 42" lines
 await profileFromFoldedAsync(text, { onProgress: (n) =&gt; ... })   // in slices, for huge files
@@ -654,32 +654,32 @@ profileFromTree({ name: "all", children: [...] })
 diffProfiles(before, after)                     // what `baseline` does
 topFunctions(root, 20)                          // self and total per function, recursion counted once
 matchedValue(root, "parse")                     // samples in frames matching a search</pre>
-      <div class="note"><p>NSH stops a single call into JS after 2 s. <code>profileFromFoldedAsync</code> parses in slices with a pause between them, so a profile too big for one call still loads.</p></div>
+      <div class="note"><p>NSH terminates a single JS invocation after 2 s. <code>profileFromFoldedAsync</code> parses in slices with yields between them so large profiles load without hitting the limit.</p></div>
     </section>
 
     <section id="sandwich">
       <h2><code>SandwichView</code></h2>
-      <p>One function between its callers and its callees. The callers are drawn as a flame growing up into the function, merged from every call site; the callees are its subtrees from every call, merged. Frames scattered across the full graph read as two trees.</p>
+      <p>Shows a single function between its merged callers and callees. Callers stack upward into the function from every call site, and callees merge its subtrees below, turning frames scattered across the full flame graph into two trees.</p>
 <pre data-lang="tsx">&lt;SandwichView profile={profile} fn="runtime.mallocgc" style={{ flex: 1 }} /&gt;</pre>
       <div class="table"><table>
         <thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead>
         <tbody>
-          <tr><td><code>profile</code></td><td class="d">required</td><td>The whole profile, as <code>FlameGraph</code> takes it.</td></tr>
-          <tr><td><code>fn</code></td><td class="d">required</td><td>The function in the middle, by its frame name.</td></tr>
-          <tr><td><code>unit</code>, <code>rowHeight</code>, <code>colorBy</code></td><td class="d"></td><td>As for <code>FlameGraph</code>.</td></tr>
+          <tr><td><code>profile</code></td><td class="d">required</td><td>Full profile, in any format accepted by <code>FlameGraph</code>.</td></tr>
+          <tr><td><code>fn</code></td><td class="d">required</td><td>Target function frame name.</td></tr>
+          <tr><td><code>unit</code>, <code>rowHeight</code>, <code>colorBy</code></td><td class="d"></td><td>Same as <code>FlameGraph</code>.</td></tr>
           <tr><td><code>colors</code>, <code>fontFamily</code>, <code>fontSize</code></td><td class="d"></td><td>See <a href="#theming">Colors and fonts</a>.</td></tr>
-          <tr><td><code>onSelect(node)</code></td><td class="d"></td><td>A frame in either half was zoomed to.</td></tr>
+          <tr><td><code>onSelect(node)</code></td><td class="d"></td><td>Called when a frame in either half is zoomed to.</td></tr>
         </tbody>
       </table></div>
-      <p><code>sandwichProfile(root, name)</code> returns both halves (<code>{ callers, callees }</code>) without drawing them.</p>
+      <p><code>sandwichProfile(root, name)</code> computes both halves (<code>{ callers, callees }</code>) headlessly.</p>
     </section>
 
     <!-- ───────────────────────── Reference ───────────────────────── -->
     <section id="units">
       <h2>Units</h2>
-      <p>The <code>unit</code> prop formats axis labels, legends and tooltips.</p>
+      <p>The <code>unit</code> prop formats axis labels, legends, and tooltips.</p>
       <div class="table"><table>
-        <thead><tr><th scope="col">Unit</th><th scope="col">Example</th><th scope="col">For</th></tr></thead>
+        <thead><tr><th scope="col">Unit</th><th scope="col">Example</th><th scope="col">Use</th></tr></thead>
         <tbody>
           <tr><td><code>"none"</code></td><td class="d">1235</td><td>Raw numbers</td></tr>
           <tr><td><code>"short"</code></td><td class="d">1.23k, 3.4M</td><td>Counts (SI prefixes)</td></tr>
@@ -691,15 +691,15 @@ matchedValue(root, "parse")                     // samples in frames matching a 
           <tr><td><code>"ms"</code>, <code>"s"</code>, <code>"ns"</code></td><td class="d">250 ms, 1.2 s</td><td>Durations</td></tr>
           <tr><td><code>"reqps"</code></td><td class="d">120 req/s</td><td>Request rates</td></tr>
           <tr><td><code>"ops"</code></td><td class="d">3.4k ops/s</td><td>Operation rates</td></tr>
-          <tr><td><code>(v) =&gt; string</code></td><td class="d"></td><td>Anything else</td></tr>
+          <tr><td><code>(v) =&gt; string</code></td><td class="d"></td><td>Custom formatter</td></tr>
         </tbody>
       </table></div>
-      <p><code>formatValue(v, unit)</code>, <code>formatTime</code> and <code>formatTimeFull</code> are exported, so your own UI can match the charts.</p>
+      <p><code>formatValue(v, unit)</code>, <code>formatTime</code>, and <code>formatTimeFull</code> are exported so surrounding UI can match chart formatting.</p>
     </section>
 
     <section id="theming">
       <h2>Colors and fonts</h2>
-      <p>Every component reads NSH's theme tokens, so light and dark mode follow the app. To override, pass <code>colors</code>:</p>
+      <p>Every component reads NSH theme tokens so light and dark modes follow the app. Pass <code>colors</code> to override individual values:</p>
 <pre data-lang="tsx">&lt;TimeSeriesChart
   colors={{ background: "#0b0d10", grid: "#1f242b", palette: ["#4cc9f0", "#f72585", "#b5e48c"] }}
   fontFamily="JetBrains Mono" fontSize={12}
@@ -707,45 +707,45 @@ matchedValue(root, "parse")                     // samples in frames matching a 
       <div class="table"><table>
         <thead><tr><th scope="col">Field</th><th scope="col">Description</th></tr></thead>
         <tbody>
-          <tr><td><code>background</code></td><td>Fill behind the plot. Default transparent.</td></tr>
-          <tr><td><code>surface</code></td><td>What the chart sits on, for the gaps and label backs drawn in it. Default: <code>background</code>, else the theme's <code>card</code> token.</td></tr>
-          <tr><td><code>text</code></td><td>Titles and values.</td></tr>
-          <tr><td><code>muted</code></td><td>Axis labels.</td></tr>
+          <tr><td><code>background</code></td><td>Fill behind the plot. Defaults to transparent.</td></tr>
+          <tr><td><code>surface</code></td><td>Underlying surface color used behind gaps and labels. Defaults to <code>background</code>, then the theme's <code>card</code> token.</td></tr>
+          <tr><td><code>text</code></td><td>Titles and readout values.</td></tr>
+          <tr><td><code>muted</code></td><td>Axis labels and secondary text.</td></tr>
           <tr><td><code>grid</code></td><td>Grid lines.</td></tr>
-          <tr><td><code>cursor</code></td><td>The crosshair.</td></tr>
-          <tr><td><code>selection</code></td><td>The drag-to-zoom box.</td></tr>
-          <tr><td><code>error</code></td><td>Failed calls and services. Default: the theme's <code>destructive</code> token.</td></tr>
-          <tr><td><code>palette</code></td><td>Series colors in order. The defaults are <code>PALETTE_LIGHT</code> and <code>PALETTE_DARK</code>, checked for color blindness. They leave red and orange to errors and warnings.</td></tr>
+          <tr><td><code>cursor</code></td><td>Crosshair line.</td></tr>
+          <tr><td><code>selection</code></td><td>Drag-to-zoom selection box.</td></tr>
+          <tr><td><code>error</code></td><td>Failed calls and services. Defaults to the theme's <code>destructive</code> token.</td></tr>
+          <tr><td><code>palette</code></td><td>Series color cycle. Defaults to <code>PALETTE_LIGHT</code> and <code>PALETTE_DARK</code>, checked for color-vision deficiency and reserving red and orange for errors and warnings.</td></tr>
         </tbody>
       </table></div>
     </section>
 
     <section id="rust">
       <h2>Rust backend</h2>
-      <p>Register the backend once at startup, and every store made after that keeps its samples in Rust. Samples cross into Rust once, when they are appended, and each frame returns one SVG path per series.</p>
+      <p>Register the backend once at startup so every store created afterward keeps its samples in Rust. Data crosses into Rust once on append, and each frame returns a single SVG path per series.</p>
 <pre data-lang="ts">import * as native from "nsh-o11y/native";
 import { setNativeBackend } from "nsh-o11y";
 
 setNativeBackend(native);</pre>
-      <p>Frames on big series get about 15× faster than with the TypeScript store in NSH's interpreted JS, and the store gets past the 256 MB JS heap. In NSH 0.9, a full view of 10 million samples takes 0.77 ms with Rust; the TypeScript store runs out of memory at that size. Both stores draw identical paths, and the tests check that.</p>
-      <div class="note"><p>As with any nshm, the crate builds with the app's dev profile. For an optimized build, copy the repo's <code>.cargo/config.toml</code> into your app.</p></div>
+      <p>Frames on large series run roughly 15× faster than the TypeScript store in NSH's QuickJS interpreter, and storage moves off the 256 MB JS heap. On NSH 0.9, a full view of 10 million samples takes 0.77 ms in Rust, where the TypeScript store runs out of memory. Both stores emit identical paths, verified by tests.</p>
+      <div class="note"><p>Like any <code>nshm</code>, the crate compiles under the app's dev profile by default. For an optimized build, copy the repository's <code>.cargo/config.toml</code> into your app.</p></div>
     </section>
 
     <section id="headless">
       <h2>Headless APIs</h2>
-      <p>The data models and engines are plain TypeScript with no NSH imports. Use them in tests, on a server, or with any Canvas 2D context.</p>
+      <p>All data models and engines are plain TypeScript with no NSH imports, usable in tests, on a server, or with any Canvas 2D context.</p>
       <div class="table"><table>
-        <thead><tr><th scope="col">API</th><th scope="col">What it gives you</th></tr></thead>
+        <thead><tr><th scope="col">API</th><th scope="col">Provides</th></tr></thead>
         <tbody>
-          <tr><td><code>TimeSeries</code>, <code>ChartEngine</code></td><td>The store and the chart's viewport, auto-scale, zoom history and cursor.</td></tr>
-          <tr><td><code>renderPlot</code>, <code>renderOverlay</code></td><td>Draw a chart onto any <code>Ctx2D</code>.</td></tr>
-          <tr><td><code>timeTicks</code>, <code>valueTicks</code>, <code>niceRange</code></td><td>Axis ticks on calendar-friendly steps.</td></tr>
-          <tr><td><code>LogStore</code></td><td>Queries, level counts and volume histograms.</td></tr>
-          <tr><td><code>new TraceModel(spans)</code></td><td>Waterfall rows, each span's self time and the critical path.</td></tr>
-          <tr><td><code>compareTraces(a, b)</code></td><td>The rows of a <code>TraceComparison</code>, from two <code>TraceModel</code>s.</td></tr>
-          <tr><td><code>serviceGraph(traces)</code></td><td>Services and edges with rates, p95 and failures.</td></tr>
-          <tr><td><code>HeatmapStore</code></td><td>Bucketed observations and their quantiles.</td></tr>
-          <tr><td><code>profileFrom*</code>, <code>topFunctions</code>, <code>diffProfiles</code>, <code>sandwichProfile</code></td><td>Call trees and their summaries.</td></tr>
+          <tr><td><code>TimeSeries</code>, <code>ChartEngine</code></td><td>Time-series store plus viewport, auto-scaling, zoom history, and cursor state.</td></tr>
+          <tr><td><code>renderPlot</code>, <code>renderOverlay</code></td><td>Render a chart onto any <code>Ctx2D</code>.</td></tr>
+          <tr><td><code>timeTicks</code>, <code>valueTicks</code>, <code>niceRange</code></td><td>Calendar-aware time ticks and axis bounds.</td></tr>
+          <tr><td><code>LogStore</code></td><td>Log filtering, level counts, and volume histograms.</td></tr>
+          <tr><td><code>new TraceModel(spans)</code></td><td>Waterfall layout rows, per-span self time, and critical path.</td></tr>
+          <tr><td><code>compareTraces(a, b)</code></td><td><code>TraceComparison</code> diff rows from two <code>TraceModel</code> instances.</td></tr>
+          <tr><td><code>serviceGraph(traces)</code></td><td>Service nodes and edges with rates, p95 latency, and error rates.</td></tr>
+          <tr><td><code>HeatmapStore</code></td><td>Bucketed latency observations and quantiles.</td></tr>
+          <tr><td><code>profileFrom*</code>, <code>topFunctions</code>, <code>diffProfiles</code>, <code>sandwichProfile</code></td><td>Profile call trees, diffs, and function summaries.</td></tr>
         </tbody>
       </table></div>
 <pre data-lang="ts">import { TraceModel, compareTraces, serviceGraph } from "nsh-o11y";
@@ -755,7 +755,7 @@ const worst = rows.filter((r) =&gt; r.delta &gt; 0).sort((x, y) =&gt; y.delta - 
 console.log(`${worst.service} ${worst.name}: +${worst.delta.toFixed(1)} ms`);
 
 const graph = serviceGraph(lastHourOfTraces);   // pass to &lt;ServiceMap traces={graph} /&gt; to draw it</pre>
-      <p class="muted">Performance numbers, the comparison with uPlot, ECharts, Chart.js, Plotly and Dygraphs, and how the engine works are on the <a href="../#performance">home page</a> and in the <a href="https://github.com/NativeShellCloud/nsh-o11y#readme">README</a>.</p>
+      <p class="muted">Benchmarks, comparisons with uPlot, ECharts, Chart.js, Plotly, and Dygraphs, and engine details live on the <a href="../#performance">home page</a> and in the <a href="https://github.com/NativeShellCloud/nsh-o11y#readme">README</a>.</p>
     </section>
   </main>
 </div>
