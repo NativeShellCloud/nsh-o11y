@@ -3,10 +3,52 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>nsh-o11y docs</title>
-<meta name="description" content="Documentation for nsh-o11y, observability charts for Native Shell (NSH): install, TimeSeriesChart, Heatmap, LogView, TraceWaterfall, TraceComparison, ServiceMap, FlameGraph, SandwichView, the Rust backend and the headless APIs.">
+<title>nsh-o11y docs · Observability charts for Native Shell</title>
+<meta name="description" content="Docs for nsh-o11y on Native Shell (NSH): TimeSeriesChart, Heatmap, LogView, TraceWaterfall, TraceComparison, ServiceMap, FlameGraph, Rust backend and APIs.">
+<link rel="canonical" href="https://nativeshellcloud.github.io/nsh-o11y/docs/">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)">
+<meta property="og:site_name" content="nsh-o11y">
+<meta property="og:url" content="https://nativeshellcloud.github.io/nsh-o11y/docs/">
+<meta property="og:title" content="nsh-o11y docs — Observability charts for Native Shell">
+<meta property="og:description" content="Install, TimeSeriesChart, Heatmap, LogView, TraceWaterfall, TraceComparison, ServiceMap, FlameGraph, SandwichView, Rust backend and headless APIs.">
+<meta property="og:image" content="https://nativeshellcloud.github.io/nsh-o11y/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="nsh-o11y — Observability charts for Native Shell">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="nsh-o11y docs — Observability charts for Native Shell">
+<meta name="twitter:description" content="Install, TimeSeriesChart, Heatmap, LogView, TraceWaterfall, TraceComparison, ServiceMap, FlameGraph, SandwichView, Rust backend and headless APIs.">
+<meta name="twitter:image" content="https://nativeshellcloud.github.io/nsh-o11y/assets/og.png">
+<meta name="twitter:image:alt" content="nsh-o11y — Observability charts for Native Shell">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 22L9 15L14 19L20 7L25 13L29 10' stroke='%232a78d6' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M3 28H29' stroke='%23898781' stroke-width='2'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "nsh-o11y Documentation",
+      "description": "Documentation for nsh-o11y, observability charts for Native Shell (NSH): metrics, logs, traces, profiles and heatmaps.",
+      "url": "https://nativeshellcloud.github.io/nsh-o11y/docs/",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Native Shell Cloud",
+        "url": "https://nativeshell.cloud/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "nsh-o11y", "item": "https://nativeshellcloud.github.io/nsh-o11y/" },
+        { "@type": "ListItem", "position": 2, "name": "Docs", "item": "https://nativeshellcloud.github.io/nsh-o11y/docs/" }
+      ]
+    }
+  ]
+}
+</script>
 <style>
   :root {
     --bg: #fbfaf8; --surface: #ffffff; --surface-2: #f3f1ed;
@@ -38,6 +80,13 @@
   body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
   a { color: var(--c1); text-decoration: none; }
   a:hover { text-decoration: underline; }
+  :focus-visible { outline: 2px solid var(--c1); outline-offset: 2px; border-radius: 4px; }
+  .skip-link {
+    position: absolute; left: 16px; top: -48px; z-index: 20;
+    padding: 8px 14px; border-radius: 8px; background: var(--text); color: var(--bg);
+    font-size: 14px; font-weight: 550;
+  }
+  .skip-link:focus { top: 10px; text-decoration: none; }
   code, pre { font-family: var(--mono); font-size: 0.86em; }
   :not(pre) > code { background: var(--surface-2); padding: .1em .35em; border-radius: 4px; overflow-wrap: anywhere; }
 
@@ -57,8 +106,9 @@
 
   .layout { max-width: 1240px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 56px; }
   aside.toc { position: sticky; top: 56px; align-self: start; max-height: calc(100vh - 56px); overflow-y: auto; padding: 32px 0 40px; font-size: 14px; }
-  aside.toc h4 { margin: 20px 0 6px; font: 600 11px/1 var(--sans); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
-  aside.toc h4:first-child { margin-top: 0; }
+  aside.toc .toc-nav { display: none; }
+  aside.toc .toc-group { margin: 20px 0 6px; font: 600 11px/1 var(--sans); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+  aside.toc .toc-group:first-of-type { margin-top: 0; }
   aside.toc a { display: block; padding: 4px 10px; margin-left: -10px; border-radius: 6px; color: var(--muted); }
   aside.toc a:hover { color: var(--text); text-decoration: none; background: var(--surface-2); }
   aside.toc a.on { color: var(--text); background: var(--surface-2); font-weight: 550; }
@@ -68,7 +118,7 @@
   h1 { font-size: clamp(32px, 5vw, 44px); line-height: 1.1; letter-spacing: -.03em; margin: 14px 0 14px; }
   .lede { font-size: 18px; color: var(--muted); margin: 0 0 8px; }
   section { padding-top: 48px; }
-  h2 { font-size: 28px; letter-spacing: -.02em; line-height: 1.2; margin: 0 0 12px; padding-top: 8px; border-top: 1px solid var(--border); padding-top: 40px; }
+  h2 { font-size: 28px; letter-spacing: -.02em; line-height: 1.2; margin: 0 0 12px; border-top: 1px solid var(--border); padding-top: 40px; }
   section:first-of-type h2 { border-top: 0; padding-top: 0; }
   h2 code, h3 code { font-size: .9em; background: none !important; padding: 0 !important; }
   h3 { font-size: 19px; margin: 32px 0 8px; letter-spacing: -.01em; }
@@ -115,22 +165,33 @@
 
   @media (max-width: 900px) {
     .layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
-    aside.toc { display: none; position: fixed; inset: 56px 0 0 0; max-height: none; background: var(--bg); padding: 20px 24px; z-index: 9; }
+    aside.toc { display: none; position: fixed; inset: 56px 0 0 0; max-height: none; background: var(--bg); padding: 20px 24px 36px; z-index: 9; }
+    aside.toc .toc-nav { display: flex; flex-wrap: wrap; gap: 6px 14px; padding-bottom: 16px; margin-bottom: 18px; border-bottom: 1px solid var(--border); }
+    aside.toc .toc-nav a { display: inline-block; margin-left: 0; padding: 4px 0; color: var(--text); font-weight: 500; }
+    aside.toc .toc-nav a:hover { background: none; text-decoration: underline; }
     body.toc-open aside.toc { display: block; }
     .menu { display: inline-block; }
     header.nav nav { display: none; }
   }
   @media (max-width: 640px) {
     header.nav .bar, .layout, footer .bar { padding: 0 16px; }
-    aside.toc { padding: 20px 16px; }
+    aside.toc { padding: 20px 16px 36px; }
     main { padding-top: 28px; }
     .keys { grid-template-columns: 1fr; gap: 0 0; }
     .keys dd { margin-bottom: 8px; }
   }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  @media (hover: none) {
+    pre { padding-top: 38px; }
+    pre .copy { opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    pre .copy { transition: none; }
+  }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <header class="nav">
   <div class="bar">
@@ -138,7 +199,7 @@
       <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 28H29" stroke="var(--edge)" stroke-width="2"/><path d="M3 22L9 15L14 19L20 7L25 13L29 10" stroke="var(--c1)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
       nsh-o11y <small>docs</small>
     </a>
-    <nav>
+    <nav aria-label="Primary">
       <a href="../">Home</a>
       <a href="../demo/">Live demo</a>
       <a href="./" aria-current="page">Docs</a>
@@ -151,32 +212,38 @@
 
 <div class="layout">
   <aside class="toc" id="toc" aria-label="Contents">
-    <h4>Start</h4>
+    <div class="toc-nav" aria-label="Site links">
+      <a href="../">Home</a>
+      <a href="../demo/">Live demo</a>
+      <a href="https://crates.io/crates/nsh-o11y">crates.io</a>
+      <a href="https://github.com/NativeShellCloud/nsh-o11y">GitHub</a>
+    </div>
+    <div class="toc-group">Start</div>
     <a href="#install">Install</a>
     <a href="#quick-start">Quick start</a>
     <a href="#concepts">Concepts</a>
-    <h4>Metrics</h4>
+    <div class="toc-group">Metrics</div>
     <a href="#timeseries">TimeSeriesChart</a>
     <a href="#stores">Time series stores</a>
     <a href="#sync">Sync and controller</a>
     <a href="#heatmap">Heatmap</a>
-    <h4>Logs</h4>
+    <div class="toc-group">Logs</div>
     <a href="#logview">LogView</a>
-    <h4>Traces</h4>
+    <div class="toc-group">Traces</div>
     <a href="#waterfall">TraceWaterfall</a>
     <a href="#comparison">TraceComparison</a>
     <a href="#servicemap">ServiceMap</a>
-    <h4>Profiles</h4>
+    <div class="toc-group">Profiles</div>
     <a href="#flamegraph">FlameGraph</a>
     <a href="#sandwich">SandwichView</a>
-    <h4>Reference</h4>
+    <div class="toc-group">Reference</div>
     <a href="#units">Units</a>
     <a href="#theming">Colors and fonts</a>
     <a href="#rust">Rust backend</a>
     <a href="#headless">Headless APIs</a>
   </aside>
 
-  <main>
+  <main id="main">
     <div class="eyebrow">nsh-o11y · NSH 0.11+ (0.11 series)</div>
     <h1>Documentation</h1>
     <p class="lede">Observability charts for <a href="https://nsh.dev">Native Shell</a>: metrics, logs, traces and profiles, written in TSX and drawn on NSH's native <code>&lt;Canvas&gt;</code>, with an optional Rust backend for very large series. They run on every NSH platform: iOS, Android, desktop and the web.</p>
@@ -259,7 +326,7 @@ mount(App);</pre>
 /&gt;</pre>
       <h3>Props</h3>
       <div class="table"><table>
-        <thead><tr><th>Prop</th><th>Default</th><th>Description</th></tr></thead>
+        <thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead>
         <tbody>
           <tr><td><code>data</code></td><td class="d">required</td><td>A store from <code>createTimeSeries</code> (appended to live), or <code>{ x, ys }</code> arrays.</td></tr>
           <tr><td><code>series</code></td><td class="d">required</td><td>One <a href="#series-options"><code>SeriesOptions</code></a> per y column.</td></tr>
@@ -284,7 +351,7 @@ mount(App);</pre>
 
       <h3 id="series-options"><code>SeriesOptions</code></h3>
       <div class="table"><table>
-        <thead><tr><th>Field</th><th>Default</th><th>Description</th></tr></thead>
+        <thead><tr><th scope="col">Field</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead>
         <tbody>
           <tr><td><code>label</code></td><td class="d">required</td><td>The series' name in the legend and readout.</td></tr>
           <tr><td><code>color</code></td><td class="d">palette</td><td>The palette's next color when unset.</td></tr>
@@ -326,7 +393,7 @@ ts.nearest(t);                     // index of the sample closest to t
 ts.extent(s, i0, i1);              // min and max of series s over a range
 ts.trace(s, { x0, x1, y0, y1, left, top, width, height });  // SVG path data for a viewport</pre>
       <div class="table"><table>
-        <thead><tr><th>Option</th><th>Default</th><th>Description</th></tr></thead>
+        <thead><tr><th scope="col">Option</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead>
         <tbody>
           <tr><td><code>series</code></td><td class="d">1</td><td>How many y columns.</td></tr>
           <tr><td><code>capacity</code></td><td class="d"></td><td>Samples to make room for at the start.</td></tr>
@@ -373,7 +440,7 @@ latency.addExemplar({ time, value, id: traceId, error: true });
       <p>Each column covers <code>step</code> ms. Each row is a bucket of values, log-spaced by default so milliseconds and seconds get equal room. A cell's color is its count on a log scale. Hover a cell to see its count, its share of the column and the column's percentiles. Columns narrower than 2 points are summed, so an hour of 1 s columns stays quick.</p>
       <h3><code>HeatmapStore</code></h3>
       <div class="table"><table>
-        <thead><tr><th>Option</th><th>Default</th><th>Description</th></tr></thead>
+        <thead><tr><th scope="col">Option</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead>
         <tbody>
           <tr><td><code>step</code></td><td class="d">1000</td><td>Column width in ms.</td></tr>
           <tr><td><code>min</code> / <code>max</code></td><td class="d">1 / 10000</td><td>The value range of the buckets. Values outside it go to the first or last bucket.</td></tr>
@@ -386,7 +453,7 @@ latency.addExemplar({ time, value, id: traceId, error: true });
       <p><b>Exemplars</b> link cells to traces. An exemplar is <code>{ time, value, id, error?, attributes? }</code>, and the store keeps the newest one per cell. Each shows as a small diamond, larger and red for errors. Where many would overlap, the errors and the slowest are kept, at least 12 points apart.</p>
       <h3>Props</h3>
       <div class="table"><table>
-        <thead><tr><th>Prop</th><th>Default</th><th>Description</th></tr></thead>
+        <thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead>
         <tbody>
           <tr><td><code>data</code></td><td class="d">required</td><td>A <code>HeatmapStore</code>.</td></tr>
           <tr><td><code>title</code></td><td class="d"></td><td></td></tr>
@@ -426,7 +493,7 @@ logs.append({ time: Date.now(), level: "error", message: "charge failed", servic
 }</pre>
       <h3>Props</h3>
       <div class="table"><table>
-        <thead><tr><th>Prop</th><th>Default</th><th>Description</th></tr></thead>
+        <thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead>
         <tbody>
           <tr><td><code>data</code></td><td class="d">required</td><td>A <code>LogStore</code> (appended to live) or a <code>LogEntry[]</code>.</td></tr>
           <tr><td><code>title</code></td><td class="d"></td><td></td></tr>
@@ -482,7 +549,7 @@ const spans: Span[] = [
       <p>OpenTelemetry spans map onto this directly. Events named <code>exception</code>, or with "error" or "fail" in the name, are drawn red.</p>
       <h3>Props</h3>
       <div class="table"><table>
-        <thead><tr><th>Prop</th><th>Default</th><th>Description</th></tr></thead>
+        <thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead>
         <tbody>
           <tr><td><code>spans</code></td><td class="d">required</td><td>A <code>Span[]</code>, or a <code>TraceModel</code> made from them.</td></tr>
           <tr><td><code>rowHeight</code></td><td class="d">22</td><td>Row height in points.</td></tr>
@@ -516,7 +583,7 @@ const spans: Span[] = [
   onSelect={(row) =&gt; open(row.b)} style={{ flex: 1 }} /&gt;</pre>
       <p>Spans are matched by their position in the tree: the chain of service and name from the root, with repeated calls paired in order, so retries line up. Each row shows the baseline's bar in grey above the other trace's bar. The bar is red for the time a slower call added and for a new call, and blue where the call got faster or is gone. Changes under 1 ms or 10% count as unchanged. The summary counts slower, faster, new and gone calls. "Changed calls only" in the legend hides the calls that stayed the same, unless something below them changed.</p>
       <div class="table"><table>
-        <thead><tr><th>Prop</th><th>Default</th><th>Description</th></tr></thead>
+        <thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead>
         <tbody>
           <tr><td><code>a</code></td><td class="d">required</td><td>The baseline: a healthy trace (<code>Span[]</code> or <code>TraceModel</code>).</td></tr>
           <tr><td><code>b</code></td><td class="d">required</td><td>The trace to explain.</td></tr>
@@ -538,7 +605,7 @@ const spans: Span[] = [
   onSelectedChange={({ selected }) =&gt; filterBy(selected)} style={{ flex: 1 }} /&gt;</pre>
       <p>A call from A to B is a span in service B whose parent is in service A. Services are laid out left to right: entry services first, each callee one column right of its deepest caller, and each column ordered to cross as few calls as possible. A call back to an earlier column (a cycle) is dashed and routed under the boxes. Each box shows the service's request rate, p95 latency and share of failures. An edge's width follows its call count. Services and calls whose failure share reaches <code>errorThreshold</code> are drawn in the error color.</p>
       <div class="table"><table>
-        <thead><tr><th>Prop</th><th>Default</th><th>Description</th></tr></thead>
+        <thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead>
         <tbody>
           <tr><td><code>traces</code></td><td class="d">required</td><td>An iterable of traces (each a <code>Span[]</code> or <code>TraceModel</code>), or a graph from <code>serviceGraph()</code>, built once.</td></tr>
           <tr><td><code>selected</code></td><td class="d"></td><td>The selected service by name (controlled); <code>null</code> for none.</td></tr>
@@ -564,7 +631,7 @@ const profile = profileFromFolded("main;handle;parse 42\nmain;handle;render 17\n
 &lt;FlameGraph profile={after} baseline={before} /&gt;</pre>
       <p>Frames are colored by module, with the root at the top. Press a frame to zoom to it; its callers stay above, dimmed. Use the breadcrumbs, <kbd>Esc</kbd> or a double-click to zoom back out. Searching greys out frames that don't match and shows the share of samples that do. Frames narrower than a third of a point are never laid out, so very large profiles stay quick.</p>
       <div class="table"><table>
-        <thead><tr><th>Prop</th><th>Default</th><th>Description</th></tr></thead>
+        <thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead>
         <tbody>
           <tr><td><code>profile</code></td><td class="d">required</td><td>A <code>ProfileNode</code>, folded-stack text, or a nested <code>{ name, value?, children? }</code> tree.</td></tr>
           <tr><td><code>baseline</code></td><td class="d"></td><td>A profile to compare with. Changes under a quarter of a point stay neutral (sampling noise), and the tooltip gives both shares.</td></tr>
@@ -595,7 +662,7 @@ matchedValue(root, "parse")                     // samples in frames matching a 
       <p>One function between its callers and its callees. The callers are drawn as a flame growing up into the function, merged from every call site; the callees are its subtrees from every call, merged. Frames scattered across the full graph read as two trees.</p>
 <pre data-lang="tsx">&lt;SandwichView profile={profile} fn="runtime.mallocgc" style={{ flex: 1 }} /&gt;</pre>
       <div class="table"><table>
-        <thead><tr><th>Prop</th><th>Default</th><th>Description</th></tr></thead>
+        <thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead>
         <tbody>
           <tr><td><code>profile</code></td><td class="d">required</td><td>The whole profile, as <code>FlameGraph</code> takes it.</td></tr>
           <tr><td><code>fn</code></td><td class="d">required</td><td>The function in the middle, by its frame name.</td></tr>
@@ -612,7 +679,7 @@ matchedValue(root, "parse")                     // samples in frames matching a 
       <h2>Units</h2>
       <p>The <code>unit</code> prop formats axis labels, legends and tooltips.</p>
       <div class="table"><table>
-        <thead><tr><th>Unit</th><th>Example</th><th>For</th></tr></thead>
+        <thead><tr><th scope="col">Unit</th><th scope="col">Example</th><th scope="col">For</th></tr></thead>
         <tbody>
           <tr><td><code>"none"</code></td><td class="d">1235</td><td>Raw numbers</td></tr>
           <tr><td><code>"short"</code></td><td class="d">1.23k, 3.4M</td><td>Counts (SI prefixes)</td></tr>
@@ -638,7 +705,7 @@ matchedValue(root, "parse")                     // samples in frames matching a 
   fontFamily="JetBrains Mono" fontSize={12}
   ... /&gt;</pre>
       <div class="table"><table>
-        <thead><tr><th>Field</th><th>Description</th></tr></thead>
+        <thead><tr><th scope="col">Field</th><th scope="col">Description</th></tr></thead>
         <tbody>
           <tr><td><code>background</code></td><td>Fill behind the plot. Default transparent.</td></tr>
           <tr><td><code>surface</code></td><td>What the chart sits on, for the gaps and label backs drawn in it. Default: <code>background</code>, else the theme's <code>card</code> token.</td></tr>
@@ -668,7 +735,7 @@ setNativeBackend(native);</pre>
       <h2>Headless APIs</h2>
       <p>The data models and engines are plain TypeScript with no NSH imports. Use them in tests, on a server, or with any Canvas 2D context.</p>
       <div class="table"><table>
-        <thead><tr><th>API</th><th>What it gives you</th></tr></thead>
+        <thead><tr><th scope="col">API</th><th scope="col">What it gives you</th></tr></thead>
         <tbody>
           <tr><td><code>TimeSeries</code>, <code>ChartEngine</code></td><td>The store and the chart's viewport, auto-scale, zoom history and cursor.</td></tr>
           <tr><td><code>renderPlot</code>, <code>renderOverlay</code></td><td>Draw a chart onto any <code>Ctx2D</code>.</td></tr>
@@ -695,7 +762,7 @@ const graph = serviceGraph(lastHourOfTraces);   // pass to &lt;ServiceMap traces
 
 <footer>
   <div class="bar">
-    <span>nsh-o11y · Apache License 2.0</span>
+    <span>nsh-o11y · Apache License 2.0 · <a href="https://nativeshell.cloud/">Native Shell Cloud</a></span>
     <span><a href="https://github.com/NativeShellCloud/nsh-o11y/edit/main/site/docs/index.html">Edit this page on GitHub</a></span>
   </div>
 </footer>
@@ -727,7 +794,7 @@ const graph = serviceGraph(lastHourOfTraces);   // pass to &lt;ServiceMap traces
       });
       const text = pre.textContent;
       const b = document.createElement("button");
-      b.className = "copy"; b.type = "button"; b.textContent = "Copy";
+      b.className = "copy"; b.type = "button"; b.textContent = "Copy"; b.setAttribute("aria-label", "Copy code");
       b.addEventListener("click", async () => {
         try { await navigator.clipboard.writeText(text); b.textContent = "Copied"; }
         catch { b.textContent = "Copy failed"; }
@@ -739,15 +806,16 @@ const graph = serviceGraph(lastHourOfTraces);   // pass to &lt;ServiceMap traces
 
   // The contents: highlight the section in view; on narrow screens, a button opens it.
   (function () {
-    const links = [...document.querySelectorAll("aside.toc a")];
+    const links = [...document.querySelectorAll('aside.toc a[href^="#"]')];
     const byId = new Map(links.map((a) => [a.getAttribute("href").slice(1), a]));
     const sections = [...document.querySelectorAll("main section[id]")];
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
           if (!e.isIntersecting) continue;
-          links.forEach((a) => a.classList.remove("on"));
-          byId.get(e.target.id)?.classList.add("on");
+          links.forEach((a) => { a.classList.remove("on"); a.removeAttribute("aria-current"); });
+          const active = byId.get(e.target.id);
+          if (active) { active.classList.add("on"); active.setAttribute("aria-current", "location"); }
         }
       },
       { rootMargin: "-64px 0px -70% 0px" },
@@ -757,7 +825,10 @@ const graph = serviceGraph(lastHourOfTraces);   // pass to &lt;ServiceMap traces
     const menu = document.querySelector(".menu");
     const set = (open) => { document.body.classList.toggle("toc-open", open); menu.setAttribute("aria-expanded", String(open)); };
     menu.addEventListener("click", () => set(!document.body.classList.contains("toc-open")));
-    links.forEach((a) => a.addEventListener("click", () => set(false)));
+    document.querySelectorAll("aside.toc a").forEach((a) => a.addEventListener("click", () => set(false)));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && document.body.classList.contains("toc-open")) { set(false); menu.focus(); }
+    });
   })();
 </script>
 </body>

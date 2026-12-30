@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nativeshellcloud.github.io/nsh-o11y/sitemap.xml

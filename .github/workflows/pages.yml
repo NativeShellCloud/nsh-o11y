@@ -1,9 +1,11 @@
 name: Pages
 
 # Builds the showcase site: the landing page in site/, plus the example dashboard packaged for the web
-# with NSH, and deploys it to GitHub Pages.
+# with NSH, and deploys it to GitHub Pages. Pull requests get the build only, so a change that breaks
+# packaging fails its pull request instead of the next deploy.
 
 on:
+  pull_request:
   push:
     branches: [main]
   workflow_dispatch:
@@ -14,7 +16,8 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  # Pull requests build in groups of their own, so they never cancel a deploy.
+  group: ${{ github.event_name == 'pull_request' && format('pages-pr-{0}', github.ref) || 'pages' }}
   cancel-in-progress: true
 
 env:
@@ -28,7 +31,19 @@ jobs:
 
       - name: Install NSH
         run: |
-          curl -fsSL https://nsh.dev/install.sh | sh
+          # Downloading the release fails now and then (once with HTTP 618, failing a deploy of main): try a few
+          # times before giving up. pipefail, so a failed download of the script itself fails the attempt instead of
+          # feeding sh nothing.
+          set -o pipefail
+          for attempt in 1 2 3 4; do
+            if curl -fsSL https://nsh.dev/install.sh | sh; then break; fi
+            if [ "$attempt" -eq 4 ]; then
+              echo "::error::Installing NSH failed 4 times"
+              exit 1
+            fi
+            echo "Installing NSH failed (attempt $attempt of 4); trying again in $((attempt * 15)) s"
+            sleep $((attempt * 15))
+          done
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
       - name: Add the web runtime
@@ -45,6 +60,15 @@ jobs:
           cp -r site/. _site/
           # nsh names its output folder after the app; take whatever single folder it made.
           cp -r build/demo/*/. _site/demo/
+          # Each deploy replaces the hashed app files, but browsers keep the app's index.html for a while
+          # (Pages sends max-age=600), and a stale one imports files that are gone ("Failed to fetch
+          # dynamically imported module"). A per-deploy query makes the landing page's links and the demo
+          # iframe fetch the current index.html. The grep fails the build if no link was stamped.
+          v="${GITHUB_SHA::10}"
+          sed -i -E "s#(href|src)=\"demo/\"#\1=\"demo/?v=$v\"#g" _site/index.html
+          sed -i -E "s#(href|src)=\"\.\./demo/\"#\1=\"../demo/?v=$v\"#g" _site/docs/index.html
+          sed -i -E "s#(href|src)=\"/nsh-o11y/demo/\"#\1=\"/nsh-o11y/demo/?v=$v\"#g" _site/404.html
+          grep -c "/?v=$v\"" _site/index.html _site/docs/index.html _site/404.html
           # Pages compresses on its own; the precompressed copies only add weight.
           find _site -name '*.br' -delete -o -name '*.gz' -delete
           touch _site/.nojekyll
@@ -52,8 +76,10 @@ jobs:
           ls _site _site/demo
 
       - uses: actions/configure-pages@v6
+        if: github.event_name != 'pull_request'
 
       - uses: actions/upload-pages-artifact@v5
+        if: github.event_name != 'pull_request'
         with:
           path: _site
           # Since v4 dotfiles are left out by default; keep them (.nojekyll, and whatever nsh's web build writes).
@@ -61,6 +87,7 @@ jobs:
 
   deploy:
     needs: build
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
