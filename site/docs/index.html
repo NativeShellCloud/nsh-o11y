@@ -244,7 +244,7 @@
   </aside>
 
   <main id="main">
-    <div class="eyebrow">nsh-o11y · NSH 0.11+ (0.11 series)</div>
+    <div class="eyebrow">nsh-o11y · NSH 0.12+ (0.12 series)</div>
     <h1>Documentation</h1>
     <p class="lede">Observability charts for <a href="https://nsh.dev">Native Shell</a> covering metrics, logs, traces, and profiles. Written in TSX and drawn on NSH's native <code>&lt;Canvas&gt;</code>, with an optional Rust backend for large series across iOS, Android, desktop, and web.</p>
 
@@ -262,9 +262,9 @@
     <!-- ───────────────────────── Start ───────────────────────── -->
     <section id="install">
       <h2>Install</h2>
-      <p>nsh-o11y is an NSH module (<code>nshm</code>). For NSH 0.11 and later 0.11 releases, install it from crates.io inside your app directory:</p>
+      <p>nsh-o11y is an NSH module (<code>nshm</code>). For NSH 0.12 and later 0.12 releases, install it from crates.io inside your app directory:</p>
 <pre data-lang="sh">nsh add nsh-o11y</pre>
-      <p>The CLI records the dependency in <code>nsh.json</code> and <code>nsh.lock</code>. For older NSH releases, pin the matching version: <code>nsh add nsh-o11y@0.4.1</code> (NSH 0.10), <code>nsh-o11y@0.3.0</code> (0.9), <code>nsh-o11y@0.2.1</code> (0.8), or <code>nsh-o11y@0.1.0</code> (0.7). To develop against a local clone of the <a href="https://github.com/NativeShellCloud/nsh-o11y">repository</a> alongside your app, run <code>nsh add --path ../nsh-o11y</code>.</p>
+      <p>The CLI records the dependency in <code>nsh.json</code> and <code>nsh.lock</code>. For older NSH releases, pin the matching version: <code>nsh add nsh-o11y@0.5.0</code> (NSH 0.11), <code>nsh-o11y@0.4.1</code> (0.10), <code>nsh-o11y@0.3.0</code> (0.9), <code>nsh-o11y@0.2.1</code> (0.8), or <code>nsh-o11y@0.1.0</code> (0.7). To develop against a local clone of the <a href="https://github.com/NativeShellCloud/nsh-o11y">repository</a> alongside your app, run <code>nsh add --path ../nsh-o11y</code>.</p>
       <div class="note"><p>The crate includes the optional Rust <a href="#rust">backend</a>, so adding it requires the Rust toolchain during app builds. Unless you register the backend, charts run in TypeScript and the Rust code is never called.</p></div>
     </section>
 
